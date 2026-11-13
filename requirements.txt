@@ -1,0 +1,11 @@
+# Python 3.11. Create the environment with:
+#   python -m venv .venv
+#   .venv\Scripts\python.exe -m pip install -r requirements.txt
+tensorflow==2.15.0
+tensorflow-probability==0.23.0
+numpy==1.26.4
+scipy==1.17.1
+pandas==3.0.6
+scikit-learn==1.9.1
+tqdm==4.70.1
+h5py==3.16.0

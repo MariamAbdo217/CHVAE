@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="840" viewBox="0 0 1280 840" font-family="Arial, Helvetica, sans-serif">
+<rect width="1280" height="840" fill="#ffffff"/>
+<defs>
+<marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1b7f4b"/></marker>
+<marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker>
+</defs>
+<text x="30" y="42" font-size="26" font-weight="bold" fill="#222">Learned dependency graph (DirectLiNGAM, GMSC)</text>
+<text x="30" y="70" font-size="16" fill="#555">All learned arrows</text>
+<line x1="653.3" y1="557.7" x2="188.7" y2="557.7" stroke="#c0392b" stroke-width="1.28" stroke-opacity="0.8" marker-end="url(#ar)"/>
+<line x1="596.3" y1="274.3" x2="596.3" y2="653.7" stroke="#c0392b" stroke-width="1.31" stroke-opacity="0.8" marker-end="url(#ar)"/>
+<line x1="436.1" y1="214.5" x2="579.6" y2="656.3" stroke="#1b7f4b" stroke-width="1.31" stroke-opacity="0.8" marker-end="url(#ag)"/>
+<line x1="403.9" y1="214.5" x2="260.4" y2="656.3" stroke="#1b7f4b" stroke-width="1.32" stroke-opacity="0.8" marker-end="url(#ag)"/>
+<line x1="213.1" y1="665.6" x2="166.4" y2="601.4" stroke="#1b7f4b" stroke-width="1.32" stroke-opacity="0.8" marker-end="url(#ag)"/>
+<line x1="612.4" y1="271.7" x2="688.6" y2="506.3" stroke="#c0392b" stroke-width="1.40" stroke-opacity="0.8" marker-end="url(#ar)"/>
+<line x1="227.6" y1="658.3" x2="151.4" y2="423.7" stroke="#1b7f4b" stroke-width="1.41" stroke-opacity="0.8" marker-end="url(#ag)"/>
+<line x1="389.4" y1="722.9" x2="166.4" y2="416.0" stroke="#1b7f4b" stroke-width="1.44" stroke-opacity="0.8" marker-end="url(#ag)"/>
+<line x1="655.9" y1="356.2" x2="295.0" y2="239.0" stroke="#c0392b" stroke-width="1.45" stroke-opacity="0.8" marker-end="url(#ar)"/>
+<line x1="626.9" y1="264.4" x2="673.6" y2="328.6" stroke="#c0392b" stroke-width="1.48" stroke-opacity="0.8" marker-end="url(#ar)"/>
+<line x1="674.8" y1="414.4" x2="451.7" y2="721.3" stroke="#c0392b" stroke-width="1.51" stroke-opacity="0.8" marker-end="url(#ar)"/>
+<line x1="370.5" y1="748.9" x2="295.0" y2="724.4" stroke="#c0392b" stroke-width="1.51" stroke-opacity="0.8" marker-end="url(#ar)"/>
+<line x1="469.5" y1="181.1" x2="545.0" y2="205.6" stroke="#c0392b" stroke-width="1.56" stroke-opacity="0.8" marker-end="url(#ar)"/>
+<line x1="554.3" y1="252.9" x2="178.4" y2="526.0" stroke="#1b7f4b" stroke-width="1.57" stroke-opacity="0.8" marker-end="url(#ag)"/>
+<line x1="655.9" y1="573.8" x2="295.0" y2="691.0" stroke="#1b7f4b" stroke-width="1.62" stroke-opacity="0.8" marker-end="url(#ag)"/>
+<line x1="420.0" y1="217.0" x2="420.0" y2="711.0" stroke="#1b7f4b" stroke-width="1.66" stroke-opacity="0.8" marker-end="url(#ag)"/>
+<line x1="243.7" y1="655.7" x2="243.7" y2="276.3" stroke="#1b7f4b" stroke-width="1.68" stroke-opacity="0.8" marker-end="url(#ag)"/>
+<line x1="389.4" y1="207.1" x2="166.4" y2="514.0" stroke="#1b7f4b" stroke-width="1.72" stroke-opacity="0.8" marker-end="url(#ag)"/>
+<line x1="544.3" y1="707.7" x2="297.7" y2="707.7" stroke="#1b7f4b" stroke-width="1.72" stroke-opacity="0.8" marker-end="url(#ag)"/>
+<line x1="546.9" y1="238.4" x2="186.0" y2="355.6" stroke="#c0392b" stroke-width="1.82" stroke-opacity="0.8" marker-end="url(#ar)"/>
+<line x1="565.8" y1="264.4" x2="275.4" y2="664.0" stroke="#c0392b" stroke-width="1.92" stroke-opacity="0.8" marker-end="url(#ar)"/>
+<line x1="546.9" y1="723.8" x2="471.4" y2="748.3" stroke="#1b7f4b" stroke-width="2.00" stroke-opacity="0.8" marker-end="url(#ag)"/>
+<line x1="134.7" y1="505.7" x2="134.7" y2="426.3" stroke="#1b7f4b" stroke-width="2.09" stroke-opacity="0.8" marker-end="url(#ag)"/>
+<line x1="370.5" y1="181.1" x2="295.0" y2="205.6" stroke="#1b7f4b" stroke-width="2.19" stroke-opacity="0.8" marker-end="url(#ag)"/>
+<line x1="544.3" y1="222.3" x2="297.7" y2="222.3" stroke="#1b7f4b" stroke-width="2.29" stroke-opacity="0.8" marker-end="url(#ag)"/>
+<line x1="674.8" y1="599.8" x2="628.1" y2="664.0" stroke="#1b7f4b" stroke-width="2.53" stroke-opacity="0.8" marker-end="url(#ag)"/>
+<line x1="403.9" y1="715.5" x2="260.4" y2="273.7" stroke="#1b7f4b" stroke-width="2.59" stroke-opacity="0.8" marker-end="url(#ag)"/>
+<line x1="377.9" y1="734.4" x2="178.4" y2="589.4" stroke="#1b7f4b" stroke-width="2.86" stroke-opacity="0.8" marker-end="url(#ag)"/>
+<line x1="663.2" y1="588.3" x2="463.7" y2="733.3" stroke="#c0392b" stroke-width="3.11" stroke-opacity="0.8" marker-end="url(#ar)"/>
+<line x1="580.3" y1="271.7" x2="436.7" y2="713.6" stroke="#1b7f4b" stroke-width="3.26" stroke-opacity="0.8" marker-end="url(#ag)"/>
+<line x1="689.2" y1="421.7" x2="613.0" y2="656.3" stroke="#1b7f4b" stroke-width="3.50" stroke-opacity="0.8" marker-end="url(#ag)"/>
+<line x1="705.3" y1="424.3" x2="705.3" y2="503.7" stroke="#1b7f4b" stroke-width="3.94" stroke-opacity="0.8" marker-end="url(#ag)"/>
+<line x1="150.8" y1="508.3" x2="227.0" y2="273.7" stroke="#1b7f4b" stroke-width="4.05" stroke-opacity="0.8" marker-end="url(#ag)"/>
+<line x1="165.2" y1="330.2" x2="211.9" y2="266.0" stroke="#c0392b" stroke-width="6.69" stroke-opacity="0.8" marker-end="url(#ar)"/>
+<circle cx="420.0" cy="165.0" r="52" fill="#e6e6e6" stroke="#777" stroke-width="2.5"/>
+<text x="420.0" y="170.0" font-size="15" text-anchor="middle" fill="#111">Dependents</text>
+<text x="420.0" y="107.0" font-size="12" text-anchor="middle" fill="#888">1</text>
+<circle cx="596.3" cy="222.3" r="52" fill="#e6e6e6" stroke="#777" stroke-width="2.5"/>
+<text x="596.3" y="227.3" font-size="15" text-anchor="middle" fill="#111">Age</text>
+<text x="596.3" y="164.3" font-size="12" text-anchor="middle" fill="#888">2</text>
+<circle cx="705.3" cy="372.3" r="52" fill="#dceefc" stroke="#2e6da4" stroke-width="2.5"/>
+<text x="705.3" y="368.8" font-size="15" text-anchor="middle" fill="#111">Late</text>
+<text x="705.3" y="385.8" font-size="15" text-anchor="middle" fill="#111">60-89 days</text>
+<text x="705.3" y="314.3" font-size="12" text-anchor="middle" fill="#888">3</text>
+<circle cx="705.3" cy="557.7" r="52" fill="#dceefc" stroke="#2e6da4" stroke-width="2.5"/>
+<text x="705.3" y="554.2" font-size="15" text-anchor="middle" fill="#111">Late</text>
+<text x="705.3" y="571.2" font-size="15" text-anchor="middle" fill="#111">90+ days</text>
+<text x="705.3" y="499.7" font-size="12" text-anchor="middle" fill="#888">4</text>
+<circle cx="596.3" cy="707.7" r="52" fill="#dceefc" stroke="#2e6da4" stroke-width="2.5"/>
+<text x="596.3" y="704.2" font-size="15" text-anchor="middle" fill="#111">Late</text>
+<text x="596.3" y="721.2" font-size="15" text-anchor="middle" fill="#111">30-59 days</text>
+<text x="596.3" y="649.7" font-size="12" text-anchor="middle" fill="#888">5</text>
+<circle cx="420.0" cy="765.0" r="52" fill="#dceefc" stroke="#2e6da4" stroke-width="2.5"/>
+<text x="420.0" y="761.5" font-size="15" text-anchor="middle" fill="#111">Open credit</text>
+<text x="420.0" y="778.5" font-size="15" text-anchor="middle" fill="#111">lines</text>
+<text x="420.0" y="707.0" font-size="12" text-anchor="middle" fill="#888">6</text>
+<circle cx="243.7" cy="707.7" r="52" fill="#dceefc" stroke="#2e6da4" stroke-width="2.5"/>
+<text x="243.7" y="704.2" font-size="15" text-anchor="middle" fill="#111">Credit-card</text>
+<text x="243.7" y="721.2" font-size="15" text-anchor="middle" fill="#111">use</text>
+<text x="243.7" y="649.7" font-size="12" text-anchor="middle" fill="#888">7</text>
+<circle cx="134.7" cy="557.7" r="52" fill="#dceefc" stroke="#2e6da4" stroke-width="2.5"/>
+<text x="134.7" y="554.2" font-size="15" text-anchor="middle" fill="#111">Real-estate</text>
+<text x="134.7" y="571.2" font-size="15" text-anchor="middle" fill="#111">loans</text>
+<text x="134.7" y="499.7" font-size="12" text-anchor="middle" fill="#888">8</text>
+<circle cx="134.7" cy="372.3" r="52" fill="#dceefc" stroke="#2e6da4" stroke-width="2.5"/>
+<text x="134.7" y="368.8" font-size="15" text-anchor="middle" fill="#111">Debt</text>
+<text x="134.7" y="385.8" font-size="15" text-anchor="middle" fill="#111">ratio</text>
+<text x="134.7" y="314.3" font-size="12" text-anchor="middle" fill="#888">9</text>
+<circle cx="243.7" cy="222.3" r="52" fill="#dceefc" stroke="#2e6da4" stroke-width="2.5"/>
+<text x="243.7" y="218.8" font-size="15" text-anchor="middle" fill="#111">Monthly</text>
+<text x="243.7" y="235.8" font-size="15" text-anchor="middle" fill="#111">income</text>
+<text x="243.7" y="164.3" font-size="12" text-anchor="middle" fill="#888">10</text>
+<circle cx="814" cy="140" r="13" fill="#e6e6e6" stroke="#777" stroke-width="2"/>
+<text x="845" y="145" font-size="17" fill="#222">Cannot change (age, dependents)</text>
+<circle cx="814" cy="180" r="13" fill="#dceefc" stroke="#2e6da4" stroke-width="2"/>
+<text x="845" y="185" font-size="17" fill="#222">Can change (the search changes these)</text>
+<line x1="800" y1="220" x2="830" y2="220" stroke="#1b7f4b" stroke-width="4"/>
+<text x="845" y="225" font-size="17" fill="#222">Positive: parent up -> child up</text>
+<line x1="800" y1="260" x2="830" y2="260" stroke="#c0392b" stroke-width="4"/>
+<text x="845" y="265" font-size="17" fill="#222">Negative: parent up -> child down</text>
+<text x="845" y="305" font-size="17" fill="#222">Thicker arrow = stronger relationship</text>
+<text x="845" y="345" font-size="17" fill="#222">Small number = position in learned causal order</text>
+<text x="845" y="385" font-size="17" fill="#222">34 arrows shown</text>
+<text x="800" y="460" font-size="15" fill="#555">Learned with DirectLiNGAM on 97,418 GMSC</text>
+<text x="800" y="482" font-size="15" fill="#555">training rows (features on log(1+x) scale).</text>
+</svg>

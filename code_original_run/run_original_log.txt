@@ -1,0 +1,29 @@
+non-resource variables are not supported in the long term
+[*] classifier C=71.97, test accuracy 0.9315, 65 points need a CF
+[*] Defining placeholders
+[*] Defining Encoder...
+[*] Defining Decoder...
+[*] Defining Cost function...
+[*] Defining Test Time Decoder...
+Initizalizing Variables ...
+Training the CHVAE ...
+[*] Find Attainable Counterfactuals...
+ORIGINAL C-CHVAE code (version edits only) on Give Me Some Credit
+============================================================
+settings: epochs 5, test_size 0.1, batch 100, k 1, degree_active 1, normalization False, z 2, s 3, y 5, lr 1e-3 (Graph default)
+classifier: C = 71.97, test accuracy 0.9315
+test points needing a counterfactual: 65
+validity: 1.0000
+coverage: 1.0000 (k = 1)
+average L1 distance (raw units): 613.7681   (median 411.5301)
+average L2 distance (raw units): 571.6033   (median 345.2442)
+average L1 distance (standardized free features): 1.9201
+counterfactuals with a negative free feature: 13
+training per epoch (as printed by the original print_loss):
+  epoch 0  train_loglik -20.78497010  KL_z 1.35652419  KL_s 0.46285359  ELBO -22.60434788
+  epoch 1  train_loglik -15.96218672  KL_z 1.29658963  KL_s 0.69609614  ELBO -17.95487248
+  epoch 2  train_loglik -15.58140966  KL_z 1.29429215  KL_s 0.74713531  ELBO -17.62283712
+  epoch 3  train_loglik -15.39751032  KL_z 1.30703778  KL_s 0.77927782  ELBO -17.48382592
+  epoch 4  train_loglik -15.28382665  KL_z 1.32471776  KL_s 0.80109884  ELBO -17.40964325
+time: classifier 921.4 s, training 29.7 s, search 8.0 s (training + search 37.7 s)
+exit 0

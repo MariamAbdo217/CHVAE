@@ -11,7 +11,8 @@ import Helpers
 import Evaluation
 import Sampling
 from CCHVAE import CCHVAE
-from Dependency import DependencyScorer
+from Dependency import DependencyScorer, fit_gat, GatScorer
+import DagGnn
 
 
 def get_args():
@@ -44,6 +45,16 @@ def get_args():
                    help='rank: cost = standardized L1 distance + dep_weight * dependency score')
     p.add_argument('--val_share', type=float, default=0.1,
                    help='share of training rows held out from the graph to set the pass line')
+    # ---- Milestone 2 ----
+    p.add_argument('--data', default='gmsc', choices=['gmsc', 'synthetic'],
+                   help='gmsc = Give Me Some Credit; synthetic = synthetic data with known true equations')
+    p.add_argument('--syn_csv', default='../data/synthetic_data/synthetic_credit_realistic.csv')
+    p.add_argument('--dep_model', default='linear_lingam', choices=['linear_lingam', 'daggnn_gat', 'gat_full'],
+                   help='linear_lingam = Milestone 1 score; daggnn_gat = GAT on the DAG-GNN graph; '
+                        'gat_full = GAT on the fully connected graph')
+    p.add_argument('--daggnn_threshold', type=float, default=0.2, help='DAG-GNN arrow threshold')
+    p.add_argument('--gat_agg', default='max', choices=['max', 'sum'],
+                   help='GAT score of a person: max or sum over features')
     return p.parse_args()
 
 
@@ -60,6 +71,89 @@ DISCRETE = ('count', 'ordinal', 'cat')
 FREE_NAMES = ['RevolvingUtilizationOfUnsecuredLines', 'NumberOfTime30-59DaysPastDueNotWorse', 'DebtRatio',
               'MonthlyIncome', 'NumberOfOpenCreditLinesAndLoans', 'NumberOfTimes90DaysLate',
               'NumberRealEstateLoansOrLines', 'NumberOfTime60-89DaysPastDueNotWorse']
+
+# Synthetic data: the same 8 free features in the SAME order and with the same types as GMSC
+SYN_FREE = ['revolving_utilization', 'times_late_30_59', 'debt_ratio', 'monthly_income',
+            'open_credit_lines', 'times_late_90', 'real_estate_loans', 'times_late_60_89']
+SYN_COND = ['age', 'num_dependents']
+GMSC_TYPES = ['pos', 'count', 'pos', 'pos', 'count', 'count', 'count', 'count']
+
+
+# -----------------------------------------------------------------------------------#
+# Milestone 2 helpers
+# -----------------------------------------------------------------------------------#
+
+def load_synthetic(csv_path):
+    # Reads the realistic synthetic CSV and returns the same pieces read_data gives for GMSC:
+    # free features, their types, conditioning features, their types, the label (1 = default = reject)
+    with open(csv_path) as f:
+        header = f.readline().strip().split(',')
+    raw = np.loadtxt(csv_path, delimiter=',', skiprows=1)
+    col = {name: raw[:, k] for k, name in enumerate(header)}
+    free = np.c_[[col[c] for c in SYN_FREE]].T
+    for j, t in enumerate(GMSC_TYPES):           # same rule as GMSC: pos features must be > 0
+        if t == 'pos':
+            free[:, j] = np.clip(free[:, j], 1e-4, None)
+    cond = np.c_[[col[c] for c in SYN_COND]].T
+    types = [{'type': t, 'dim': '1'} for t in GMSC_TYPES]
+    types_c = [{'type': 'count', 'dim': '1'} for _ in SYN_COND]
+    return free, types, cond, types_c, col['default'].reshape(-1, 1)
+
+
+def true_judge(csv_path):
+    # The TRUE dependency score of the synthetic data (synthetic_credit.dependency_violation):
+    # |actual - value the true equation expects| / noise std, max over features.
+    # It uses the real equations, so it is independent of every method we compare.
+    import sys
+    import pandas as pd
+    sys.path.insert(0, os.path.dirname(os.path.abspath(csv_path)))
+    from synthetic_credit import dependency_violation
+
+    def score(cond, free):
+        df = pd.DataFrame(np.c_[cond, free], columns=SYN_COND + SYN_FREE)
+        return dependency_violation(df)['max_score'].values
+    return score
+
+
+def build_scorer(args, train_cond, train_free, val_cond, val_free, all_names, log=print):
+    # Builds the dependency scorer the filter/rank use. Every scorer has .score(cond, free) and .threshold.
+    # Returns the scorer and some report lines describing it.
+    n_c = train_cond.shape[1]
+    if args.dep_model == 'linear_lingam':
+        # Milestone 1, unchanged
+        scorer = DependencyScorer(train_cond, train_free, val_cond, val_free, args.dep_quantile)
+        lines = ['DEPENDENCY MODEL: linear_lingam (DirectLiNGAM on log(1+x) features; age and dependents forced first)',
+                 '  causal order: ' + ' -> '.join(all_names[i] for i in scorer.lingam.causal_order_),
+                 '  arrows (parent -> child, weight on the log scale):'] + ['    ' + e for e in scorer.edges(all_names)]
+        return scorer, lines
+
+    # GAT models: same scoring space as DagGnn.py (slog, then the fit rows' mean/std)
+    X_fit, mean, std = DagGnn.prepare(train_cond, train_free)
+    X_val, _, _ = DagGnn.prepare(val_cond, val_free, mean, std)
+    d = X_fit.shape[1]
+    lines = []
+    if args.dep_model == 'daggnn_gat':
+        allowed = np.ones((d, d))
+        allowed[:, :n_c] = 0                       # nothing can cause age / dependents
+        log('[*] learning the DAG-GNN graph ...')
+        A = DagGnn.learn_dag_gnn(X_fit, allowed=allowed, seed=args.seed, log=lambda s: None)
+        B = DagGnn.binarize(A, args.daggnn_threshold)
+        lines += [f'DEPENDENCY MODEL: daggnn_gat (GAT on the DAG-GNN graph, threshold {args.daggnn_threshold}, '
+                  f'{int(B.sum())} arrows)'] + ['    ' + e for e in DagGnn.edge_list(B, all_names, A)]
+    else:
+        B = (np.ones((d, d)) - np.eye(d)).astype(int)
+        B[:, :n_c] = 0                             # every feature may use every other one, except to predict age / dependents
+        lines += [f'DEPENDENCY MODEL: gat_full (GAT on the fully connected graph, {int(B.sum())} arrows)']
+    M = DagGnn.parent_mask(B)                      # M[i, j] = 1 if j is a parent of i
+    targets = np.arange(d) >= n_c                  # only the free features are predicted and scored
+    log('[*] training the GAT ...')
+    gat = fit_gat(X_fit, X_val, M, targets, seed=args.seed, log=lambda s: None)
+    scorer = GatScorer(gat, mean, std, mode=args.gat_agg)
+    scorer.calibrate(X_val, quantile=args.dep_quantile)
+    unscored = [all_names[i] for i in range(n_c, d) if M[i].sum() == 0]
+    lines.append(f'  score of a person = {args.gat_agg} over features of |x - GAT guess| / sigma')
+    lines.append(f'  features never scored (no parents): {", ".join(unscored) if unscored else "none"}')
+    return scorer, lines
 
 
 def sparsity_changed(orig_free, cf_free, types, train_free, tol):
@@ -79,7 +173,7 @@ def plausibility_ok(cf_free, types, train_free):
     return inside & whole
 
 
-def evaluate(cf, info, clf, out, types_dict, n_c, k, sparsity_tol, scorer=None):
+def evaluate(cf, info, clf, out, types_dict, n_c, k, sparsity_tol, scorer=None, judge=None, judge_line=None):
     # All metrics for one set of counterfactuals (cf: points x k x features, NaN = not found)
     originals = out['test_counter'][0]                 # [conditioning, free], same order as cf
     n_points = originals.shape[0]
@@ -120,6 +214,11 @@ def evaluate(cf, info, clf, out, types_dict, n_c, k, sparsity_tol, scorer=None):
         if scorer is not None:
             m['dep_score'] = scorer.score(originals[ok, :n_c], cf_free)
             m['dep_pass'] = m['dep_score'] <= scorer.threshold
+
+        # Synthetic data only: the TRUE score, from the real equations (independent of every method)
+        if judge is not None:
+            m['true_score'] = judge(originals[ok, :n_c], cf_free)
+            m['true_pass'] = m['true_score'] <= judge_line
     return m
 
 
@@ -154,9 +253,12 @@ def method_lines(name, m, free_names, train_free, sparsity_tol, scorer):
         if bad:
             w(f'    {fname:40s} {bad} implausible values (training range {lo:g} .. {hi:g})')
     if scorer is not None:
-        w(f'  dependency score (DirectLiNGAM graph, lower = fits better): mean {m["dep_score"].mean():.3f}, '
+        w(f'  dependency score (the chosen dependency model, lower = fits better): mean {m["dep_score"].mean():.3f}, '
           f'median {np.median(m["dep_score"]):.3f}')
         w(f'  share passing the pass line {scorer.threshold:.3f}: {m["dep_pass"].mean():.4f}')
+    if 'true_score' in m:
+        w(f'  TRUE dependency score (real equations): mean {m["true_score"].mean():.3f}, '
+          f'median {np.median(m["true_score"]):.3f}; share respecting the true rules: {m["true_pass"].mean():.4f}')
     return lines
 
 
@@ -167,9 +269,14 @@ def main():
     d = args.data_dir
 
     # ---------- 1. Load the data ----------
-    data, types_dict, _ = Helpers.read_data(d + 'give_me_x.csv', d + 'give_me_types.csv')
-    data_c, types_dict_c, _ = Helpers.read_data(d + 'give_me_x_c.csv', d + 'give_me_types_c.csv')
-    y = np.loadtxt(d + 'give_me_y.csv', delimiter=',').reshape(-1, 1)
+    judge, judge_line = None, None
+    if args.data == 'gmsc':
+        data, types_dict, _ = Helpers.read_data(d + 'give_me_x.csv', d + 'give_me_types.csv')
+        data_c, types_dict_c, _ = Helpers.read_data(d + 'give_me_x_c.csv', d + 'give_me_types_c.csv')
+        y = np.loadtxt(d + 'give_me_y.csv', delimiter=',').reshape(-1, 1)
+    else:
+        data, types_dict, data_c, types_dict_c, y = load_synthetic(args.syn_csv)
+        judge = true_judge(args.syn_csv)
     n_input = data.shape[1] + data_c.shape[1]
     print(f'[*] data: {data.shape[0]} rows, {data.shape[1]} free + {data_c.shape[1]} conditioning features')
 
@@ -200,25 +307,35 @@ def main():
             raise ValueError(f'unknown method {name}; choose from {list(DEP_MODES)}')
     n_c = data_c.shape[1]
     n_free = data.shape[1]
-    free_names = FREE_NAMES if len(FREE_NAMES) == n_free else [f'x{i}' for i in range(n_free)]
-    all_names = (['age', 'NumberOfDependents'] if n_c == 2 else [f'c{i}' for i in range(n_c)]) + free_names
+    if args.data == 'synthetic':
+        free_names, all_names = SYN_FREE, SYN_COND + SYN_FREE
+    else:
+        free_names = FREE_NAMES if len(FREE_NAMES) == n_free else [f'x{i}' for i in range(n_free)]
+        all_names = (['age', 'NumberOfDependents'] if n_c == 2 else [f'c{i}' for i in range(n_c)]) + free_names
     train_free, train_cond = out['training'][1], out['training'][2]
 
-    scorer, time_graph, n_val = None, 0.0, 0
+    scorer, time_graph, n_val, dep_lines = None, 0.0, 0, []
     if any(DEP_MODES[m] != 'none' for m in methods):
-        # Hold out val_share of the training rows: graph learned on the rest, pass line set on these
+        # Hold out val_share of the training rows: graph/GAT learned on the rest, pass line set on these
         perm = np.random.RandomState(args.seed).permutation(train_free.shape[0])
         n_val = int(args.val_share * len(perm))
         val_idx, fit_idx = perm[:n_val], perm[n_val:]
         t0 = time.time()
-        scorer = DependencyScorer(train_cond[fit_idx], train_free[fit_idx],
-                                  train_cond[val_idx], train_free[val_idx], args.dep_quantile)
+        scorer, dep_lines = build_scorer(args, train_cond[fit_idx], train_free[fit_idx],
+                                         train_cond[val_idx], train_free[val_idx], all_names)
         time_graph = time.time() - t0
-        print(f'[*] DirectLiNGAM graph learned in {time_graph:.1f} s, pass line {scorer.threshold:.3f}')
+        print(f'[*] dependency model {args.dep_model} built in {time_graph:.1f} s, pass line {scorer.threshold:.3f}')
+
+    if judge is not None:
+        # Pass line of the TRUE score: 99% of real training people respect the true rules by this line
+        judge_line = float(np.quantile(judge(train_cond, train_free), 0.99))
+        print(f'[*] true-equation judge: pass line {judge_line:.3f} (99% of real training rows pass)')
 
     # ---------- 5. Counterfactual search + metrics, once per method ----------
     results, cf_files = {}, []
     os.makedirs(args.out_dir, exist_ok=True)
+    # File-name tag: empty for the Milestone 1 setting (GMSC + linear_lingam), otherwise e.g. "synthetic_gat_full_"
+    tag = '' if (args.data == 'gmsc' and args.dep_model == 'linear_lingam') else f'{args.data}_{args.dep_model}_'
     names = [f'c{i}' for i in range(n_c)] + [f'x{i}' for i in range(n_free)]
     header = ['point', 'cf_number', 'valid'] + ['orig_' + n for n in names] + ['cf_' + n for n in names]
     originals = out['test_counter'][0]
@@ -231,14 +348,14 @@ def main():
                                                   step_size=args.step_size, max_step=args.max_step,
                                                   dependency=scorer, dep_mode=DEP_MODES[name],
                                                   dep_weight=args.dep_weight)
-        m = evaluate(cf, info, clf, out, types_dict, n_c, args.k, args.sparsity_tol, scorer)
+        m = evaluate(cf, info, clf, out, types_dict, n_c, args.k, args.sparsity_tol, scorer, judge, judge_line)
         m['time_search'] = time.time() - t0
         results[name] = m
 
-        # Save this method's counterfactuals
+        # Save this method's counterfactuals (Milestone 1 settings keep their old file names)
         rows = [[i, j, int(m['valid'][i, j])] + list(originals[i]) + list(cf[i, j])
                 for i in range(m['n_points']) for j in range(args.k)]
-        cf_file = os.path.join(args.out_dir, f'counterfactuals_{name}.csv')
+        cf_file = os.path.join(args.out_dir, f'counterfactuals_{tag}{name}.csv')
         np.savetxt(cf_file, np.array(rows, dtype=float).reshape(-1, len(header)), delimiter=',',
                    header=','.join(header), comments='', fmt='%.6g')
         cf_files.append(cf_file)
@@ -257,7 +374,8 @@ def main():
 
     lines = []
     w = lines.append
-    w('C-CHVAE (TF2 port) on Give Me Some Credit: ' + ', '.join(methods))
+    data_name = 'Give Me Some Credit' if args.data == 'gmsc' else 'synthetic data (known true equations)'
+    w(f'C-CHVAE (TF2 port) on {data_name}: ' + ', '.join(methods))
     w('=' * 60)
     w(f'command options: {vars(args)}')
     w('')
@@ -268,19 +386,22 @@ def main():
     w('')
 
     if scorer is not None:
-        w('DEPENDENCY GRAPH (DirectLiNGAM on log(1+x) features; age and dependents forced first)')
+        lines.extend(dep_lines)
         w(f'  learned on {train_free.shape[0] - n_val} training rows; pass line set on {n_val} held-out '
           f'training rows ({args.dep_quantile:.0%} of them pass): {scorer.threshold:.3f}')
-        w('  causal order: ' + ' -> '.join(all_names[i] for i in scorer.lingam.causal_order_))
-        w('  arrows (parent -> child, weight on the log scale):')
-        for e in scorer.edges(all_names):
-            w('    ' + e)
-        w(f'  time to learn the graph and pass line: {time_graph:.2f} s')
+        w(f'  time to build the dependency model and pass line: {time_graph:.2f} s')
         orig_score = scorer.score(originals[:, :n_c], originals[:, n_c:])
         w(f'  for reference, the ORIGINAL rejected people: mean dependency score {orig_score.mean():.3f}, '
           f'{(orig_score <= scorer.threshold).mean():.1%} pass the line')
-        w('  NOTE: the dependency score uses the same graph that filter/rank use, so it favours them '
+        w('  NOTE: the dependency score uses the same model that filter/rank use, so it favours them '
           'by construction')
+        w('')
+    if judge is not None:
+        orig_true = judge(originals[:, :n_c], originals[:, n_c:])
+        w('TRUE-EQUATION JUDGE (synthetic only; uses the real equations, independent of every method)')
+        w(f'  pass line {judge_line:.3f} = 99th percentile of real training rows')
+        w(f'  ORIGINAL rejected people: mean true score {orig_true.mean():.3f}, '
+          f'{(orig_true <= judge_line).mean():.1%} respect the true rules')
         w('')
 
     if len(methods) > 1:
@@ -306,6 +427,9 @@ def main():
         row('plausibility (all in training range)', lambda r: r['plaus'].all(1).mean())
         row('dependency score (lower better)', lambda r: r['dep_score'].mean(), '{:.3f}')
         row('share passing dependency line', lambda r: r['dep_pass'].mean())
+        if judge is not None:
+            row('TRUE score, real equations (lower better)', lambda r: r['true_score'].mean(), '{:.3f}')
+            row('share respecting the TRUE rules', lambda r: r['true_pass'].mean())
         row('search steps per point', lambda r: r['steps'], '{:.1f}')
         row('search time per point (s)', lambda r: r['time_mean'], '{:.3f}')
         row('approved candidates kept', lambda r: r['n_kept'] / r['n_approved'], '{:.1%}')
@@ -326,7 +450,7 @@ def main():
     w(f'  classifier (split + 2 grid searches): {time_clf:.1f} s')
     w(f'  C-CHVAE training: {time_train:.1f} s')
     if scorer is not None:
-        w(f'  dependency graph (DirectLiNGAM) + pass line: {time_graph:.1f} s')
+        w(f'  dependency model ({args.dep_model}) + pass line: {time_graph:.1f} s')
     for name in methods:
         r = results[name]
         w(f'  counterfactual search, {name}: {r["time_search"]:.1f} s '
@@ -358,6 +482,7 @@ def main():
     report = '\n'.join(lines)
     print('\n' + report)
     out_name = 'results_baseline.txt' if methods == ['baseline'] else 'results_dependency.txt'
+    out_name = tag + out_name               # e.g. synthetic_gat_full_results_dependency.txt
     with open(os.path.join(args.out_dir, out_name), 'w') as f:
         f.write(report + '\n')
 

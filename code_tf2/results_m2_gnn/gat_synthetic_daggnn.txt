@@ -1,0 +1,57 @@
+﻿rows: fit 14000, validation 3000, test 3000
+  round  1: recon 3.515  kl 1.246  h(A) 6.63e-02  lam 0.00e+00  c 1e+00
+  round  2: recon 3.590  kl 1.169  h(A) 7.41e-02  lam 6.63e-02  c 1e+00
+  round  3: recon 3.502  kl 1.127  h(A) 2.79e-02  lam 1.40e-01  c 1e+01
+  round  4: recon 3.420  kl 1.201  h(A) 8.48e-03  lam 4.19e-01  c 1e+02
+  round  5: recon 3.805  kl 1.074  h(A) 2.22e-03  lam 1.27e+00  c 1e+03
+  round  6: recon 3.680  kl 1.165  h(A) 8.45e-04  lam 3.49e+00  c 1e+04
+  round  7: recon 3.648  kl 1.136  h(A) 1.96e-04  lam 1.19e+01  c 1e+05
+  round  8: recon 3.781  kl 1.164  h(A) 8.77e-05  lam 3.15e+01  c 1e+05
+  round  9: recon 3.900  kl 1.140  h(A) 3.43e-05  lam 4.03e+01  c 1e+06
+  round 10: recon 3.569  kl 1.164  h(A) 1.34e-05  lam 7.46e+01  c 1e+07
+  round 11: recon 3.523  kl 1.086  h(A) 1.91e-06  lam 2.08e+02  c 1e+08
+  round 12: recon 3.577  kl 1.006  h(A) 0.00e+00  lam 3.99e+02  c 1e+08
+graph "daggnn": 12 arrows;  vs true graph: {'shd': 7, 'tpr': 0.6153846153846154, 'fdr': 0.3333333333333333}
+training the GAT:
+  epoch  1: validation error 0.4765
+  epoch  2: validation error 0.4142
+  epoch  3: validation error 0.4120
+  epoch  4: validation error 0.4028
+  epoch  5: validation error 0.4020
+  epoch  6: validation error 0.3997
+  epoch  7: validation error 0.3987
+  epoch  8: validation error 0.3974
+  epoch  9: validation error 0.3954
+  epoch 10: validation error 0.3994
+  epoch 11: validation error 0.3946
+  epoch 12: validation error 0.3962
+  epoch 13: validation error 0.3976
+  epoch 14: validation error 0.3955
+  epoch 15: validation error 0.3944
+  epoch 16: validation error 0.3950
+  epoch 17: validation error 0.3933
+  epoch 18: validation error 0.3950
+  epoch 19: validation error 0.3941
+  epoch 20: validation error 0.3963
+  epoch 21: validation error 0.3960
+  epoch 22: validation error 0.3966
+  epoch 23: validation error 0.3938
+
+R^2 on test rows (1 = perfect, 0 = useless), per feature that has parents
+feature                       (a) LiNGAM  (b) DAG-GNN  (c) linear   (d) GAT
+monthly_income                     0.003        0.247       0.278     0.311
+num_dependents                     0.338        0.393       0.338     0.612
+open_credit_lines                  0.661        0.291       0.345     0.645
+debt_ratio                         0.846        0.799       0.857     0.893
+revolving_utilization              0.859        0.662       0.743     0.760
+times_late_30_59                   0.488        0.443       0.472     0.547
+times_late_60_89                   0.516        0.446       0.516     0.525
+times_late_90                      0.516        0.468       0.495     0.523
+real_estate_loans                  0.611        0.506       0.611     0.614
+average                            0.537        0.473       0.517     0.603
+
+Corruption test: can the score tell a real row from a row with one feature swapped in from another person?
+  AUC of the old linear (DirectLiNGAM) score: 0.715
+  AUC of the GAT score:                      0.709
+  (0.5 = guessing, 1.0 = perfect).  GAT pass line (99% of real validation rows pass): 2.96
+  share of corrupted rows the GAT line rejects: 24.4%

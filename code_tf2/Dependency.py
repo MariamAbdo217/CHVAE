@@ -308,25 +308,54 @@ if __name__ == '__main__':
     import DagGnn
 
     p = argparse.ArgumentParser()
-    p.add_argument('--syn_csv', required=True)
-    p.add_argument('--syn_adj', required=True)
+    p.add_argument('--syn_csv', default='', help='synthetic data (CSV with header)')
+    p.add_argument('--syn_adj', default='', help='true graph of the synthetic data')
+    p.add_argument('--gmsc', action='store_true', help='use the real Give Me Some Credit data instead')
+    p.add_argument('--data_dir', default='../data/givme/', help='GMSC folder (only with --gmsc)')
     p.add_argument('--graph', default='daggnn', choices=['daggnn', 'true', 'full'])
     p.add_argument('--threshold', type=float, default=0.2, help='DAG-GNN arrow threshold')
     p.add_argument('--A_file', default='', help='load a saved DAG-GNN weighted matrix instead of learning one')
     p.add_argument('--seed', type=int, default=619)
     p.add_argument('--out_dir', default='.')
     a = p.parse_args()
+    os.makedirs(a.out_dir, exist_ok=True)
 
-    raw, names, B_true = DagGnn.load_synthetic(a.syn_csv, a.syn_adj)
-    d, n_c = raw.shape[1], 1                         # `age` plays the role of the conditioning feature
-    X_all, mean, std = DagGnn.prepare(raw[:, :n_c], raw[:, n_c:])
-    perm = np.random.RandomState(a.seed).permutation(len(X_all))
-    n_fit, n_val = int(0.7 * len(perm)), int(0.15 * len(perm))
-    X_fit, X_val, X_test = X_all[perm[:n_fit]], X_all[perm[n_fit:n_fit + n_val]], X_all[perm[n_fit + n_val:]]
+    if a.gmsc:
+        # ---- real data: the SAME split as run_baseline.py (test_size 0.1, random_state 619) ----
+        # fit rows = 90% of the training rows (learn the graph and the GAT),
+        # validation rows = the other 10% (early stopping, sigma, pass line; same rows run_baseline holds out),
+        # test rows = the 10% test split (only used to measure R^2 and the corruption test).
+        from sklearn.model_selection import train_test_split
+        import Helpers
+        from run_baseline import FREE_NAMES
+        if a.graph == 'true':
+            raise SystemExit('--graph true needs a known graph; GMSC has none. Use daggnn or full.')
+        dd = a.data_dir
+        free, _, _ = Helpers.read_data(dd + 'give_me_x.csv', dd + 'give_me_types.csv')
+        cond, _, _ = Helpers.read_data(dd + 'give_me_x_c.csv', dd + 'give_me_types_c.csv')
+        free_tr, free_te, cond_tr, cond_te = train_test_split(free, cond, random_state=619, test_size=0.1)
+        perm = np.random.RandomState(a.seed).permutation(free_tr.shape[0])
+        n_val = int(0.1 * len(perm))
+        val_idx, fit_idx = perm[:n_val], perm[n_val:]
+        n_c = cond.shape[1]                          # age and NumberOfDependents (never changed, never predicted)
+        names = ['age', 'NumberOfDependents'] + FREE_NAMES
+        X_fit, mean, std = DagGnn.prepare(cond_tr[fit_idx], free_tr[fit_idx])          # mean/std from fit rows only
+        X_val, _, _ = DagGnn.prepare(cond_tr[val_idx], free_tr[val_idx], mean, std)
+        X_test, _, _ = DagGnn.prepare(cond_te, free_te, mean, std)
+        d, B_true = X_fit.shape[1], None
+    else:
+        if not (a.syn_csv and a.syn_adj):
+            raise SystemExit('give --syn_csv and --syn_adj, or use --gmsc')
+        raw, names, B_true = DagGnn.load_synthetic(a.syn_csv, a.syn_adj)
+        d, n_c = raw.shape[1], 1                     # `age` plays the role of the conditioning feature
+        X_all, mean, std = DagGnn.prepare(raw[:, :n_c], raw[:, n_c:])
+        perm = np.random.RandomState(a.seed).permutation(len(X_all))
+        n_fit, n_val = int(0.7 * len(perm)), int(0.15 * len(perm))
+        X_fit, X_val, X_test = X_all[perm[:n_fit]], X_all[perm[n_fit:n_fit + n_val]], X_all[perm[n_fit + n_val:]]
     print(f'rows: fit {len(X_fit)}, validation {len(X_val)}, test {len(X_test)}')
 
     # ---- the graph (B[i, j] = 1 means i -> j) ----
-    allowed = np.ones((d, d)); allowed[:, :n_c] = 0  # nothing can cause age
+    allowed = np.ones((d, d)); allowed[:, :n_c] = 0  # nothing can cause the conditioning features
     A = None
     if a.graph == 'true':
         B = B_true
@@ -339,7 +368,11 @@ if __name__ == '__main__':
             A = DagGnn.learn_dag_gnn(X_fit, allowed=allowed, seed=a.seed)
             np.save(os.path.join(a.out_dir, 'daggnn_A_weighted.npy'), A)
         B = DagGnn.binarize(A, a.threshold)
-    print(f'graph "{a.graph}": {int(B.sum())} arrows;  vs true graph: {DagGnn.graph_scores(B_true, B)}')
+    vs_true = f';  vs true graph: {DagGnn.graph_scores(B_true, B)}' if B_true is not None else ''
+    print(f'graph "{a.graph}": {int(B.sum())} arrows{vs_true}')
+    if a.graph == 'daggnn':
+        print('\n'.join('  ' + e for e in DagGnn.edge_list(B, names, A)))
+        np.save(os.path.join(a.out_dir, f'daggnn_A_binary_{a.threshold}.npy'), B)
     M = DagGnn.parent_mask(B)                        # M[i, j] = 1 if j is a parent of i
     targets = np.arange(d) >= n_c                    # only the free features are predicted and scored
 
@@ -361,12 +394,13 @@ if __name__ == '__main__':
 
     cols = [i for i in range(d) if M[i].sum() > 0 and targets[i]]
     print('\nR^2 on test rows (1 = perfect, 0 = useless), per feature that has parents')
-    print(f'{"feature":28s}{"(a) LiNGAM":>12s}{"(b) DAG-GNN":>13s}{"(c) linear":>12s}{"(d) GAT":>10s}')
+    w0 = max(28, max(len(names[i]) for i in cols) + 2)    # width of the feature-name column
+    print(f'{"feature":{w0}s}{"(a) LiNGAM":>12s}{"(b) DAG-GNN":>13s}{"(c) linear":>12s}{"(d) GAT":>10s}')
     rows = {k: r2_per_feature(X_test, v) for k, v in {'a': pred_a, 'b': pred_b, 'c': pred_c, 'd': pred_d}.items()}
     for i in cols:
-        print(f'{names[i]:28s}{rows["a"][i]:12.3f}{rows["b"][i]:13.3f}{rows["c"][i]:12.3f}{rows["d"][i]:10.3f}')
+        print(f'{names[i]:{w0}s}{rows["a"][i]:12.3f}{rows["b"][i]:13.3f}{rows["c"][i]:12.3f}{rows["d"][i]:10.3f}')
     avg = {k: (np.nan if np.all(np.isnan(rows[k][cols])) else np.mean(rows[k][cols])) for k in 'abcd'}
-    print(f'{"average":28s}' + ''.join(f'{avg[k]:{w}.3f}' for k, w in zip('abcd', (12, 13, 12, 10))))
+    print(f'{"average":{w0}s}' + ''.join(f'{avg[k]:{w}.3f}' for k, w in zip('abcd', (12, 13, 12, 10))))
 
     # ---- the score, and a corruption test: swap one feature of a test row with another row's value ----
     scorer = GatScorer(gat, mean, std, mode='max')

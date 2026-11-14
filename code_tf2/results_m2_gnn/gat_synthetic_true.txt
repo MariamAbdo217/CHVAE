@@ -1,0 +1,43 @@
+﻿rows: fit 14000, validation 3000, test 3000
+graph "true": 13 arrows;  vs true graph: {'shd': 0, 'tpr': 1.0, 'fdr': 0.0}
+training the GAT:
+  epoch  1: validation error 0.3865
+  epoch  2: validation error 0.3206
+  epoch  3: validation error 0.3159
+  epoch  4: validation error 0.3143
+  epoch  5: validation error 0.3157
+  epoch  6: validation error 0.3175
+  epoch  7: validation error 0.3128
+  epoch  8: validation error 0.3132
+  epoch  9: validation error 0.3123
+  epoch 10: validation error 0.3147
+  epoch 11: validation error 0.3137
+  epoch 12: validation error 0.3150
+  epoch 13: validation error 0.3154
+  epoch 14: validation error 0.3136
+  epoch 15: validation error 0.3112
+  epoch 16: validation error 0.3132
+  epoch 17: validation error 0.3131
+  epoch 18: validation error 0.3124
+  epoch 19: validation error 0.3125
+  epoch 20: validation error 0.3127
+  epoch 21: validation error 0.3127
+
+R^2 on test rows (1 = perfect, 0 = useless), per feature that has parents
+feature                       (a) LiNGAM  (b) DAG-GNN  (c) linear   (d) GAT
+monthly_income                     0.003          nan       0.003     0.910
+num_dependents                     0.338          nan       0.139     0.609
+open_credit_lines                  0.661          nan       0.660     0.672
+debt_ratio                         0.846          nan       0.843     0.884
+revolving_utilization              0.859          nan       0.857     0.871
+times_late_30_59                   0.488          nan       0.472     0.552
+times_late_60_89                   0.516          nan       0.516     0.526
+times_late_90                      0.516          nan       0.510     0.562
+real_estate_loans                  0.611          nan       0.611     0.615
+average                            0.537          nan       0.512     0.689
+
+Corruption test: can the score tell a real row from a row with one feature swapped in from another person?
+  AUC of the old linear (DirectLiNGAM) score: 0.715
+  AUC of the GAT score:                      0.742
+  (0.5 = guessing, 1.0 = perfect).  GAT pass line (99% of real validation rows pass): 2.74
+  share of corrupted rows the GAT line rejects: 32.8%

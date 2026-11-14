@@ -1,0 +1,113 @@
+﻿synthetic data: 20000 rows, 10 features, 13 true arrows
+true arrows:
+  age -> monthly_income
+  age -> num_dependents
+  age -> open_credit_lines
+  monthly_income -> open_credit_lines
+  monthly_income -> debt_ratio
+  monthly_income -> real_estate_loans
+  num_dependents -> debt_ratio
+  open_credit_lines -> revolving_utilization
+  debt_ratio -> revolving_utilization
+  revolving_utilization -> times_late_30_59
+  revolving_utilization -> times_late_90
+  times_late_30_59 -> times_late_60_89
+  times_late_60_89 -> times_late_90
+
+DirectLiNGAM: {'shd': 25, 'tpr': 0.9230769230769231, 'fdr': 0.6666666666666666}
+  age -> monthly_income
+  age -> num_dependents
+  age -> open_credit_lines
+  age -> revolving_utilization
+  age -> times_late_30_59
+  monthly_income -> num_dependents
+  monthly_income -> open_credit_lines
+  monthly_income -> debt_ratio
+  monthly_income -> revolving_utilization
+  monthly_income -> times_late_30_59
+  monthly_income -> times_late_90
+  monthly_income -> real_estate_loans
+  num_dependents -> open_credit_lines
+  num_dependents -> debt_ratio
+  num_dependents -> revolving_utilization
+  num_dependents -> times_late_30_59
+  num_dependents -> times_late_90
+  num_dependents -> real_estate_loans
+  open_credit_lines -> debt_ratio
+  open_credit_lines -> revolving_utilization
+  open_credit_lines -> times_late_30_59
+  open_credit_lines -> times_late_60_89
+  open_credit_lines -> times_late_90
+  open_credit_lines -> real_estate_loans
+  debt_ratio -> revolving_utilization
+  debt_ratio -> times_late_30_59
+  debt_ratio -> times_late_60_89
+  debt_ratio -> times_late_90
+  debt_ratio -> real_estate_loans
+  revolving_utilization -> times_late_30_59
+  revolving_utilization -> real_estate_loans
+  times_late_30_59 -> times_late_60_89
+  times_late_30_59 -> times_late_90
+  times_late_30_59 -> real_estate_loans
+  times_late_60_89 -> times_late_90
+  times_late_90 -> real_estate_loans
+  round  1: recon 3.466  kl 1.198  h(A) 7.35e-02  lam 0.00e+00  c 1e+00
+  round  2: recon 3.486  kl 1.129  h(A) 6.62e-02  lam 7.35e-02  c 1e+00
+  round  3: recon 3.480  kl 1.181  h(A) 2.51e-02  lam 1.40e-01  c 1e+01
+  round  4: recon 3.625  kl 1.139  h(A) 7.76e-03  lam 3.91e-01  c 1e+02
+  round  5: recon 3.906  kl 1.106  h(A) 2.60e-03  lam 1.17e+00  c 1e+03
+  round  6: recon 3.564  kl 1.120  h(A) 6.62e-04  lam 3.77e+00  c 1e+04
+  round  7: recon 4.034  kl 1.170  h(A) 2.22e-04  lam 1.04e+01  c 1e+05
+  round  8: recon 3.791  kl 1.086  h(A) 3.91e-05  lam 3.26e+01  c 1e+06
+  round  9: recon 3.765  kl 1.158  h(A) 1.62e-05  lam 7.17e+01  c 1e+06
+  round 10: recon 3.563  kl 1.231  h(A) 9.54e-06  lam 8.79e+01  c 1e+07
+  round 11: recon 3.925  kl 1.160  h(A) 1.91e-06  lam 1.83e+02  c 1e+08
+  round 12: recon 3.839  kl 1.023  h(A) 9.54e-07  lam 3.74e+02  c 1e+08
+
+DAG-GNN, threshold 0.1: {'shd': 9, 'tpr': 0.6923076923076923, 'fdr': 0.47058823529411764}
+  age -> monthly_income  (weight -0.132)
+  age -> num_dependents  (weight -0.245)
+  age -> open_credit_lines  (weight +0.405)
+  monthly_income -> num_dependents  (weight +0.434)
+  monthly_income -> debt_ratio  (weight -0.379)
+  monthly_income -> revolving_utilization  (weight -0.418)
+  monthly_income -> times_late_30_59  (weight -0.109)
+  monthly_income -> real_estate_loans  (weight +0.405)
+  open_credit_lines -> monthly_income  (weight +0.284)
+  open_credit_lines -> revolving_utilization  (weight -0.204)
+  debt_ratio -> num_dependents  (weight +0.174)
+  debt_ratio -> times_late_30_59  (weight +0.146)
+  revolving_utilization -> debt_ratio  (weight +0.299)
+  revolving_utilization -> times_late_30_59  (weight +0.214)
+  times_late_30_59 -> times_late_60_89  (weight +0.373)
+  times_late_30_59 -> times_late_90  (weight +0.121)
+  times_late_60_89 -> times_late_90  (weight +0.327)
+
+DAG-GNN, threshold 0.2: {'shd': 7, 'tpr': 0.6153846153846154, 'fdr': 0.3333333333333333}
+  age -> num_dependents  (weight -0.245)
+  age -> open_credit_lines  (weight +0.405)
+  monthly_income -> num_dependents  (weight +0.434)
+  monthly_income -> debt_ratio  (weight -0.379)
+  monthly_income -> revolving_utilization  (weight -0.418)
+  monthly_income -> real_estate_loans  (weight +0.405)
+  open_credit_lines -> monthly_income  (weight +0.284)
+  open_credit_lines -> revolving_utilization  (weight -0.204)
+  revolving_utilization -> debt_ratio  (weight +0.299)
+  revolving_utilization -> times_late_30_59  (weight +0.214)
+  times_late_30_59 -> times_late_60_89  (weight +0.373)
+  times_late_60_89 -> times_late_90  (weight +0.327)
+
+DAG-GNN, threshold 0.3: {'shd': 10, 'tpr': 0.38461538461538464, 'fdr': 0.2857142857142857}
+  age -> open_credit_lines  (weight +0.405)
+  monthly_income -> num_dependents  (weight +0.434)
+  monthly_income -> debt_ratio  (weight -0.379)
+  monthly_income -> revolving_utilization  (weight -0.418)
+  monthly_income -> real_estate_loans  (weight +0.405)
+  times_late_30_59 -> times_late_60_89  (weight +0.373)
+  times_late_60_89 -> times_late_90  (weight +0.327)
+
+DAG-GNN, threshold 0.4: {'shd': 13, 'tpr': 0.15384615384615385, 'fdr': 0.5}
+  age -> open_credit_lines  (weight +0.405)
+  monthly_income -> num_dependents  (weight +0.434)
+  monthly_income -> revolving_utilization  (weight -0.418)
+  monthly_income -> real_estate_loans  (weight +0.405)

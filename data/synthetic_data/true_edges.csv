@@ -1,0 +1,14 @@
+parent,child,type,description
+age,monthly_income,nonlinear,inverted U: income peaks around age 48
+age,num_dependents,nonlinear,inverted U: dependents peak around age 40
+age,open_credit_lines,linear,+0.08 lines per year of age
+monthly_income,open_credit_lines,linear,"+0.8 lines per 1,000 income"
+monthly_income,debt_ratio,nonlinear,"1200 / income: debt ratio falls as income rises, steeply at low income"
+num_dependents,debt_ratio,linear,+0.05 per dependent
+debt_ratio,revolving_utilization,nonlinear,S-curve (sigmoid) centred at debt ratio 0.4
+open_credit_lines,revolving_utilization,linear,-0.025 per open line (more credit spreads the balance)
+revolving_utilization,times_late_30_59,nonlinear,"cubic: 3 * utilization^3, late payments explode at high utilization"
+times_late_30_59,times_late_60_89,linear,0.5 x the 30-59 count
+times_late_60_89,times_late_90,linear,0.6 x the 60-89 count
+revolving_utilization,times_late_90,nonlinear,"threshold: 4 * max(0, utilization - 0.7)"
+monthly_income,real_estate_loans,linear,"+0.25 loans per 1,000 income"

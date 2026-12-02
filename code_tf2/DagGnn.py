@@ -198,6 +198,35 @@ def load_synthetic(csv_path, adjacency_path):
     return data[:, keep], names, B_true
 
 
+# Real datasets: file names and feature names (conditioning features first, then free features)
+GMSC_NAMES = ['age', 'NumberOfDependents', 'RevolvingUtilizationOfUnsecuredLines',
+              'NumberOfTime30-59DaysPastDueNotWorse', 'DebtRatio', 'MonthlyIncome',
+              'NumberOfOpenCreditLinesAndLoans', 'NumberOfTimes90DaysLate', 'NumberRealEstateLoansOrLines',
+              'NumberOfTime60-89DaysPastDueNotWorse']
+HELOC_NAMES = ['ExternalRiskEstimate', 'MSinceOldestTradeOpen', 'AverageMInFile',          # conditioning (fixed)
+               'MSinceMostRecentTradeOpen', 'NumSatisfactoryTrades', 'NumTrades60Ever2DerogPubRec',
+               'NumTrades90Ever2DerogPubRec', 'PercentTradesNeverDelq', 'MaxDelq2PublicRecLast12M',
+               'MaxDelqEver', 'NumTotalTrades', 'NumTradesOpeninLast12M', 'PercentInstallTrades',
+               'NumInqLast6M', 'NumInqLast6Mexcl7days', 'NetFractionRevolvingBurden',
+               'NumRevolvingTradesWBalance', 'NumInstallTradesWBalance',
+               'NumBank2NatlTradesWHighUtilization', 'PercentTradesWBalance']
+REAL_DATA = {'gmsc': ('../data/givme/', 'give_me', GMSC_NAMES),
+             'heloc': ('../data/heloc/', 'heloc', HELOC_NAMES)}
+
+
+def load_real(dataset, data_dir=None):
+    # Loads a real dataset and makes the SAME train/test split as run_baseline.py (test 10%, random_state 619).
+    # Returns free_train, free_test, cond_train, cond_test, names (conditioning names first).
+    from sklearn.model_selection import train_test_split
+    default_dir, prefix, names = REAL_DATA[dataset]
+    d = data_dir or default_dir
+    free = np.loadtxt(d + prefix + '_x.csv', delimiter=',', ndmin=2)
+    cond = np.loadtxt(d + prefix + '_x_c.csv', delimiter=',', ndmin=2)
+    assert free.shape[1] + cond.shape[1] == len(names), 'column count does not match the feature names'
+    free_tr, free_te, cond_tr, cond_te = train_test_split(free, cond, random_state=619, test_size=0.1)
+    return free_tr, free_te, cond_tr, cond_te, names
+
+
 if __name__ == '__main__':
     import argparse
     p = argparse.ArgumentParser()
@@ -205,8 +234,9 @@ if __name__ == '__main__':
     p.add_argument('--syn_csv', default='synthetic_credit_clean.csv')
     p.add_argument('--syn_adj', default='true_adjacency.csv')
     p.add_argument('--no_slog', action='store_true', help='skip the log transform (synthetic only)')
-    p.add_argument('--gmsc', action='store_true')
-    p.add_argument('--data_dir', default='../data/givme/')
+    p.add_argument('--gmsc', action='store_true', help='same as --dataset gmsc')
+    p.add_argument('--dataset', default='', choices=['', 'gmsc', 'heloc'], help='a real dataset')
+    p.add_argument('--data_dir', default=None, help='folder of the real dataset (default: ../data/givme/ or ../data/heloc/)')
     p.add_argument('--seed', type=int, default=619)
     p.add_argument('--rounds', type=int, default=12)
     p.add_argument('--steps', type=int, default=1000)
@@ -235,20 +265,16 @@ if __name__ == '__main__':
             print(f'\nDAG-GNN, threshold {thr}: {graph_scores(B_true, B)}')
             print('\n'.join('  ' + e for e in edge_list(B, names, A)))
     if a.gmsc:
-        from sklearn.model_selection import train_test_split
+        a.dataset = 'gmsc'
+    if a.dataset:
         import os
-        import Helpers
         from Dependency import DirectLiNGAM
-        from run_baseline import FREE_NAMES
-        d = a.data_dir
-        data, _, _ = Helpers.read_data(d + 'give_me_x.csv', d + 'give_me_types.csv')
-        data_c, _, _ = Helpers.read_data(d + 'give_me_x_c.csv', d + 'give_me_types_c.csv')
         # Same split and same held-out rows as run_baseline.py
-        free_tr, _, cond_tr, _ = train_test_split(data, data_c, random_state=619, test_size=0.1)
+        free_tr, _, cond_tr, _, names = load_real(a.dataset, a.data_dir)
         perm = np.random.RandomState(a.seed).permutation(free_tr.shape[0])
         fit_idx = perm[int(0.1 * len(perm)):]
-        names = ['age', 'NumberOfDependents'] + FREE_NAMES
         n_c = cond_tr.shape[1]
+        print(f'{a.dataset}: {len(fit_idx)} fit rows, {n_c} conditioning + {free_tr.shape[1]} free features')
         X, mean, std = prepare(cond_tr[fit_idx], free_tr[fit_idx])
         # age and dependents cannot be children (same rule as DirectLiNGAM's "first")
         allowed = np.ones((X.shape[1], X.shape[1]))

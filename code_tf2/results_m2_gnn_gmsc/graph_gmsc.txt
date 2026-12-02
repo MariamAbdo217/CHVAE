@@ -1,15 +1,16 @@
-﻿  round  1: recon 3.239  kl 0.559  h(A) 4.13e-02  lam 0.00e+00  c 1e+00
-  round  2: recon 2.889  kl 0.583  h(A) 8.97e-03  lam 4.13e-02  c 1e+00
-  round  3: recon 3.121  kl 0.588  h(A) 3.99e-03  lam 5.02e-02  c 1e+00
-  round  4: recon 3.091  kl 0.696  h(A) 2.42e-03  lam 5.42e-02  c 1e+01
-  round  5: recon 3.017  kl 0.714  h(A) 1.81e-03  lam 7.84e-02  c 1e+02
-  round  6: recon 3.106  kl 0.653  h(A) 5.46e-04  lam 2.60e-01  c 1e+03
-  round  7: recon 3.223  kl 0.544  h(A) 1.75e-04  lam 8.05e-01  c 1e+04
-  round  8: recon 3.672  kl 0.817  h(A) 6.20e-05  lam 2.56e+00  c 1e+05
-  round  9: recon 2.921  kl 0.757  h(A) 3.62e-05  lam 8.76e+00  c 1e+06
-  round 10: recon 2.994  kl 0.760  h(A) 1.34e-05  lam 4.50e+01  c 1e+07
-  round 11: recon 3.087  kl 0.758  h(A) 2.86e-06  lam 1.79e+02  c 1e+08
-  round 12: recon 3.170  kl 0.870  h(A) 0.00e+00  lam 4.65e+02  c 1e+08
+﻿gmsc: 97418 fit rows, 2 conditioning + 8 free features
+  round  1: recon 3.369  kl 0.574  h(A) 3.68e-02  lam 0.00e+00  c 1e+00
+  round  2: recon 2.978  kl 0.548  h(A) 1.04e-02  lam 3.68e-02  c 1e+00
+  round  3: recon 3.232  kl 0.510  h(A) 3.10e-03  lam 4.72e-02  c 1e+01
+  round  4: recon 2.964  kl 0.793  h(A) 1.05e-03  lam 7.83e-02  c 1e+02
+  round  5: recon 3.234  kl 0.760  h(A) 7.50e-04  lam 1.83e-01  c 1e+03
+  round  6: recon 3.011  kl 0.598  h(A) 2.33e-04  lam 9.33e-01  c 1e+04
+  round  7: recon 3.171  kl 0.560  h(A) 5.44e-05  lam 3.26e+00  c 1e+05
+  round  8: recon 3.397  kl 1.014  h(A) 1.05e-04  lam 8.70e+00  c 1e+05
+  round  9: recon 2.926  kl 0.754  h(A) 1.72e-05  lam 1.92e+01  c 1e+06
+  round 10: recon 3.096  kl 0.742  h(A) 1.81e-05  lam 3.64e+01  c 1e+06
+  round 11: recon 3.287  kl 0.750  h(A) 7.63e-06  lam 5.45e+01  c 1e+07
+  round 12: recon 3.194  kl 0.836  h(A) 9.54e-07  lam 1.31e+02  c 1e+08
 
 DirectLiNGAM edges (for comparison):
   age -> RevolvingUtilizationOfUnsecuredLines
@@ -48,28 +49,28 @@ DirectLiNGAM edges (for comparison):
   NumberOfTime60-89DaysPastDueNotWorse -> NumberOfTimes90DaysLate
 
 DAG-GNN edges at threshold 0.1 (13 edges):
-  age -> MonthlyIncome  (weight +0.156)
-  age -> NumberOfTimes90DaysLate  (weight +0.120)
-  NumberOfDependents -> MonthlyIncome  (weight +0.141)
-  NumberOfDependents -> NumberOfTimes90DaysLate  (weight +0.104)
-  DebtRatio -> MonthlyIncome  (weight -0.808)
-  NumberOfOpenCreditLinesAndLoans -> NumberOfTime30-59DaysPastDueNotWorse  (weight -0.217)
-  NumberOfOpenCreditLinesAndLoans -> MonthlyIncome  (weight +0.185)
+  age -> MonthlyIncome  (weight +0.164)
+  age -> NumberOfTimes90DaysLate  (weight +0.121)
+  NumberOfDependents -> MonthlyIncome  (weight +0.171)
+  NumberOfDependents -> NumberOfTimes90DaysLate  (weight +0.110)
+  DebtRatio -> MonthlyIncome  (weight -0.809)
+  NumberOfOpenCreditLinesAndLoans -> NumberOfTime30-59DaysPastDueNotWorse  (weight -0.246)
+  NumberOfOpenCreditLinesAndLoans -> DebtRatio  (weight +0.105)
+  NumberOfOpenCreditLinesAndLoans -> MonthlyIncome  (weight +0.190)
   NumberOfTimes90DaysLate -> NumberOfTime30-59DaysPastDueNotWorse  (weight +0.155)
-  NumberOfTimes90DaysLate -> NumberOfOpenCreditLinesAndLoans  (weight -0.106)
-  NumberRealEstateLoansOrLines -> DebtRatio  (weight +0.107)
-  NumberRealEstateLoansOrLines -> MonthlyIncome  (weight +0.146)
-  NumberRealEstateLoansOrLines -> NumberOfOpenCreditLinesAndLoans  (weight +0.147)
-  NumberOfTime60-89DaysPastDueNotWorse -> NumberOfTime30-59DaysPastDueNotWorse  (weight +0.327)
+  NumberOfTimes90DaysLate -> NumberOfOpenCreditLinesAndLoans  (weight -0.118)
+  NumberRealEstateLoansOrLines -> MonthlyIncome  (weight +0.160)
+  NumberRealEstateLoansOrLines -> NumberOfOpenCreditLinesAndLoans  (weight +0.128)
+  NumberOfTime60-89DaysPastDueNotWorse -> NumberOfTime30-59DaysPastDueNotWorse  (weight +0.311)
 
 DAG-GNN edges at threshold 0.2 (3 edges):
-  DebtRatio -> MonthlyIncome  (weight -0.808)
-  NumberOfOpenCreditLinesAndLoans -> NumberOfTime30-59DaysPastDueNotWorse  (weight -0.217)
-  NumberOfTime60-89DaysPastDueNotWorse -> NumberOfTime30-59DaysPastDueNotWorse  (weight +0.327)
+  DebtRatio -> MonthlyIncome  (weight -0.809)
+  NumberOfOpenCreditLinesAndLoans -> NumberOfTime30-59DaysPastDueNotWorse  (weight -0.246)
+  NumberOfTime60-89DaysPastDueNotWorse -> NumberOfTime30-59DaysPastDueNotWorse  (weight +0.311)
 
 DAG-GNN edges at threshold 0.3 (2 edges):
-  DebtRatio -> MonthlyIncome  (weight -0.808)
-  NumberOfTime60-89DaysPastDueNotWorse -> NumberOfTime30-59DaysPastDueNotWorse  (weight +0.327)
+  DebtRatio -> MonthlyIncome  (weight -0.809)
+  NumberOfTime60-89DaysPastDueNotWorse -> NumberOfTime30-59DaysPastDueNotWorse  (weight +0.311)
 
 DAG-GNN edges at threshold 0.4 (1 edges):
-  DebtRatio -> MonthlyIncome  (weight -0.808)
+  DebtRatio -> MonthlyIncome  (weight -0.809)

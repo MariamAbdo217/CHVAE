@@ -1,0 +1,73 @@
+﻿rows: fit 6715, validation 746, test 830
+graph "daggnn": 21 arrows
+  ExternalRiskEstimate -> MaxDelq2PublicRecLast12M  (weight +0.207)
+  ExternalRiskEstimate -> NetFractionRevolvingBurden  (weight -0.253)
+  AverageMInFile -> NumSatisfactoryTrades  (weight +0.224)
+  AverageMInFile -> NumTradesOpeninLast12M  (weight -0.227)
+  NumSatisfactoryTrades -> NumTotalTrades  (weight +0.408)
+  NumSatisfactoryTrades -> NumRevolvingTradesWBalance  (weight +0.268)
+  NumSatisfactoryTrades -> NumInstallTradesWBalance  (weight +0.249)
+  NumTrades60Ever2DerogPubRec -> NumTrades90Ever2DerogPubRec  (weight +0.510)
+  PercentTradesNeverDelq -> NumSatisfactoryTrades  (weight +0.268)
+  PercentTradesNeverDelq -> NumTrades60Ever2DerogPubRec  (weight -0.226)
+  PercentTradesNeverDelq -> MaxDelqEver  (weight +0.235)
+  MaxDelq2PublicRecLast12M -> MaxDelqEver  (weight +0.255)
+  MaxDelqEver -> NumTrades60Ever2DerogPubRec  (weight -0.227)
+  NumTradesOpeninLast12M -> MSinceMostRecentTradeOpen  (weight -0.382)
+  PercentInstallTrades -> NumRevolvingTradesWBalance  (weight -0.230)
+  PercentInstallTrades -> NumInstallTradesWBalance  (weight +0.223)
+  NumInqLast6Mexcl7days -> NumInqLast6M  (weight +0.660)
+  NetFractionRevolvingBurden -> NumBank2NatlTradesWHighUtilization  (weight +0.244)
+  PercentTradesWBalance -> PercentInstallTrades  (weight +0.220)
+  PercentTradesWBalance -> NetFractionRevolvingBurden  (weight +0.267)
+  PercentTradesWBalance -> NumRevolvingTradesWBalance  (weight +0.267)
+training the GAT:
+  epoch  1: validation error 0.5739
+  epoch  2: validation error 0.5182
+  epoch  3: validation error 0.5077
+  epoch  4: validation error 0.5006
+  epoch  5: validation error 0.4964
+  epoch  6: validation error 0.5007
+  epoch  7: validation error 0.4959
+  epoch  8: validation error 0.4983
+  epoch  9: validation error 0.4929
+  epoch 10: validation error 0.4919
+  epoch 11: validation error 0.4918
+  epoch 12: validation error 0.4940
+  epoch 13: validation error 0.4903
+  epoch 14: validation error 0.4926
+  epoch 15: validation error 0.4908
+  epoch 16: validation error 0.4907
+  epoch 17: validation error 0.4938
+  epoch 18: validation error 0.4931
+  epoch 19: validation error 0.4898
+  epoch 20: validation error 0.4908
+  epoch 21: validation error 0.4928
+  epoch 22: validation error 0.4928
+  epoch 23: validation error 0.4908
+  epoch 24: validation error 0.4925
+  epoch 25: validation error 0.4927
+
+R^2 on test rows (1 = perfect, 0 = useless), per feature that has parents
+feature                               (a) LiNGAM  (b) DAG-GNN  (c) linear   (d) GAT
+MSinceMostRecentTradeOpen                  0.544        0.441       0.536     0.640
+NumSatisfactoryTrades                      0.568        0.343       0.250     0.361
+NumTrades60Ever2DerogPubRec                0.808        0.464       0.502     0.640
+NumTrades90Ever2DerogPubRec                0.372        0.670       0.718     0.722
+MaxDelq2PublicRecLast12M                   0.358        0.160       0.207     0.186
+MaxDelqEver                                0.316        0.334       0.326     0.561
+NumTotalTrades                             0.775        0.657       0.717     0.718
+NumTradesOpeninLast12M                     0.314        0.301       0.154     0.170
+PercentInstallTrades                       0.187        0.145       0.173     0.168
+NumInqLast6M                               0.975        0.867       0.975     0.975
+NetFractionRevolvingBurden                 0.469        0.405       0.469     0.501
+NumRevolvingTradesWBalance                 0.662        0.536       0.582     0.600
+NumInstallTradesWBalance                   0.307        0.353       0.318     0.325
+NumBank2NatlTradesWHighUtilization         0.440        0.456       0.351     0.431
+average                                    0.507        0.438       0.448     0.500
+
+Corruption test: can the score tell a real row from a row with one feature swapped in from another person?
+  AUC of the old linear (DirectLiNGAM) score: 0.589
+  AUC of the GAT score:                      0.608
+  (0.5 = guessing, 1.0 = perfect).  GAT pass line (99% of real validation rows pass): 5.85
+  share of corrupted rows the GAT line rejects: 6.1%

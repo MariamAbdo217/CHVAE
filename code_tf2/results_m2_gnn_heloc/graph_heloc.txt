@@ -1,0 +1,195 @@
+﻿heloc: 6715 fit rows, 3 conditioning + 17 free features
+  round  1: recon 7.451  kl 2.056  h(A) 1.58e-01  lam 0.00e+00  c 1e+00
+  round  2: recon 7.668  kl 2.318  h(A) 8.36e-02  lam 1.58e-01  c 1e+00
+  round  3: recon 7.377  kl 2.129  h(A) 3.10e-02  lam 2.42e-01  c 1e+01
+  round  4: recon 7.645  kl 2.050  h(A) 1.10e-02  lam 5.52e-01  c 1e+02
+  round  5: recon 7.301  kl 2.080  h(A) 2.93e-03  lam 1.65e+00  c 1e+03
+  round  6: recon 7.324  kl 2.024  h(A) 6.94e-04  lam 4.58e+00  c 1e+04
+  round  7: recon 7.386  kl 2.019  h(A) 4.79e-04  lam 1.15e+01  c 1e+04
+  round  8: recon 6.895  kl 1.771  h(A) 1.70e-04  lam 1.63e+01  c 1e+05
+  round  9: recon 7.195  kl 1.938  h(A) 4.01e-05  lam 3.33e+01  c 1e+06
+  round 10: recon 7.184  kl 2.002  h(A) 3.43e-05  lam 7.33e+01  c 1e+06
+  round 11: recon 7.671  kl 2.189  h(A) 9.54e-06  lam 1.08e+02  c 1e+07
+  round 12: recon 7.686  kl 1.967  h(A) 0.00e+00  lam 2.03e+02  c 1e+08
+
+DirectLiNGAM edges (for comparison):
+  ExternalRiskEstimate -> NumSatisfactoryTrades
+  ExternalRiskEstimate -> NumTrades60Ever2DerogPubRec
+  ExternalRiskEstimate -> NumTrades90Ever2DerogPubRec
+  ExternalRiskEstimate -> PercentTradesNeverDelq
+  ExternalRiskEstimate -> MaxDelq2PublicRecLast12M
+  ExternalRiskEstimate -> MaxDelqEver
+  ExternalRiskEstimate -> NumTotalTrades
+  ExternalRiskEstimate -> NumTradesOpeninLast12M
+  ExternalRiskEstimate -> NumInqLast6Mexcl7days
+  ExternalRiskEstimate -> NetFractionRevolvingBurden
+  ExternalRiskEstimate -> NumRevolvingTradesWBalance
+  ExternalRiskEstimate -> NumInstallTradesWBalance
+  ExternalRiskEstimate -> NumBank2NatlTradesWHighUtilization
+  ExternalRiskEstimate -> PercentTradesWBalance
+  MSinceOldestTradeOpen -> AverageMInFile
+  MSinceOldestTradeOpen -> PercentTradesNeverDelq
+  MSinceOldestTradeOpen -> NumTotalTrades
+  MSinceOldestTradeOpen -> NumTradesOpeninLast12M
+  MSinceOldestTradeOpen -> PercentInstallTrades
+  MSinceOldestTradeOpen -> NumInqLast6Mexcl7days
+  MSinceOldestTradeOpen -> NumRevolvingTradesWBalance
+  MSinceOldestTradeOpen -> NumInstallTradesWBalance
+  MSinceOldestTradeOpen -> NumBank2NatlTradesWHighUtilization
+  MSinceOldestTradeOpen -> PercentTradesWBalance
+  AverageMInFile -> ExternalRiskEstimate
+  AverageMInFile -> NumSatisfactoryTrades
+  AverageMInFile -> NumTrades60Ever2DerogPubRec
+  AverageMInFile -> NumTrades90Ever2DerogPubRec
+  AverageMInFile -> PercentTradesNeverDelq
+  AverageMInFile -> MaxDelq2PublicRecLast12M
+  AverageMInFile -> MaxDelqEver
+  AverageMInFile -> NumTotalTrades
+  AverageMInFile -> NumTradesOpeninLast12M
+  AverageMInFile -> PercentInstallTrades
+  AverageMInFile -> NumInqLast6Mexcl7days
+  AverageMInFile -> NumRevolvingTradesWBalance
+  AverageMInFile -> NumInstallTradesWBalance
+  AverageMInFile -> NumBank2NatlTradesWHighUtilization
+  MSinceMostRecentTradeOpen -> NumRevolvingTradesWBalance
+  NumSatisfactoryTrades -> NumTrades90Ever2DerogPubRec
+  NumSatisfactoryTrades -> NumTotalTrades
+  NumSatisfactoryTrades -> NumRevolvingTradesWBalance
+  NumTrades60Ever2DerogPubRec -> NumTotalTrades
+  NumTrades90Ever2DerogPubRec -> NumTrades60Ever2DerogPubRec
+  NumTrades90Ever2DerogPubRec -> NumRevolvingTradesWBalance
+  PercentTradesNeverDelq -> NumSatisfactoryTrades
+  PercentTradesNeverDelq -> NumTrades60Ever2DerogPubRec
+  PercentTradesNeverDelq -> NumTrades90Ever2DerogPubRec
+  PercentTradesNeverDelq -> NumTotalTrades
+  PercentTradesNeverDelq -> NumTradesOpeninLast12M
+  PercentTradesNeverDelq -> NumInstallTradesWBalance
+  MaxDelq2PublicRecLast12M -> NumTrades60Ever2DerogPubRec
+  MaxDelq2PublicRecLast12M -> NumTrades90Ever2DerogPubRec
+  MaxDelq2PublicRecLast12M -> PercentTradesNeverDelq
+  MaxDelq2PublicRecLast12M -> MaxDelqEver
+  MaxDelq2PublicRecLast12M -> NumTradesOpeninLast12M
+  MaxDelqEver -> NumTrades60Ever2DerogPubRec
+  MaxDelqEver -> NumTrades90Ever2DerogPubRec
+  MaxDelqEver -> PercentTradesNeverDelq
+  MaxDelqEver -> NumTradesOpeninLast12M
+  NumTotalTrades -> NumRevolvingTradesWBalance
+  NumTradesOpeninLast12M -> MSinceMostRecentTradeOpen
+  NumTradesOpeninLast12M -> NumSatisfactoryTrades
+  NumTradesOpeninLast12M -> NumTotalTrades
+  NumTradesOpeninLast12M -> NumRevolvingTradesWBalance
+  NumTradesOpeninLast12M -> NumInstallTradesWBalance
+  PercentInstallTrades -> NumSatisfactoryTrades
+  PercentInstallTrades -> NumTotalTrades
+  PercentInstallTrades -> NumRevolvingTradesWBalance
+  PercentInstallTrades -> NumInstallTradesWBalance
+  PercentInstallTrades -> NumBank2NatlTradesWHighUtilization
+  NumInqLast6M -> NumRevolvingTradesWBalance
+  NumInqLast6M -> NumBank2NatlTradesWHighUtilization
+  NumInqLast6M -> PercentTradesWBalance
+  NumInqLast6Mexcl7days -> MSinceMostRecentTradeOpen
+  NumInqLast6Mexcl7days -> PercentTradesNeverDelq
+  NumInqLast6Mexcl7days -> MaxDelq2PublicRecLast12M
+  NumInqLast6Mexcl7days -> NumTotalTrades
+  NumInqLast6Mexcl7days -> NumTradesOpeninLast12M
+  NumInqLast6Mexcl7days -> NumInqLast6M
+  NumInqLast6Mexcl7days -> NumInstallTradesWBalance
+  NetFractionRevolvingBurden -> NumTrades90Ever2DerogPubRec
+  NetFractionRevolvingBurden -> PercentTradesNeverDelq
+  NetFractionRevolvingBurden -> MaxDelq2PublicRecLast12M
+  NetFractionRevolvingBurden -> NumTradesOpeninLast12M
+  NetFractionRevolvingBurden -> PercentInstallTrades
+  NetFractionRevolvingBurden -> NumRevolvingTradesWBalance
+  NetFractionRevolvingBurden -> NumInstallTradesWBalance
+  NetFractionRevolvingBurden -> NumBank2NatlTradesWHighUtilization
+  NumInstallTradesWBalance -> NumSatisfactoryTrades
+  NumInstallTradesWBalance -> NumTrades60Ever2DerogPubRec
+  NumInstallTradesWBalance -> NumRevolvingTradesWBalance
+  NumBank2NatlTradesWHighUtilization -> NumSatisfactoryTrades
+  NumBank2NatlTradesWHighUtilization -> NumTrades60Ever2DerogPubRec
+  NumBank2NatlTradesWHighUtilization -> NumTrades90Ever2DerogPubRec
+  NumBank2NatlTradesWHighUtilization -> PercentTradesNeverDelq
+  NumBank2NatlTradesWHighUtilization -> MaxDelq2PublicRecLast12M
+  NumBank2NatlTradesWHighUtilization -> MaxDelqEver
+  NumBank2NatlTradesWHighUtilization -> NumRevolvingTradesWBalance
+  NumBank2NatlTradesWHighUtilization -> NumInstallTradesWBalance
+  PercentTradesWBalance -> NumSatisfactoryTrades
+  PercentTradesWBalance -> PercentTradesNeverDelq
+  PercentTradesWBalance -> MaxDelq2PublicRecLast12M
+  PercentTradesWBalance -> NumTradesOpeninLast12M
+  PercentTradesWBalance -> PercentInstallTrades
+  PercentTradesWBalance -> NetFractionRevolvingBurden
+  PercentTradesWBalance -> NumRevolvingTradesWBalance
+  PercentTradesWBalance -> NumInstallTradesWBalance
+
+DAG-GNN edges at threshold 0.1 (36 edges):
+  ExternalRiskEstimate -> NumSatisfactoryTrades  (weight -0.127)
+  ExternalRiskEstimate -> PercentTradesNeverDelq  (weight +0.199)
+  ExternalRiskEstimate -> MaxDelq2PublicRecLast12M  (weight +0.207)
+  ExternalRiskEstimate -> NetFractionRevolvingBurden  (weight -0.253)
+  ExternalRiskEstimate -> NumRevolvingTradesWBalance  (weight -0.115)
+  ExternalRiskEstimate -> NumBank2NatlTradesWHighUtilization  (weight -0.194)
+  ExternalRiskEstimate -> PercentTradesWBalance  (weight -0.147)
+  MSinceOldestTradeOpen -> NumSatisfactoryTrades  (weight +0.123)
+  MSinceOldestTradeOpen -> NumTotalTrades  (weight +0.176)
+  AverageMInFile -> NumSatisfactoryTrades  (weight +0.224)
+  AverageMInFile -> NumTradesOpeninLast12M  (weight -0.227)
+  NumSatisfactoryTrades -> NumTotalTrades  (weight +0.408)
+  NumSatisfactoryTrades -> NumRevolvingTradesWBalance  (weight +0.268)
+  NumSatisfactoryTrades -> NumInstallTradesWBalance  (weight +0.249)
+  NumTrades60Ever2DerogPubRec -> NumTrades90Ever2DerogPubRec  (weight +0.510)
+  PercentTradesNeverDelq -> NumSatisfactoryTrades  (weight +0.268)
+  PercentTradesNeverDelq -> NumTrades60Ever2DerogPubRec  (weight -0.226)
+  PercentTradesNeverDelq -> MaxDelqEver  (weight +0.235)
+  MaxDelq2PublicRecLast12M -> NumTrades60Ever2DerogPubRec  (weight -0.174)
+  MaxDelq2PublicRecLast12M -> NumTrades90Ever2DerogPubRec  (weight -0.141)
+  MaxDelq2PublicRecLast12M -> MaxDelqEver  (weight +0.255)
+  MaxDelqEver -> NumTrades60Ever2DerogPubRec  (weight -0.227)
+  MaxDelqEver -> NumTrades90Ever2DerogPubRec  (weight -0.114)
+  NumTradesOpeninLast12M -> MSinceMostRecentTradeOpen  (weight -0.382)
+  PercentInstallTrades -> NumRevolvingTradesWBalance  (weight -0.230)
+  PercentInstallTrades -> NumInstallTradesWBalance  (weight +0.223)
+  NumInqLast6Mexcl7days -> NumTradesOpeninLast12M  (weight +0.112)
+  NumInqLast6Mexcl7days -> NumInqLast6M  (weight +0.660)
+  NetFractionRevolvingBurden -> NumRevolvingTradesWBalance  (weight +0.125)
+  NetFractionRevolvingBurden -> NumBank2NatlTradesWHighUtilization  (weight +0.244)
+  NumRevolvingTradesWBalance -> NumBank2NatlTradesWHighUtilization  (weight +0.166)
+  PercentTradesWBalance -> NumSatisfactoryTrades  (weight -0.132)
+  PercentTradesWBalance -> PercentInstallTrades  (weight +0.220)
+  PercentTradesWBalance -> NetFractionRevolvingBurden  (weight +0.267)
+  PercentTradesWBalance -> NumRevolvingTradesWBalance  (weight +0.267)
+  PercentTradesWBalance -> NumInstallTradesWBalance  (weight +0.122)
+
+DAG-GNN edges at threshold 0.2 (21 edges):
+  ExternalRiskEstimate -> MaxDelq2PublicRecLast12M  (weight +0.207)
+  ExternalRiskEstimate -> NetFractionRevolvingBurden  (weight -0.253)
+  AverageMInFile -> NumSatisfactoryTrades  (weight +0.224)
+  AverageMInFile -> NumTradesOpeninLast12M  (weight -0.227)
+  NumSatisfactoryTrades -> NumTotalTrades  (weight +0.408)
+  NumSatisfactoryTrades -> NumRevolvingTradesWBalance  (weight +0.268)
+  NumSatisfactoryTrades -> NumInstallTradesWBalance  (weight +0.249)
+  NumTrades60Ever2DerogPubRec -> NumTrades90Ever2DerogPubRec  (weight +0.510)
+  PercentTradesNeverDelq -> NumSatisfactoryTrades  (weight +0.268)
+  PercentTradesNeverDelq -> NumTrades60Ever2DerogPubRec  (weight -0.226)
+  PercentTradesNeverDelq -> MaxDelqEver  (weight +0.235)
+  MaxDelq2PublicRecLast12M -> MaxDelqEver  (weight +0.255)
+  MaxDelqEver -> NumTrades60Ever2DerogPubRec  (weight -0.227)
+  NumTradesOpeninLast12M -> MSinceMostRecentTradeOpen  (weight -0.382)
+  PercentInstallTrades -> NumRevolvingTradesWBalance  (weight -0.230)
+  PercentInstallTrades -> NumInstallTradesWBalance  (weight +0.223)
+  NumInqLast6Mexcl7days -> NumInqLast6M  (weight +0.660)
+  NetFractionRevolvingBurden -> NumBank2NatlTradesWHighUtilization  (weight +0.244)
+  PercentTradesWBalance -> PercentInstallTrades  (weight +0.220)
+  PercentTradesWBalance -> NetFractionRevolvingBurden  (weight +0.267)
+  PercentTradesWBalance -> NumRevolvingTradesWBalance  (weight +0.267)
+
+DAG-GNN edges at threshold 0.3 (4 edges):
+  NumSatisfactoryTrades -> NumTotalTrades  (weight +0.408)
+  NumTrades60Ever2DerogPubRec -> NumTrades90Ever2DerogPubRec  (weight +0.510)
+  NumTradesOpeninLast12M -> MSinceMostRecentTradeOpen  (weight -0.382)
+  NumInqLast6Mexcl7days -> NumInqLast6M  (weight +0.660)
+
+DAG-GNN edges at threshold 0.4 (3 edges):
+  NumSatisfactoryTrades -> NumTotalTrades  (weight +0.408)
+  NumTrades60Ever2DerogPubRec -> NumTrades90Ever2DerogPubRec  (weight +0.510)
+  NumInqLast6Mexcl7days -> NumInqLast6M  (weight +0.660)

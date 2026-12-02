@@ -174,8 +174,11 @@ class GatPredictor(tf.keras.Model):
         self.n_targets = int(ok.sum())
 
         init = tf.keras.initializers.RandomNormal(stddev=0.1)
-        # Node embedding of feature j = value_j * w_val + id_emb[j]   (id_emb = "which feature am I")
-        self.w_val = self.add_weight(name='w_val', shape=(dim,), initializer=init)
+        # Node embedding of feature j = value_j * w_val[j] + id_emb[j]   (id_emb = "which feature am I")
+        # w_val has one row PER feature, so every feature's value points in its own direction. With one shared
+        # w_val, the attention mix of the parents became a single weighted average of their values, and the GAT
+        # could not tell which parent a value came from (it lost to linear regression on HELOC's 19 parents).
+        self.w_val = self.add_weight(name='w_val', shape=(d, dim), initializer=init)
         self.id_emb = self.add_weight(name='id_emb', shape=(d, dim), initializer=init)
         # Query (from the target's ID only), key and value (from the parent's embedding)
         self.Wq = tf.keras.layers.Dense(heads * dim, use_bias=False)
@@ -310,8 +313,9 @@ if __name__ == '__main__':
     p = argparse.ArgumentParser()
     p.add_argument('--syn_csv', default='', help='synthetic data (CSV with header)')
     p.add_argument('--syn_adj', default='', help='true graph of the synthetic data')
-    p.add_argument('--gmsc', action='store_true', help='use the real Give Me Some Credit data instead')
-    p.add_argument('--data_dir', default='../data/givme/', help='GMSC folder (only with --gmsc)')
+    p.add_argument('--gmsc', action='store_true', help='same as --dataset gmsc')
+    p.add_argument('--dataset', default='', choices=['', 'gmsc', 'heloc'], help='use a real dataset instead')
+    p.add_argument('--data_dir', default=None, help='folder of the real dataset (default: ../data/givme/ or ../data/heloc/)')
     p.add_argument('--graph', default='daggnn', choices=['daggnn', 'true', 'full'])
     p.add_argument('--threshold', type=float, default=0.2, help='DAG-GNN arrow threshold')
     p.add_argument('--A_file', default='', help='load a saved DAG-GNN weighted matrix instead of learning one')
@@ -321,24 +325,19 @@ if __name__ == '__main__':
     os.makedirs(a.out_dir, exist_ok=True)
 
     if a.gmsc:
+        a.dataset = 'gmsc'
+    if a.dataset:
         # ---- real data: the SAME split as run_baseline.py (test_size 0.1, random_state 619) ----
         # fit rows = 90% of the training rows (learn the graph and the GAT),
         # validation rows = the other 10% (early stopping, sigma, pass line; same rows run_baseline holds out),
         # test rows = the 10% test split (only used to measure R^2 and the corruption test).
-        from sklearn.model_selection import train_test_split
-        import Helpers
-        from run_baseline import FREE_NAMES
         if a.graph == 'true':
-            raise SystemExit('--graph true needs a known graph; GMSC has none. Use daggnn or full.')
-        dd = a.data_dir
-        free, _, _ = Helpers.read_data(dd + 'give_me_x.csv', dd + 'give_me_types.csv')
-        cond, _, _ = Helpers.read_data(dd + 'give_me_x_c.csv', dd + 'give_me_types_c.csv')
-        free_tr, free_te, cond_tr, cond_te = train_test_split(free, cond, random_state=619, test_size=0.1)
+            raise SystemExit(f'--graph true needs a known graph; {a.dataset} has none. Use daggnn or full.')
+        free_tr, free_te, cond_tr, cond_te, names = DagGnn.load_real(a.dataset, a.data_dir)
         perm = np.random.RandomState(a.seed).permutation(free_tr.shape[0])
         n_val = int(0.1 * len(perm))
         val_idx, fit_idx = perm[:n_val], perm[n_val:]
-        n_c = cond.shape[1]                          # age and NumberOfDependents (never changed, never predicted)
-        names = ['age', 'NumberOfDependents'] + FREE_NAMES
+        n_c = cond_tr.shape[1]                       # conditioning features: never changed, never predicted
         X_fit, mean, std = DagGnn.prepare(cond_tr[fit_idx], free_tr[fit_idx])          # mean/std from fit rows only
         X_val, _, _ = DagGnn.prepare(cond_tr[val_idx], free_tr[val_idx], mean, std)
         X_test, _, _ = DagGnn.prepare(cond_te, free_te, mean, std)

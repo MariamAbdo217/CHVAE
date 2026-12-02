@@ -1,0 +1,90 @@
+﻿rows: fit 6715, validation 746, test 830
+graph "full": 323 arrows
+training the GAT:
+  epoch  1: validation error 0.8300
+  epoch  2: validation error 0.6070
+  epoch  3: validation error 0.5061
+  epoch  4: validation error 0.4626
+  epoch  5: validation error 0.4268
+  epoch  6: validation error 0.4041
+  epoch  7: validation error 0.3922
+  epoch  8: validation error 0.3830
+  epoch  9: validation error 0.3744
+  epoch 10: validation error 0.3696
+  epoch 11: validation error 0.3570
+  epoch 12: validation error 0.3555
+  epoch 13: validation error 0.3482
+  epoch 14: validation error 0.3442
+  epoch 15: validation error 0.3424
+  epoch 16: validation error 0.3389
+  epoch 17: validation error 0.3377
+  epoch 18: validation error 0.3359
+  epoch 19: validation error 0.3317
+  epoch 20: validation error 0.3292
+  epoch 21: validation error 0.3277
+  epoch 22: validation error 0.3252
+  epoch 23: validation error 0.3269
+  epoch 24: validation error 0.3236
+  epoch 25: validation error 0.3213
+  epoch 26: validation error 0.3214
+  epoch 27: validation error 0.3185
+  epoch 28: validation error 0.3196
+  epoch 29: validation error 0.3162
+  epoch 30: validation error 0.3177
+  epoch 31: validation error 0.3134
+  epoch 32: validation error 0.3142
+  epoch 33: validation error 0.3173
+  epoch 34: validation error 0.3097
+  epoch 35: validation error 0.3104
+  epoch 36: validation error 0.3093
+  epoch 37: validation error 0.3071
+  epoch 38: validation error 0.3078
+  epoch 39: validation error 0.3078
+  epoch 40: validation error 0.3059
+  epoch 41: validation error 0.3048
+  epoch 42: validation error 0.3036
+  epoch 43: validation error 0.3065
+  epoch 44: validation error 0.3017
+  epoch 45: validation error 0.3007
+  epoch 46: validation error 0.2995
+  epoch 47: validation error 0.2993
+  epoch 48: validation error 0.3026
+  epoch 49: validation error 0.3003
+  epoch 50: validation error 0.2997
+  epoch 51: validation error 0.3019
+  epoch 52: validation error 0.3001
+  epoch 53: validation error 0.2981
+  epoch 54: validation error 0.2982
+  epoch 55: validation error 0.2961
+  epoch 56: validation error 0.3009
+  epoch 57: validation error 0.2974
+  epoch 58: validation error 0.2958
+  epoch 59: validation error 0.2994
+  epoch 60: validation error 0.2998
+
+R^2 on test rows (1 = perfect, 0 = useless), per feature that has parents
+feature                               (a) LiNGAM  (b) DAG-GNN  (c) linear   (d) GAT
+MSinceMostRecentTradeOpen                  0.544          nan       0.553     0.659
+NumSatisfactoryTrades                      0.568          nan       0.845     0.850
+NumTrades60Ever2DerogPubRec                0.808          nan       0.809     0.812
+NumTrades90Ever2DerogPubRec                0.372          nan       0.740     0.763
+PercentTradesNeverDelq                     0.432          nan       0.583     0.671
+MaxDelq2PublicRecLast12M                   0.358          nan       0.383     0.410
+MaxDelqEver                                0.316          nan       0.490     0.667
+NumTotalTrades                             0.775          nan       0.775     0.726
+NumTradesOpeninLast12M                     0.314          nan       0.631     0.689
+PercentInstallTrades                       0.187          nan       0.434     0.450
+NumInqLast6M                               0.975          nan       0.975     0.964
+NumInqLast6Mexcl7days                      0.090          nan       0.975     0.965
+NetFractionRevolvingBurden                 0.469          nan       0.586     0.658
+NumRevolvingTradesWBalance                 0.662          nan       0.661     0.693
+NumInstallTradesWBalance                   0.307          nan       0.436     0.443
+NumBank2NatlTradesWHighUtilization         0.440          nan       0.567     0.652
+PercentTradesWBalance                      0.191          nan       0.655     0.664
+average                                    0.459          nan       0.653     0.690
+
+Corruption test: can the score tell a real row from a row with one feature swapped in from another person?
+  AUC of the old linear (DirectLiNGAM) score: 0.606
+  AUC of the GAT score:                      0.646
+  (0.5 = guessing, 1.0 = perfect).  GAT pass line (99% of real validation rows pass): 5.98
+  share of corrupted rows the GAT line rejects: 7.7%

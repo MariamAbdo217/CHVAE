@@ -13,6 +13,7 @@ import Sampling
 from CCHVAE import CCHVAE
 from Dependency import DependencyScorer, fit_gat, GatScorer
 import DagGnn
+import Dagma
 
 
 def get_args():
@@ -46,13 +47,15 @@ def get_args():
     p.add_argument('--val_share', type=float, default=0.1,
                    help='share of training rows held out from the graph to set the pass line')
     # ---- Milestone 2 ----
-    p.add_argument('--data', default='gmsc', choices=['gmsc', 'synthetic'],
-                   help='gmsc = Give Me Some Credit; synthetic = synthetic data with known true equations')
+    p.add_argument('--data', default='gmsc', choices=['gmsc', 'synthetic', 'heloc'],
+                   help='gmsc = Give Me Some Credit; synthetic = synthetic data with known true equations; '
+                        'heloc = HELOC (use --data_dir ../data/heloc/)')
     p.add_argument('--syn_csv', default='../data/synthetic_data/synthetic_credit_realistic.csv')
-    p.add_argument('--dep_model', default='linear_lingam', choices=['linear_lingam', 'daggnn_gat', 'gat_full'],
+    p.add_argument('--dep_model', default='linear_lingam', choices=['linear_lingam', 'daggnn_gat', 'dagma_gat', 'dagma_mixed_gat', 'gat_full'],
                    help='linear_lingam = Milestone 1 score; daggnn_gat = GAT on the DAG-GNN graph; '
-                        'gat_full = GAT on the fully connected graph')
+                        'dagma_gat = GAT on the DAGMA graph (squared error); dagma_mixed_gat = same, Poisson/binary loss for count/binary columns; gat_full = GAT on the fully connected graph')
     p.add_argument('--daggnn_threshold', type=float, default=0.2, help='DAG-GNN arrow threshold')
+    p.add_argument('--dagma_threshold', type=float, default=0.3, help='DAGMA arrow threshold')
     p.add_argument('--gat_agg', default='max', choices=['max', 'sum'],
                    help='GAT score of a person: max or sum over features')
     return p.parse_args()
@@ -139,6 +142,20 @@ def build_scorer(args, train_cond, train_free, val_cond, val_free, all_names, lo
         A = DagGnn.learn_dag_gnn(X_fit, allowed=allowed, seed=args.seed, log=lambda s: None)
         B = DagGnn.binarize(A, args.daggnn_threshold)
         lines += [f'DEPENDENCY MODEL: daggnn_gat (GAT on the DAG-GNN graph, threshold {args.daggnn_threshold}, '
+                  f'{int(B.sum())} arrows)'] + ['    ' + e for e in DagGnn.edge_list(B, all_names, A)]
+    elif args.dep_model in ('dagma_gat', 'dagma_mixed_gat'):
+        allowed = np.ones((d, d))
+        allowed[:, :n_c] = 0                       # nothing can cause age / dependents
+        log('[*] learning the DAGMA graph ...')
+        if args.dep_model == 'dagma_mixed_gat':
+            raw_fit = np.c_[train_cond, train_free]             # untransformed values, same column order as X_fit
+            kinds = Dagma.column_kinds(raw_fit)
+            log('[*] DAGMA column losses: ' + ', '.join(f'{n}:{k}' for n, k in zip(all_names, kinds)))
+            A = Dagma.learn_dagma(X_fit, allowed=allowed, seed=args.seed, log=lambda s: None, kinds=kinds, raw=raw_fit)
+        else:
+            A = Dagma.learn_dagma(X_fit, allowed=allowed, seed=args.seed, log=lambda s: None)
+        B = DagGnn.binarize(A, args.dagma_threshold)
+        lines += [f'DEPENDENCY MODEL: {args.dep_model} (GAT on the DAGMA graph, threshold {args.dagma_threshold}, '
                   f'{int(B.sum())} arrows)'] + ['    ' + e for e in DagGnn.edge_list(B, all_names, A)]
     else:
         B = (np.ones((d, d)) - np.eye(d)).astype(int)
@@ -270,7 +287,11 @@ def main():
 
     # ---------- 1. Load the data ----------
     judge, judge_line = None, None
-    if args.data == 'gmsc':
+    if args.data == 'heloc':
+        data, types_dict, _ = Helpers.read_data(d + 'heloc_x.csv', d + 'heloc_types.csv')
+        data_c, types_dict_c, _ = Helpers.read_data(d + 'heloc_x_c.csv', d + 'heloc_types_c.csv')
+        y = np.loadtxt(d + 'heloc_y.csv', delimiter=',').reshape(-1, 1)
+    elif args.data == 'gmsc':
         data, types_dict, _ = Helpers.read_data(d + 'give_me_x.csv', d + 'give_me_types.csv')
         data_c, types_dict_c, _ = Helpers.read_data(d + 'give_me_x_c.csv', d + 'give_me_types_c.csv')
         y = np.loadtxt(d + 'give_me_y.csv', delimiter=',').reshape(-1, 1)
@@ -309,6 +330,9 @@ def main():
     n_free = data.shape[1]
     if args.data == 'synthetic':
         free_names, all_names = SYN_FREE, SYN_COND + SYN_FREE
+    elif args.data == 'heloc':
+        free_names = [f'x{i}' for i in range(n_free)]          # generic names (the types files carry no names)
+        all_names = [f'c{i}' for i in range(n_c)] + free_names
     else:
         free_names = FREE_NAMES if len(FREE_NAMES) == n_free else [f'x{i}' for i in range(n_free)]
         all_names = (['age', 'NumberOfDependents'] if n_c == 2 else [f'c{i}' for i in range(n_c)]) + free_names
@@ -374,7 +398,7 @@ def main():
 
     lines = []
     w = lines.append
-    data_name = 'Give Me Some Credit' if args.data == 'gmsc' else 'synthetic data (known true equations)'
+    data_name = {'gmsc': 'Give Me Some Credit', 'heloc': 'HELOC'}.get(args.data, 'synthetic data (known true equations)')
     w(f'C-CHVAE (TF2 port) on {data_name}: ' + ', '.join(methods))
     w('=' * 60)
     w(f'command options: {vars(args)}')

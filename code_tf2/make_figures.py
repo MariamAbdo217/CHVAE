@@ -194,3 +194,107 @@ if 'synthetic_mlp' in R:
     ax.legend(fontsize=8, frameon=False)
     save(fig, 'fig7_classifiers')
 print('all figures in', FIG)
+
+
+# =====================================================================================
+# SUMMARY: every method on every dataset in one picture
+# =====================================================================================
+SUM_METHODS = ['baseline', 'lin_filter', 'lin_rank', 'filter', 'rank', 'stab_filter', 'stab_rank', 'action',
+               'diverse']
+
+
+def violation(data, m):
+    # One judge per dataset, the same for every method:
+    #   synthetic -> the TRUE equations;  GMSC / HELOC -> the linear (Milestone 1) score
+    #   (own score for the linear methods, cross-judge for the GAT methods)
+    if data == 'synthetic':
+        return get(data, m, 'true_violation', 100)
+    v = get(data, m, 'dep_violation' if m.startswith('lin_') else 'cross_violation', 100)
+    if np.isnan(v) and m == 'baseline':
+        v = get(data, 'baseline', 'dep_violation', 100)
+    return v
+
+
+METRICS = [('Violations %', lambda d, m: violation(d, m), 'low'),
+           ('Distance', lambda d, m: get(d, m, 'proximity'), 'low'),
+           ('Changes', lambda d, m: get(d, m, 'sparsity'), 'low'),
+           ('Erases history %', lambda d, m: get(d, m, 'infeasible', 100), 'low'),
+           ('Coverage %', lambda d, m: get(d, m, 'coverage', 100), 'high')]
+
+datasets = [(d, t) for d, t in DATA if d in R]
+if datasets:
+    rows = [m for m in SUM_METHODS if any(m in R[d] for d, _ in datasets)]
+    cols = [(d, t, name, fn, better) for d, t in datasets for name, fn, better in METRICS]
+    val = np.array([[fn(d, m) for d, _, _, fn, _ in cols] for m in rows])
+    # colour per column: 0 = worst (red), 1 = best (green), grey = not measured
+    col = np.full(val.shape, np.nan)
+    for j, (_, _, _, _, better) in enumerate(cols):
+        v = val[:, j]
+        ok = ~np.isnan(v)
+        if ok.sum() >= 2 and np.nanmax(v) > np.nanmin(v):
+            s = (v - np.nanmin(v)) / (np.nanmax(v) - np.nanmin(v))
+            col[:, j] = 1 - s if better == 'low' else s
+        elif ok.any():
+            col[ok, j] = 0.5
+    fig, ax = plt.subplots(figsize=(1.0 * len(cols) + 3.2, 0.55 * len(rows) + 1.8))
+    cmap = plt.get_cmap('RdYlGn').copy()
+    cmap.set_bad('#eeeeee')
+    ax.imshow(np.ma.masked_invalid(col), cmap=cmap, vmin=0, vmax=1, aspect='auto')
+    for i in range(len(rows)):
+        for j, (_, _, name, _, _) in enumerate(cols):
+            v = val[i, j]
+            txt = '–' if np.isnan(v) else (f'{v:.0f}' if '%' in name else f'{v:.2f}')
+            ax.text(j, i, txt, ha='center', va='center', fontsize=8)
+    ax.set_yticks(range(len(rows)), [LABEL[m] for m in rows], fontsize=9)
+    ax.set_xticks(range(len(cols)), [c[2] for c in cols], rotation=45, ha='right', fontsize=8)
+    for k, (d, t) in enumerate(datasets):            # dataset names above each block of columns
+        mid = k * len(METRICS) + (len(METRICS) - 1) / 2
+        ax.text(mid, -0.9, t, ha='center', va='bottom', fontsize=11, fontweight='bold')
+        if k:
+            ax.axvline(k * len(METRICS) - 0.5, color='black', lw=1.5)
+    ax.set_ylim(len(rows) - 0.5, -1.4)
+    ax.tick_params(length=0)
+    for s in ax.spines.values():
+        s.set_visible(False)
+    ax.set_title('Summary: every method on every dataset (green = best in its column)', pad=22)
+    fig.text(0.01, 0.005, 'Violations: synthetic = true equations; GMSC/HELOC = Milestone 1 linear score '
+             '(the same judge for every method). Distance = standardized L1. Changes = features changed.',
+             fontsize=7)
+    save(fig, 'fig0_summary_heatmap')
+
+    # ---- summary bars: violations of every method, grouped by dataset ----
+    fig, ax = plt.subplots(figsize=(11, 4.2))
+    w = 0.8 / len(rows)
+    for j, m in enumerate(rows):
+        x = np.arange(len(datasets)) + (j - (len(rows) - 1) / 2) * w
+        b = ax.bar(x, [violation(d, m) for d, _ in datasets], w, color=COLOR[m], edgecolor='black', lw=0.4,
+                   label=LABEL[m])
+        ax.bar_label(b, fmt='%.0f', fontsize=6.5)
+    ax.set_xticks(range(len(datasets)), [f'{t}\n({"true equations" if d == "synthetic" else "linear judge"})'
+                                         for d, t in datasets])
+    ax.set_ylabel('Dependency violations (%)')
+    ax.set_title('Dependency violations of every method on every dataset (lower = more realistic)')
+    ax.legend(fontsize=7.5, frameon=False, ncol=3, loc='upper right')
+    save(fig, 'fig0_summary_violations')
+
+    # ---- one summary picture per dataset: all methods, 4 key metrics ----
+    PANELS = [('Dependency violations (%)', lambda d, m: violation(d, m)),
+              ('Distance to the person', lambda d, m: get(d, m, 'proximity')),
+              ('Features changed', lambda d, m: get(d, m, 'sparsity')),
+              ('Erases past history (%)', lambda d, m: get(d, m, 'infeasible', 100))]
+    for d, t in datasets:
+        ms = [m for m in rows if m in R[d]]
+        fig, axes = plt.subplots(1, 4, figsize=(15, 3.9), sharey=False)
+        for ax, (title, fn) in zip(axes, PANELS):
+            v = [fn(d, m) for m in ms]
+            b = ax.barh(range(len(ms)), v, color=[COLOR[m] for m in ms], edgecolor='black', lw=0.4)
+            ax.bar_label(b, fmt='%.1f' if 'Distance' in title or 'changed' in title else '%.0f', fontsize=7.5,
+                         padding=2)
+            ax.set_title(title, fontsize=10)
+            ax.invert_yaxis()
+            ax.set_yticks(range(len(ms)), [LABEL[m] for m in ms] if ax is axes[0] else [''] * len(ms), fontsize=8.5)
+            ax.margins(x=0.18)
+        judge = 'true equations' if d == 'synthetic' else 'Milestone 1 linear score, same judge for all'
+        fig.suptitle(f'{t}: all methods side by side (lower is better in every panel; violations judged by the '
+                     f'{judge})', fontsize=11)
+        save(fig, f'fig0_summary_{d}')

@@ -166,6 +166,7 @@ class GatPredictor(tf.keras.Model):
         assert np.all(np.diag(M) == 0), 'a feature cannot be its own parent'
         self.d, self.dim, self.heads = d, dim, heads
         self.M = tf.constant(M)
+        self.log_M = tf.constant(np.where(M > 0, np.log(np.maximum(M, 1e-12)), -1e9).astype(np.float32))
         # Which features are predicted and scored: must have at least one parent (and be in `targets`)
         ok = M.sum(1) > 0
         if targets is not None:
@@ -202,7 +203,10 @@ class GatPredictor(tf.keras.Model):
         s_q = tf.einsum('ihe,he->ih', q, self.a_q)                        # (d, heads)
         s_k = tf.einsum('bjhe,he->bjh', k, self.a_k)                      # (b, d, heads)
         scores = tf.nn.leaky_relu(s_q[None, :, None, :] + s_k[:, None, :, :], 0.2)   # (b, i, j, heads)
-        scores += (1.0 - self.M)[None, :, :, None] * -1e9                 # non-parents get a huge negative score
+        # Non-parents get a huge negative score. If the mask holds weights in (0, 1] (how often an arrow appeared
+        # over several bootstrap graphs), log(weight) is added: an unstable parent gets less attention.
+        # With a 0/1 mask this is exactly the old rule (log 1 = 0 for parents).
+        scores += self.log_M[None, :, :, None]
         attn = tf.nn.softmax(scores, axis=2)                              # attention over parents j
         agg = tf.einsum('bijh,bjhe->bihe', attn, v)                       # weighted mix of the parents' values
         agg = tf.reshape(agg, (b, self.d, self.heads * self.dim))

@@ -1,0 +1,48 @@
+{
+ "data": "gmsc",
+ "dep_model": "stable_gat",
+ "seed": 619,
+ "classifier": "logistic regression: C = 0.005179",
+ "clf_acc": 0.9317369252515174,
+ "n_points": 46,
+ "methods": {
+  "filter": {
+   "validity": 1.0,
+   "coverage": 1.0,
+   "proximity": 2.4417154273962085,
+   "sparsity": 2.608695652173913,
+   "plausibility": 0.9347826086956522,
+   "dep_violation": 0.0,
+   "true_violation": null,
+   "cross_violation": 0.15217391304347827,
+   "infeasible": 1.0,
+   "effort": 2.9456864286818383,
+   "time": 0.2169368785360585,
+   "k": 1,
+   "all_k_valid": null,
+   "div_pairwise": null,
+   "div_sets": null,
+   "k_dep_pass": null,
+   "k_true_pass": null
+  },
+  "rank": {
+   "validity": 1.0,
+   "coverage": 1.0,
+   "proximity": 2.60101471121542,
+   "sparsity": 2.9565217391304346,
+   "plausibility": 0.9782608695652174,
+   "dep_violation": 0.0,
+   "true_violation": null,
+   "cross_violation": 0.08695652173913049,
+   "infeasible": 1.0,
+   "effort": 3.3244881387608385,
+   "time": 0.19366500170334525,
+   "k": 1,
+   "all_k_valid": null,
+   "div_pairwise": null,
+   "div_sets": null,
+   "k_dep_pass": null,
+   "k_true_pass": null
+  }
+ }
+}

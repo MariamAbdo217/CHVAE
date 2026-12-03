@@ -1,0 +1,48 @@
+{
+ "data": "synthetic",
+ "dep_model": "daggnn_gat",
+ "seed": 619,
+ "classifier": "logistic regression: C = 517.9",
+ "clf_acc": 0.8985,
+ "n_points": 147,
+ "methods": {
+  "filter": {
+   "validity": 1.0,
+   "coverage": 1.0,
+   "proximity": 7.106236412801346,
+   "sparsity": 5.224489795918367,
+   "plausibility": 0.9863945578231292,
+   "dep_violation": 0.0,
+   "true_violation": 0.44217687074829937,
+   "cross_violation": 0.2857142857142857,
+   "infeasible": 0.9931972789115646,
+   "effort": 8.16979853716907,
+   "time": 0.1569462082012981,
+   "k": 1,
+   "all_k_valid": null,
+   "div_pairwise": null,
+   "div_sets": null,
+   "k_dep_pass": null,
+   "k_true_pass": null
+  },
+  "rank": {
+   "validity": 1.0,
+   "coverage": 1.0,
+   "proximity": 5.883466105002275,
+   "sparsity": 4.8979591836734695,
+   "plausibility": 1.0,
+   "dep_violation": 0.6734693877551021,
+   "true_violation": 0.6190476190476191,
+   "cross_violation": 0.4965986394557823,
+   "infeasible": 0.9931972789115646,
+   "effort": 7.042687826392829,
+   "time": 0.1484469329418779,
+   "k": 1,
+   "all_k_valid": null,
+   "div_pairwise": null,
+   "div_sets": null,
+   "k_dep_pass": null,
+   "k_true_pass": null
+  }
+ }
+}

@@ -1,0 +1,242 @@
+C-CHVAE (TF2 port) on synthetic data (known true equations): baseline, filter, rank, action, diverse
+============================================================
+command options: {'data_dir': None, 'epochs': 5, 'test_size': 0.1, 'batch_size': 100, 'z_dim': 2, 's_dim': 3, 'y_dim': 5, 'learning_rate': 0.001, 'k': 1, 'degree_active': 1, 'search_samples': 1000, 'step_size': 0.5, 'max_step': 100, 'normalization': 0, 'seed': 619, 'out_dir': 'results_final\\synthetic_mlp', 'sparsity_tol': 0.05, 'methods': 'baseline,filter,rank,action,diverse', 'k_div': 3, 'div_weight': 1.0, 'clf': 'mlp', 'n_boot': 5, 'save_models': 1, 'dep_quantile': 0.95, 'dep_weight': 1.0, 'val_share': 0.1, 'data': 'synthetic', 'syn_csv': '../data/synthetic_data/synthetic_credit_realistic.csv', 'dep_model': 'gat_full', 'daggnn_threshold': 0.2, 'dagma_threshold': 0.3, 'gat_agg': 'max'}
+
+DATA AND CLASSIFIER
+  train rows 18000, test rows 2000 (test_size 0.1)
+  MLP classifier (64-32-16, ReLU): weight decay alpha = 0.01, test accuracy 0.8980
+  test points predicted 1 (need a counterfactual): 180
+
+DEPENDENCY MODEL: gat_full (GAT on the fully connected graph, 72 arrows)
+  score of a person = max over features of |x - GAT guess| / sigma
+  features never scored (no parents): none
+  learned on 16200 training rows; pass line set on 1800 held-out training rows (95% of them pass): 2.705
+  time to build the dependency model and pass line: 27.10 s
+  for reference, the ORIGINAL rejected people: mean dependency score 1.652, 96.7% pass the line
+  NOTE: the dependency score uses the same model that filter/rank use, so it favours them by construction
+
+TRUE-EQUATION JUDGE (synthetic only; uses the real equations, independent of every method)
+  pass line 3.333 = 99th percentile of real training rows
+  ORIGINAL rejected people: mean true score 1.915, 100.0% respect the true rules
+
+COMPARISON (valid first counterfactuals)
+  metric                                          baseline      filter        rank      action     diverse
+  validity (all points)                             1.0000      1.0000      1.0000      0.7333      0.7222
+  coverage                                          1.0000      1.0000      1.0000      0.7333      0.7222
+  search gave up (points)                                0           0           0          48          50
+  L1 distance, standardized (lower better)          5.1131      6.6131      5.7215      6.8457      6.4928
+  L1 distance, raw units                             195.3       196.3       196.9       908.1       889.2
+  L2 distance, raw units                             191.9       192.4       193.5       905.0       886.5
+  features changed of 8 (lower = sparser)             4.40        5.18        4.80        3.95        3.85
+  plausibility (all in training range)              0.9944      1.0000      1.0000      1.0000      1.0000
+  dependency score (lower better)                    3.766       2.208       2.634       2.159       2.116
+  share passing dependency line                     0.1778      1.0000      0.5722      1.0000      1.0000
+  CROSS-JUDGE: share passing the linear line        0.3500      0.6833      0.6000      0.7500      0.8462
+  TRUE score, real equations (lower better)          4.123       2.880       3.215       3.387       3.333
+  share respecting the TRUE rules                   0.3944      0.8722      0.6889      0.5530      0.5385
+  ACTIONABILITY: lowers a past-history feature      0.9833      0.9889      0.9833      0.0000      0.0000
+  effort (weighted standardized L1)                 6.2611      7.9191      6.9853     14.9759     14.0895
+  DIVERSITY (k>1): all k valid                           -           -           -           -      0.7222
+  mean pairwise distance of the k                        -           -           -           -      3.6312
+  different sets of changed features (of k)              -           -           -           -        2.19
+  share of all k passing dependency line                 -           -           -           -      1.0000
+  share of all k respecting TRUE rules                   -           -           -           -      0.5103
+  search steps per point                               2.0         2.0         2.0        30.0        30.6
+  search time per point (s)                          0.047       0.115       0.128       1.408       1.429
+  approved candidates kept                          100.0%        9.0%      100.0%        1.4%        0.7%
+
+COUNTERFACTUAL RESULTS: baseline
+  validity (all 180 points, missing = invalid): 1.0000
+  validity (only the 180 points that got a counterfactual): 1.0000
+  coverage (>= 1 valid counterfactual): 1.0000
+  search gave up (max_step reached): 0 points
+  average search steps per point: 2.0
+  search time per point: mean 0.047 s, median 0.048 s, max 0.120 s
+  approved candidates kept after filtering: 312556 of 312556 (100.0%)
+  average L1 distance (raw units): 195.3184   (median 142.5013)
+  average L2 distance (raw units): 191.9259   (median 138.2508)
+  average L1 distance (standardized free features): 5.1131
+  sparsity: average features changed 4.40 of 8 (strict: 5.18; tolerance 0.05 x training std)
+  share of counterfactuals changing each feature:
+    revolving_utilization                     78.9%
+    times_late_30_59                          54.4%
+    debt_ratio                                85.0%
+    monthly_income                            58.3%
+    open_credit_lines                         64.4%
+    times_late_90                             79.4%
+    real_estate_loans                          3.3%
+    times_late_60_89                          16.1%
+  plausibility (all features inside training range): 0.9944
+    monthly_income                           1 implausible values (training range 1226.35 .. 8864.19)
+  dependency score (the chosen dependency model, lower = fits better): mean 3.766, median 3.790
+  share passing the pass line 2.705: 0.1778
+  TRUE dependency score (real equations): mean 4.123, median 3.829; share respecting the true rules: 0.3944
+
+COUNTERFACTUAL RESULTS: filter
+  validity (all 180 points, missing = invalid): 1.0000
+  validity (only the 180 points that got a counterfactual): 1.0000
+  coverage (>= 1 valid counterfactual): 1.0000
+  search gave up (max_step reached): 0 points
+  average search steps per point: 2.0
+  search time per point: mean 0.115 s, median 0.124 s, max 0.221 s
+  approved candidates kept after filtering: 28044 of 312872 (9.0%)
+  average L1 distance (raw units): 196.2757   (median 154.8446)
+  average L2 distance (raw units): 192.3678   (median 149.2351)
+  average L1 distance (standardized free features): 6.6131
+  sparsity: average features changed 5.18 of 8 (strict: 5.78; tolerance 0.05 x training std)
+  share of counterfactuals changing each feature:
+    revolving_utilization                     86.7%
+    times_late_30_59                          69.4%
+    debt_ratio                                90.0%
+    monthly_income                            62.8%
+    open_credit_lines                         65.6%
+    times_late_90                             74.4%
+    real_estate_loans                          5.6%
+    times_late_60_89                          63.3%
+  plausibility (all features inside training range): 1.0000
+  dependency score (the chosen dependency model, lower = fits better): mean 2.208, median 2.376
+  share passing the pass line 2.705: 1.0000
+  TRUE dependency score (real equations): mean 2.880, median 2.929; share respecting the true rules: 0.8722
+
+COUNTERFACTUAL RESULTS: rank
+  validity (all 180 points, missing = invalid): 1.0000
+  validity (only the 180 points that got a counterfactual): 1.0000
+  coverage (>= 1 valid counterfactual): 1.0000
+  search gave up (max_step reached): 0 points
+  average search steps per point: 2.0
+  search time per point: mean 0.128 s, median 0.128 s, max 0.295 s
+  approved candidates kept after filtering: 312556 of 312556 (100.0%)
+  average L1 distance (raw units): 196.9092   (median 149.3676)
+  average L2 distance (raw units): 193.5286   (median 145.4936)
+  average L1 distance (standardized free features): 5.7215
+  sparsity: average features changed 4.80 of 8 (strict: 5.45; tolerance 0.05 x training std)
+  share of counterfactuals changing each feature:
+    revolving_utilization                     85.0%
+    times_late_30_59                          57.2%
+    debt_ratio                                87.2%
+    monthly_income                            62.8%
+    open_credit_lines                         59.4%
+    times_late_90                             76.1%
+    real_estate_loans                          5.6%
+    times_late_60_89                          46.7%
+  plausibility (all features inside training range): 1.0000
+  dependency score (the chosen dependency model, lower = fits better): mean 2.634, median 2.534
+  share passing the pass line 2.705: 0.5722
+  TRUE dependency score (real equations): mean 3.215, median 2.952; share respecting the true rules: 0.6889
+
+COUNTERFACTUAL RESULTS: action
+  validity (all 180 points, missing = invalid): 0.7333
+  validity (only the 132 points that got a counterfactual): 1.0000
+  coverage (>= 1 valid counterfactual): 0.7333
+  search gave up (max_step reached): 48 points
+  average search steps per point: 30.0
+  search time per point: mean 1.408 s, median 0.203 s, max 5.856 s
+  approved candidates kept after filtering: 10796 of 781483 (1.4%)
+  average L1 distance (raw units): 908.0565   (median 531.7597)
+  average L2 distance (raw units): 905.0321   (median 528.6081)
+  average L1 distance (standardized free features): 6.8457
+  sparsity: average features changed 3.95 of 8 (strict: 4.33; tolerance 0.05 x training std)
+  share of counterfactuals changing each feature:
+    revolving_utilization                     91.7%
+    times_late_30_59                           0.0%
+    debt_ratio                                95.5%
+    monthly_income                            74.2%
+    open_credit_lines                         80.3%
+    times_late_90                              0.0%
+    real_estate_loans                         51.5%
+    times_late_60_89                           1.5%
+  plausibility (all features inside training range): 1.0000
+  dependency score (the chosen dependency model, lower = fits better): mean 2.159, median 2.382
+  share passing the pass line 2.705: 1.0000
+  TRUE dependency score (real equations): mean 3.387, median 3.175; share respecting the true rules: 0.5530
+
+COUNTERFACTUAL RESULTS: diverse
+  validity (all 180 points, missing = invalid): 0.7222
+  validity (only the 130 points that got a counterfactual): 1.0000
+  coverage (>= 1 valid counterfactual): 0.7222
+  search gave up (max_step reached): 50 points
+  average search steps per point: 30.6
+  search time per point: mean 1.429 s, median 0.211 s, max 5.178 s
+  approved candidates kept after filtering: 5348 of 798662 (0.7%)
+  average L1 distance (raw units): 889.1942   (median 561.5235)
+  average L2 distance (raw units): 886.5353   (median 559.9529)
+  average L1 distance (standardized free features): 6.4928
+  sparsity: average features changed 3.85 of 8 (strict: 4.22; tolerance 0.05 x training std)
+  share of counterfactuals changing each feature:
+    revolving_utilization                     96.2%
+    times_late_30_59                           0.0%
+    debt_ratio                                92.3%
+    monthly_income                            74.6%
+    open_credit_lines                         74.6%
+    times_late_90                              0.0%
+    real_estate_loans                         46.9%
+    times_late_60_89                           0.8%
+  plausibility (all features inside training range): 1.0000
+  dependency score (the chosen dependency model, lower = fits better): mean 2.116, median 2.166
+  share passing the pass line 2.705: 1.0000
+  TRUE dependency score (real equations): mean 3.333, median 3.225; share respecting the true rules: 0.5385
+
+TRAINING LOSS PER EPOCH (loss = -ELBO with reconstruction weight 1.2)
+  epoch   0  tau 1.000  loss 37.1445  loglik -29.9474  KL_z 1.2067  KL_s 0.0008
+  epoch   1  tau 0.999  loss 24.3798  loglik -19.1618  KL_z 1.3848  KL_s 0.0009
+  epoch   2  tau 0.998  loss 18.1416  loglik -13.8123  KL_z 1.5662  KL_s 0.0007
+  epoch   3  tau 0.997  loss 16.5570  loglik -12.4684  KL_z 1.5946  KL_s 0.0003
+  epoch   4  tau 0.996  loss 15.9081  loglik -11.8378  KL_z 1.7024  KL_s 0.0004
+  loss went down: True
+
+TIME
+  classifier (split + 2 grid searches): 11.9 s
+  C-CHVAE training: 15.9 s
+  dependency model (gat_full) + pass line: 27.1 s
+  counterfactual search, baseline: 9.2 s (per point: mean 0.047 s, median 0.048 s, max 0.120 s)
+  counterfactual search, filter: 21.0 s (per point: mean 0.115 s, median 0.124 s, max 0.221 s)
+  counterfactual search, rank: 23.3 s (per point: mean 0.128 s, median 0.128 s, max 0.295 s)
+  counterfactual search, action: 253.9 s (per point: mean 1.408 s, median 0.203 s, max 5.856 s)
+  counterfactual search, diverse: 260.9 s (per point: mean 1.429 s, median 0.211 s, max 5.178 s)
+
+MODEL AND TRAINING SETTINGS
+  z_dim 2, s_dim 3, y_dim 5 per feature (y total 40)
+  batch size 100, epochs 5, Adam learning rate 0.001
+  Gumbel-softmax temperature: tau = max(1 - 0.001 * epoch, 0.001); test time uses argmax
+  number of dense (linear) layers: 30 (encoder 18, decoder 12); all linear, no activation
+  each layer: name, input size -> units, parameters
+    enc_s                   10 ->   3     33
+    mean_enc_z0              6 ->   2     14
+    mean_enc_z1              6 ->   2     14
+    mean_enc_z2              6 ->   2     14
+    mean_enc_z3              6 ->   2     14
+    mean_enc_z4              6 ->   2     14
+    mean_enc_z5              6 ->   2     14
+    mean_enc_z6              6 ->   2     14
+    mean_enc_z7              6 ->   2     14
+    logvar_enc_z0            6 ->   2     14
+    logvar_enc_z1            6 ->   2     14
+    logvar_enc_z2            6 ->   2     14
+    logvar_enc_z3            6 ->   2     14
+    logvar_enc_z4            6 ->   2     14
+    logvar_enc_z5            6 ->   2     14
+    logvar_enc_z6            6 ->   2     14
+    logvar_enc_z7            6 ->   2     14
+    mean_dec_z               3 ->   2      8
+    layer_h1_                2 ->  40    120
+    layer_h20                5 ->   1      6
+    layer_h2_sigma0          5 ->   1      6
+    layer_h21                5 ->   1      6
+    layer_h22                5 ->   1      6
+    layer_h2_sigma2          5 ->   1      6
+    layer_h23                5 ->   1      6
+    layer_h2_sigma3          5 ->   1      6
+    layer_h24                5 ->   1      6
+    layer_h25                5 ->   1      6
+    layer_h26                5 ->   1      6
+    layer_h27                5 ->   1      6
+  total trainable parameters: 451
+
+PROJECT SIZE
+  .py files in code_tf2: 22 (13 code + 9 tests)
+    code : CCHVAE.py, DagGnn.py, Dagma.py, Decoder.py, Dependency.py, Encoder.py, Evaluation.py, Helpers.py, LaugelEtAl.py, Loglik.py, Sampling.py, make_figures.py, run_baseline.py
+    tests: test_cchvae.py, test_data.py, test_dependency.py, test_evaluation.py, test_helpers.py, test_loglik.py, test_metrics.py, test_model.py, test_sampling.py
+  .py files in the whole project (code + code_tf2, no .venv): 44
+  limit to compare with: 20
+
+counterfactuals saved to: results_final\synthetic_mlp\counterfactuals_synthetic_gat_full_mlp_baseline.csv, results_final\synthetic_mlp\counterfactuals_synthetic_gat_full_mlp_filter.csv, results_final\synthetic_mlp\counterfactuals_synthetic_gat_full_mlp_rank.csv, results_final\synthetic_mlp\counterfactuals_synthetic_gat_full_mlp_action.csv, results_final\synthetic_mlp\counterfactuals_synthetic_gat_full_mlp_diverse.csv

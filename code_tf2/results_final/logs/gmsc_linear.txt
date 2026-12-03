@@ -1,0 +1,239 @@
+WARNING:tensorflow:From C:\Users\AUC\Downloads\pdss\CHVAE\.venv\Lib\site-packages\keras\src\losses.py:2976: The name tf.losses.sparse_softmax_cross_entropy is deprecated. Please use tf.compat.v1.losses.sparse_softmax_cross_entropy instead.
+
+WARNING:tensorflow:From C:\Users\AUC\Downloads\pdss\CHVAE\.venv\Lib\site-packages\tensorflow_probability\python\internal\backend\numpy\_utils.py:48: The name tf.logging.TaskLevelStatusMessage is deprecated. Please use tf.compat.v1.logging.TaskLevelStatusMessage instead.
+
+WARNING:tensorflow:From C:\Users\AUC\Downloads\pdss\CHVAE\.venv\Lib\site-packages\tensorflow_probability\python\internal\backend\numpy\_utils.py:48: The name tf.control_flow_v2_enabled is deprecated. Please use tf.compat.v1.control_flow_v2_enabled instead.
+
+WARNING:tensorflow:From C:\Users\AUC\Downloads\pdss\CHVAE\.venv\Lib\site-packages\keras\src\backend.py:873: The name tf.get_default_graph is deprecated. Please use tf.compat.v1.get_default_graph instead.
+
+[*] data: 120269 rows, 8 free + 2 conditioning features
+[*] classifier: logistic regression: C = 0.005179, test accuracy 0.9317, 46 test points need a counterfactual
+  0%|          | 0/5 [00:00<?, ?it/s] 20%|##        | 1/5 [00:23<01:32, 23.18s/it] 40%|####      | 2/5 [00:34<00:48, 16.05s/it] 60%|######    | 3/5 [00:44<00:27, 13.58s/it] 80%|########  | 4/5 [00:55<00:12, 12.51s/it]100%|##########| 5/5 [01:05<00:00, 11.61s/it]100%|##########| 5/5 [01:05<00:00, 13.15s/it]
+Epoch: [ 0]  time: 23.1901, train_loglik: -21.03538875, KL_z: 1.44130939, KL_s: 0.00704284, ELBO: -22.48374098
+Epoch: [ 1]  time: 34.2471, train_loglik: -16.28790961, KL_z: 1.50244713, KL_s: 0.02695963, ELBO: -17.81731636
+Epoch: [ 2]  time: 44.8910, train_loglik: -15.91141980, KL_z: 1.53372803, KL_s: 0.05176730, ELBO: -17.49691512
+Epoch: [ 3]  time: 55.7572, train_loglik: -15.63803517, KL_z: 1.61742981, KL_s: 0.09493871, ELBO: -17.35040369
+Epoch: [ 4]  time: 65.7747, train_loglik: -15.44085725, KL_z: 1.67441146, KL_s: 0.12879479, ELBO: -17.24406350
+[*] dependency model linear_lingam built in 5.1 s, pass line 1.804
+[*] counterfactual search: baseline
+  0%|          | 0/46 [00:00<?, ?it/s]  4%|4         | 2/46 [00:00<00:03, 11.78it/s]  9%|8         | 4/46 [00:00<00:03, 11.61it/s] 13%|#3        | 6/46 [00:00<00:03, 11.76it/s] 17%|#7        | 8/46 [00:00<00:03, 12.40it/s] 24%|##3       | 11/46 [00:00<00:02, 16.60it/s] 28%|##8       | 13/46 [00:00<00:01, 17.16it/s] 35%|###4      | 16/46 [00:01<00:01, 17.19it/s] 39%|###9      | 18/46 [00:01<00:01, 15.52it/s] 43%|####3     | 20/46 [00:01<00:01, 14.02it/s] 50%|#####     | 23/46 [00:01<00:01, 17.28it/s] 54%|#####4    | 25/46 [00:01<00:01, 16.26it/s] 61%|######    | 28/46 [00:01<00:01, 17.47it/s] 67%|######7   | 31/46 [00:01<00:00, 18.60it/s] 72%|#######1  | 33/46 [00:02<00:00, 16.67it/s] 76%|#######6  | 35/46 [00:02<00:00, 16.94it/s] 83%|########2 | 38/46 [00:02<00:00, 18.02it/s] 89%|########9 | 41/46 [00:02<00:00, 20.75it/s] 98%|#########7| 45/46 [00:02<00:00, 23.42it/s]100%|##########| 46/46 [00:02<00:00, 17.59it/s]
+[*] counterfactual search: filter
+  0%|          | 0/46 [00:00<?, ?it/s]  7%|6         | 3/46 [00:00<00:01, 26.04it/s] 13%|#3        | 6/46 [00:00<00:01, 23.18it/s] 20%|#9        | 9/46 [00:00<00:01, 25.79it/s] 26%|##6       | 12/46 [00:00<00:01, 24.30it/s] 35%|###4      | 16/46 [00:00<00:01, 27.43it/s] 43%|####3     | 20/46 [00:00<00:00, 29.82it/s] 52%|#####2    | 24/46 [00:00<00:00, 30.18it/s] 61%|######    | 28/46 [00:00<00:00, 31.23it/s] 70%|######9   | 32/46 [00:01<00:00, 28.82it/s] 76%|#######6  | 35/46 [00:01<00:00, 27.11it/s] 83%|########2 | 38/46 [00:01<00:00, 20.29it/s] 89%|########9 | 41/46 [00:01<00:00, 15.18it/s] 93%|#########3| 43/46 [00:02<00:00, 14.16it/s]100%|##########| 46/46 [00:02<00:00, 16.19it/s]100%|##########| 46/46 [00:02<00:00, 21.45it/s]
+[*] counterfactual search: rank
+  0%|          | 0/46 [00:00<?, ?it/s]  2%|2         | 1/46 [00:00<00:05,  8.79it/s]  4%|4         | 2/46 [00:00<00:04,  9.12it/s]  7%|6         | 3/46 [00:00<00:04,  9.46it/s] 11%|#         | 5/46 [00:00<00:03, 11.02it/s] 17%|#7        | 8/46 [00:00<00:02, 15.77it/s] 22%|##1       | 10/46 [00:00<00:02, 15.61it/s] 28%|##8       | 13/46 [00:00<00:02, 15.05it/s] 35%|###4      | 16/46 [00:01<00:01, 17.35it/s] 41%|####1     | 19/46 [00:01<00:01, 19.35it/s] 46%|####5     | 21/46 [00:01<00:01, 19.42it/s] 52%|#####2    | 24/46 [00:01<00:01, 19.86it/s] 59%|#####8    | 27/46 [00:01<00:00, 20.49it/s] 65%|######5   | 30/46 [00:01<00:00, 18.10it/s] 70%|######9   | 32/46 [00:01<00:00, 15.78it/s] 74%|#######3  | 34/46 [00:02<00:00, 14.57it/s] 78%|#######8  | 36/46 [00:02<00:00, 13.83it/s] 83%|########2 | 38/46 [00:02<00:00, 14.10it/s] 87%|########6 | 40/46 [00:02<00:00, 13.56it/s] 91%|#########1| 42/46 [00:02<00:00, 13.15it/s] 96%|#########5| 44/46 [00:02<00:00, 13.98it/s]100%|##########| 46/46 [00:03<00:00, 13.75it/s]100%|##########| 46/46 [00:03<00:00, 15.18it/s]
+
+C-CHVAE (TF2 port) on Give Me Some Credit: baseline, filter, rank
+============================================================
+command options: {'data_dir': None, 'epochs': 5, 'test_size': 0.1, 'batch_size': 100, 'z_dim': 2, 's_dim': 3, 'y_dim': 5, 'learning_rate': 0.001, 'k': 1, 'degree_active': 1, 'search_samples': 1000, 'step_size': 0.5, 'max_step': 100, 'normalization': 0, 'seed': 619, 'out_dir': 'results_final\\gmsc', 'sparsity_tol': 0.05, 'methods': 'baseline,filter,rank', 'k_div': 3, 'div_weight': 1.0, 'clf': 'lr', 'n_boot': 5, 'save_models': 1, 'dep_quantile': 0.95, 'dep_weight': 1.0, 'val_share': 0.1, 'data': 'gmsc', 'syn_csv': '../data/synthetic_data/synthetic_credit_realistic.csv', 'dep_model': 'linear_lingam', 'daggnn_threshold': 0.2, 'dagma_threshold': 0.3, 'gat_agg': 'max'}
+
+DATA AND CLASSIFIER
+  train rows 108242, test rows 12027 (test_size 0.1)
+  logistic regression: C = 0.005179, test accuracy 0.9317
+  test points predicted 1 (need a counterfactual): 46
+
+DEPENDENCY MODEL: linear_lingam (DirectLiNGAM on log(1+x) features; age and dependents forced first)
+  causal order: NumberOfDependents -> age -> NumberOfTime60-89DaysPastDueNotWorse -> NumberOfTimes90DaysLate -> NumberOfTime30-59DaysPastDueNotWorse -> NumberOfOpenCreditLinesAndLoans -> RevolvingUtilizationOfUnsecuredLines -> NumberRealEstateLoansOrLines -> DebtRatio -> MonthlyIncome
+  arrows (parent -> child, weight on the log scale):
+    NumberOfDependents -> age  (weight -0.085)
+    age -> RevolvingUtilizationOfUnsecuredLines  (weight -0.169)
+    NumberOfDependents -> RevolvingUtilizationOfUnsecuredLines  (weight +0.028)
+    NumberOfTime30-59DaysPastDueNotWorse -> RevolvingUtilizationOfUnsecuredLines  (weight +0.124)
+    NumberOfOpenCreditLinesAndLoans -> RevolvingUtilizationOfUnsecuredLines  (weight -0.074)
+    NumberOfTimes90DaysLate -> RevolvingUtilizationOfUnsecuredLines  (weight +0.099)
+    age -> NumberOfTime30-59DaysPastDueNotWorse  (weight -0.026)
+    NumberOfDependents -> NumberOfTime30-59DaysPastDueNotWorse  (weight +0.027)
+    NumberOfTimes90DaysLate -> NumberOfTime30-59DaysPastDueNotWorse  (weight +0.315)
+    NumberOfTime60-89DaysPastDueNotWorse -> NumberOfTime30-59DaysPastDueNotWorse  (weight +0.544)
+    age -> DebtRatio  (weight -0.146)
+    RevolvingUtilizationOfUnsecuredLines -> DebtRatio  (weight +0.049)
+    NumberOfOpenCreditLinesAndLoans -> DebtRatio  (weight +0.057)
+    NumberRealEstateLoansOrLines -> DebtRatio  (weight +0.210)
+    age -> MonthlyIncome  (weight +0.258)
+    NumberOfDependents -> MonthlyIncome  (weight +0.233)
+    RevolvingUtilizationOfUnsecuredLines -> MonthlyIncome  (weight +0.113)
+    DebtRatio -> MonthlyIncome  (weight -1.297)
+    NumberOfOpenCreditLinesAndLoans -> MonthlyIncome  (weight +0.329)
+    NumberRealEstateLoansOrLines -> MonthlyIncome  (weight +0.674)
+    NumberOfTime60-89DaysPastDueNotWorse -> MonthlyIncome  (weight -0.059)
+    age -> NumberOfOpenCreditLinesAndLoans  (weight +0.486)
+    NumberOfDependents -> NumberOfOpenCreditLinesAndLoans  (weight +0.108)
+    NumberOfTime30-59DaysPastDueNotWorse -> NumberOfOpenCreditLinesAndLoans  (weight +0.189)
+    NumberOfTimes90DaysLate -> NumberOfOpenCreditLinesAndLoans  (weight -0.452)
+    NumberOfTime60-89DaysPastDueNotWorse -> NumberOfOpenCreditLinesAndLoans  (weight -0.073)
+    age -> NumberOfTimes90DaysLate  (weight -0.048)
+    NumberOfTime60-89DaysPastDueNotWorse -> NumberOfTimes90DaysLate  (weight +0.647)
+    age -> NumberRealEstateLoansOrLines  (weight +0.087)
+    NumberOfDependents -> NumberRealEstateLoansOrLines  (weight +0.122)
+    RevolvingUtilizationOfUnsecuredLines -> NumberRealEstateLoansOrLines  (weight +0.028)
+    NumberOfOpenCreditLinesAndLoans -> NumberRealEstateLoansOrLines  (weight +0.393)
+    NumberOfTimes90DaysLate -> NumberRealEstateLoansOrLines  (weight -0.020)
+    age -> NumberOfTime60-89DaysPastDueNotWorse  (weight -0.067)
+  learned on 97418 training rows; pass line set on 10824 held-out training rows (95% of them pass): 1.804
+  time to build the dependency model and pass line: 5.07 s
+  for reference, the ORIGINAL rejected people: mean dependency score 3.633, 2.2% pass the line
+  NOTE: the dependency score uses the same model that filter/rank use, so it favours them by construction
+
+COMPARISON (valid first counterfactuals)
+  metric                                          baseline      filter        rank
+  validity (all points)                             1.0000      1.0000      1.0000
+  coverage                                          1.0000      1.0000      1.0000
+  search gave up (points)                                0           0           0
+  L1 distance, standardized (lower better)          2.4894      2.5072      2.5999
+  L1 distance, raw units                             464.0       489.0       450.6
+  L2 distance, raw units                             410.9       432.5       397.4
+  features changed of 8 (lower = sparser)             2.83        2.91        2.83
+  plausibility (all in training range)              0.8696      0.9130      0.8696
+  dependency score (lower better)                    1.015       0.935       0.748
+  share passing dependency line                     0.9130      1.0000      1.0000
+  CROSS-JUDGE: share passing the linear line             -           -           -
+  ACTIONABILITY: lowers a past-history feature      1.0000      1.0000      1.0000
+  effort (weighted standardized L1)                 3.0947      3.1279      3.2067
+  DIVERSITY (k>1): all k valid                           -           -           -
+  mean pairwise distance of the k                        -           -           -
+  different sets of changed features (of k)              -           -           -
+  share of all k passing dependency line                 -           -           -
+  search steps per point                               2.0         2.0         2.0
+  search time per point (s)                          0.057       0.047       0.066
+  approved candidates kept                          100.0%       94.0%      100.0%
+
+COUNTERFACTUAL RESULTS: baseline
+  validity (all 46 points, missing = invalid): 1.0000
+  validity (only the 46 points that got a counterfactual): 1.0000
+  coverage (>= 1 valid counterfactual): 1.0000
+  search gave up (max_step reached): 0 points
+  average search steps per point: 2.0
+  search time per point: mean 0.057 s, median 0.052 s, max 0.095 s
+  approved candidates kept after filtering: 91324 of 91324 (100.0%)
+  average L1 distance (raw units): 463.9842   (median 313.2496)
+  average L2 distance (raw units): 410.9435   (median 222.9340)
+  average L1 distance (standardized free features): 2.4894
+  sparsity: average features changed 2.83 of 8 (strict: 5.70; tolerance 0.05 x training std)
+  share of counterfactuals changing each feature:
+    RevolvingUtilizationOfUnsecuredLines       0.0%
+    NumberOfTime30-59DaysPastDueNotWorse      87.0%
+    DebtRatio                                  0.0%
+    MonthlyIncome                             13.0%
+    NumberOfOpenCreditLinesAndLoans           47.8%
+    NumberOfTimes90DaysLate                   95.7%
+    NumberRealEstateLoansOrLines               2.2%
+    NumberOfTime60-89DaysPastDueNotWorse      37.0%
+  plausibility (all features inside training range): 0.8696
+    DebtRatio                                6 implausible values (training range 0.0001 .. 61106.5)
+  dependency score (the chosen dependency model, lower = fits better): mean 1.015, median 0.868
+  share passing the pass line 1.804: 0.9130
+
+COUNTERFACTUAL RESULTS: filter
+  validity (all 46 points, missing = invalid): 1.0000
+  validity (only the 46 points that got a counterfactual): 1.0000
+  coverage (>= 1 valid counterfactual): 1.0000
+  search gave up (max_step reached): 0 points
+  average search steps per point: 2.0
+  search time per point: mean 0.047 s, median 0.039 s, max 0.118 s
+  approved candidates kept after filtering: 85826 of 91324 (94.0%)
+  average L1 distance (raw units): 488.9535   (median 320.4762)
+  average L2 distance (raw units): 432.5335   (median 234.4685)
+  average L1 distance (standardized free features): 2.5072
+  sparsity: average features changed 2.91 of 8 (strict: 5.76; tolerance 0.05 x training std)
+  share of counterfactuals changing each feature:
+    RevolvingUtilizationOfUnsecuredLines       0.0%
+    NumberOfTime30-59DaysPastDueNotWorse      89.1%
+    DebtRatio                                  0.0%
+    MonthlyIncome                             15.2%
+    NumberOfOpenCreditLinesAndLoans           54.3%
+    NumberOfTimes90DaysLate                   95.7%
+    NumberRealEstateLoansOrLines               2.2%
+    NumberOfTime60-89DaysPastDueNotWorse      34.8%
+  plausibility (all features inside training range): 0.9130
+    DebtRatio                                4 implausible values (training range 0.0001 .. 61106.5)
+  dependency score (the chosen dependency model, lower = fits better): mean 0.935, median 0.868
+  share passing the pass line 1.804: 1.0000
+
+COUNTERFACTUAL RESULTS: rank
+  validity (all 46 points, missing = invalid): 1.0000
+  validity (only the 46 points that got a counterfactual): 1.0000
+  coverage (>= 1 valid counterfactual): 1.0000
+  search gave up (max_step reached): 0 points
+  average search steps per point: 2.0
+  search time per point: mean 0.066 s, median 0.061 s, max 0.141 s
+  approved candidates kept after filtering: 91324 of 91324 (100.0%)
+  average L1 distance (raw units): 450.6151   (median 328.7936)
+  average L2 distance (raw units): 397.4030   (median 248.6786)
+  average L1 distance (standardized free features): 2.5999
+  sparsity: average features changed 2.83 of 8 (strict: 5.72; tolerance 0.05 x training std)
+  share of counterfactuals changing each feature:
+    RevolvingUtilizationOfUnsecuredLines       0.0%
+    NumberOfTime30-59DaysPastDueNotWorse      84.8%
+    DebtRatio                                  0.0%
+    MonthlyIncome                             10.9%
+    NumberOfOpenCreditLinesAndLoans           56.5%
+    NumberOfTimes90DaysLate                   95.7%
+    NumberRealEstateLoansOrLines               0.0%
+    NumberOfTime60-89DaysPastDueNotWorse      34.8%
+  plausibility (all features inside training range): 0.8696
+    DebtRatio                                6 implausible values (training range 0.0001 .. 61106.5)
+  dependency score (the chosen dependency model, lower = fits better): mean 0.748, median 0.692
+  share passing the pass line 1.804: 1.0000
+
+TRAINING LOSS PER EPOCH (loss = -ELBO with reconstruction weight 1.2)
+  epoch   0  tau 1.000  loss 26.6908  loglik -21.0354  KL_z 1.4413  KL_s 0.0070
+  epoch   1  tau 0.999  loss 21.0749  loglik -16.2879  KL_z 1.5024  KL_s 0.0270
+  epoch   2  tau 0.998  loss 20.6792  loglik -15.9114  KL_z 1.5337  KL_s 0.0518
+  epoch   3  tau 0.997  loss 20.4780  loglik -15.6380  KL_z 1.6174  KL_s 0.0949
+  epoch   4  tau 0.996  loss 20.3322  loglik -15.4409  KL_z 1.6744  KL_s 0.1288
+  loss went down: True
+
+TIME
+  classifier (split + 2 grid searches): 1011.3 s
+  C-CHVAE training: 65.8 s
+  dependency model (linear_lingam) + pass line: 5.1 s
+  counterfactual search, baseline: 3.4 s (per point: mean 0.057 s, median 0.052 s, max 0.095 s)
+  counterfactual search, filter: 2.3 s (per point: mean 0.047 s, median 0.039 s, max 0.118 s)
+  counterfactual search, rank: 3.4 s (per point: mean 0.066 s, median 0.061 s, max 0.141 s)
+
+MODEL AND TRAINING SETTINGS
+  z_dim 2, s_dim 3, y_dim 5 per feature (y total 40)
+  batch size 100, epochs 5, Adam learning rate 0.001
+  Gumbel-softmax temperature: tau = max(1 - 0.001 * epoch, 0.001); test time uses argmax
+  number of dense (linear) layers: 30 (encoder 18, decoder 12); all linear, no activation
+  each layer: name, input size -> units, parameters
+    enc_s                   10 ->   3     33
+    mean_enc_z0              6 ->   2     14
+    mean_enc_z1              6 ->   2     14
+    mean_enc_z2              6 ->   2     14
+    mean_enc_z3              6 ->   2     14
+    mean_enc_z4              6 ->   2     14
+    mean_enc_z5              6 ->   2     14
+    mean_enc_z6              6 ->   2     14
+    mean_enc_z7              6 ->   2     14
+    logvar_enc_z0            6 ->   2     14
+    logvar_enc_z1            6 ->   2     14
+    logvar_enc_z2            6 ->   2     14
+    logvar_enc_z3            6 ->   2     14
+    logvar_enc_z4            6 ->   2     14
+    logvar_enc_z5            6 ->   2     14
+    logvar_enc_z6            6 ->   2     14
+    logvar_enc_z7            6 ->   2     14
+    mean_dec_z               3 ->   2      8
+    layer_h1_                2 ->  40    120
+    layer_h20                5 ->   1      6
+    layer_h2_sigma0          5 ->   1      6
+    layer_h21                5 ->   1      6
+    layer_h22                5 ->   1      6
+    layer_h2_sigma2          5 ->   1      6
+    layer_h23                5 ->   1      6
+    layer_h2_sigma3          5 ->   1      6
+    layer_h24                5 ->   1      6
+    layer_h25                5 ->   1      6
+    layer_h26                5 ->   1      6
+    layer_h27                5 ->   1      6
+  total trainable parameters: 451
+
+PROJECT SIZE
+  .py files in code_tf2: 22 (13 code + 9 tests)
+    code : CCHVAE.py, DagGnn.py, Dagma.py, Decoder.py, Dependency.py, Encoder.py, Evaluation.py, Helpers.py, LaugelEtAl.py, Loglik.py, Sampling.py, make_figures.py, run_baseline.py
+    tests: test_cchvae.py, test_data.py, test_dependency.py, test_evaluation.py, test_helpers.py, test_loglik.py, test_metrics.py, test_model.py, test_sampling.py
+  .py files in the whole project (code + code_tf2, no .venv): 44
+  limit to compare with: 20
+
+counterfactuals saved to: results_final\gmsc\counterfactuals_baseline.csv, results_final\gmsc\counterfactuals_filter.csv, results_final\gmsc\counterfactuals_rank.csv
+[*] models saved to results_final\gmsc\models

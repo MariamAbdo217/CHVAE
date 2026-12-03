@@ -58,18 +58,61 @@ def train_cchvae(model, out, types_dict, types_dict_c, batch_size, epochs, displ
 # Counterfactual search
 # -----------------------------------------------------------------------------------#
 
+def select_k(cost, scaled, k, select, div_weight=1.0, effort_w=None):
+    # Picks k different candidates from a pool. cost: (n,), scaled: (n, features) standardized values.
+    # 'topk'   : the k cheapest (exact duplicates skipped).
+    # 'diverse': greedy max-min. First the cheapest; then repeatedly the candidate minimizing
+    #            cost - div_weight * min_{chosen} ||candidate - chosen||_1   (standardized units,
+    #            weighted by effort if given), skipping exact duplicates.
+    w = np.ones(scaled.shape[1]) if effort_w is None else effort_w
+    order = np.argsort(cost)
+    chosen = []
+    if select == 'topk':
+        for j in order:
+            if all(np.abs(scaled[j] - scaled[c]) @ w > 1e-6 for c in chosen):
+                chosen.append(int(j))
+            if len(chosen) == k:
+                break
+        return chosen
+    chosen = [int(order[0])]
+    dmin = np.abs(scaled - scaled[order[0]]) @ w
+    while len(chosen) < k:
+        obj = cost - div_weight * dmin
+        obj[dmin <= 1e-6] = np.inf               # duplicates (and the chosen ones) are not allowed
+        j = int(np.argmin(obj))
+        if not np.isfinite(obj[j]):
+            break
+        chosen.append(j)
+        dmin = np.minimum(dmin, np.abs(scaled - scaled[j]) @ w)
+    return chosen
+
+
 def counterfactual_search(model, out, types_dict, types_dict_c, clf, k, n_input, degree_active,
                           search_samples=1000, step_size=0.5, p=2, max_step=500,
-                          dependency=None, dep_mode='none', dep_weight=1.0):
+                          dependency=None, dep_mode='none', dep_weight=1.0,
+                          action=None, select='closest', div_weight=1.0):
     # For every test point the classifier rejects (out['test_counter']), search for k counterfactuals.
     # Returns: array (n_points, k, n_input) with NaN where nothing was found, and a dict with details.
     # dep_mode: 'none'   = original C-CHVAE (closest approved candidate)
     #           'filter' = drop approved candidates whose dependency score is above dependency.threshold
     #           'rank'   = choose the approved candidate with the smallest distance + dep_weight * dep score
+    # action:   None, or a dict for ACTIONABILITY (final delivery):
+    #             'no_decrease': bool array over the free features that can never go down (e.g. past late payments)
+    #             'weights':     effort weight per free feature; the distance becomes sum_j weight_j * |change_j| / sd_j
+    #           a candidate's 'no_decrease' features are raised back to at least the person's real values
+    #           (repair), then the classifier and the dependency model judge the repaired candidate.
+    # select:   'closest' = one counterfactual per ring (original behaviour)
+    #           'topk'    = the k lowest-cost candidates (pool collected over rings until k are found)
+    #           'diverse' = k candidates chosen greedily: lowest cost first, then each next one minimizes
+    #                       cost - div_weight * (distance to the nearest one already chosen)   (DIVERSITY)
     if dep_mode not in ('none', 'filter', 'rank'):
         raise ValueError("dep_mode must be 'none', 'filter' or 'rank'")
     if dep_mode != 'none' and dependency is None:
         raise ValueError("dep_mode needs a DependencyScorer")
+    if select not in ('closest', 'topk', 'diverse'):
+        raise ValueError("select must be 'closest', 'topk' or 'diverse'")
+    effort_w = None if action is None else np.asarray(action['weights'], dtype=float)
+    no_dec = None if action is None else np.asarray(action['no_decrease'], dtype=bool)
     test_data_counter = out['test_counter'][1]
     test_data_c_counter = out['test_counter'][2]
     n_test = test_data_counter.shape[0]
@@ -97,6 +140,7 @@ def counterfactual_search(model, out, types_dict, types_dict_c, clf, k, n_input,
         ik = 0                                     # how many found so far
         l = 0                                      # inner radius of the search ring
         step = step_size
+        empty = 0                                  # rings in a row without a usable candidate
         h = l + step                               # outer radius of the search ring
 
         # The test point, repeated search_samples times
@@ -106,6 +150,7 @@ def counterfactual_search(model, out, types_dict, types_dict_c, clf, k, n_input,
         z = z_total_test[i].reshape(-1, model.z_dim)
 
         count = 0
+        pool_x, pool_cost, pool_scaled = [], [], []   # candidate pool for 'topk' / 'diverse'
         while True:
             count += 1
             if count > max_step:
@@ -128,10 +173,19 @@ def counterfactual_search(model, out, types_dict, types_dict_c, clf, k, n_input,
             x_tilde, _ = Evaluation.loglik_evaluation_test(types_dict, theta_perturbed,
                                                            normalization_params_test, types_dict)
             x_tilde = np.concatenate(x_tilde, axis=1)
+            # Far from the person, a decoded value can overflow (exp of a huge number). Such a candidate is
+            # replaced by the person's own values, so the classifier rejects it and it is never chosen.
+            bad = ~np.all(np.isfinite(x_tilde) & (np.abs(x_tilde) < 1e12), axis=1)
+            x_tilde[bad] = test_data_counter[i]
+            if no_dec is not None:
+                # Actionability: history that cannot be undone (past late payments, ...) is put back to at least
+                # the person's real value BEFORE the classifier and the dependency model see the candidate
+                x_tilde[:, no_dec] = np.maximum(x_tilde[:, no_dec], test_data_counter[i, no_dec])
 
             # L1 distance to the test point on standardized free features
             scaled_tilde = scaler_test.transform(x_tilde)
-            d_scale = np.sum(np.abs(scaled_tilde - replicated_scaled_test), axis=1)
+            abs_scaled = np.abs(scaled_tilde - replicated_scaled_test)
+            d_scale = np.sum(abs_scaled, axis=1) if effort_w is None else abs_scaled @ effort_w
 
             # Ask the classifier (input = conditioning features, then free features)
             x_free = x_tilde
@@ -143,16 +197,40 @@ def counterfactual_search(model, out, types_dict, types_dict_c, clf, k, n_input,
             # Selection cost: distance only (original), or distance + dependency score (ranking)
             cost = d_scale
             if dep_mode != 'none' and len(indices_adv):
-                dep_score = dependency.score(test_data_c_replicated, x_free)
+                # score only the approved candidates (the others are never chosen): same result, faster
+                dep_score = np.zeros(len(x_free))
+                dep_score[indices_adv] = dependency.score(test_data_c_replicated[indices_adv], x_free[indices_adv])
                 if dep_mode == 'filter':
                     # Hard filtering: keep only approved candidates that respect the learned graph
                     indices_adv = indices_adv[dep_score[indices_adv] <= dependency.threshold]
                 else:
                     cost = d_scale + dep_weight * dep_score
             n_kept += len(indices_adv)
+            if select != 'closest':
+                # Collect the usable candidates; stop as soon as the pool holds k different ones
+                if len(indices_adv):
+                    pool_x.append(x_tilde[indices_adv])
+                    pool_cost.append(cost[indices_adv])
+                    pool_scaled.append(scaled_tilde[indices_adv])
+                if sum(len(c) for c in pool_cost) >= k:
+                    P, C, S = np.concatenate(pool_x), np.concatenate(pool_cost), np.concatenate(pool_scaled)
+                    pick = select_k(C, S, k, select, div_weight, effort_w)
+                    if len(pick) == k:
+                        s, sz = P[pick], np.full((k, model.z_dim), np.nan)
+                        break
+                if not len(indices_adv):
+                    empty += 1
+                    if empty % 10 == 0:
+                        step = min(2 * step, 4.0)      # 10 empty rings in a row: widen the rings (at most 4)
+                l = h                                  # not enough different candidates yet: next ring
+                h = l + step
+                continue
 
             if len(indices_adv) == 0:
-                # No candidate in this ring: move the ring outward
+                # No candidate in this ring: move the ring outward (10 empty rings in a row: double the width)
+                empty += 1
+                if empty % 10 == 0:
+                    step = min(2 * step, 4.0)
                 l = h
                 h = l + step
             elif all(s[k - 1, :] == 0):

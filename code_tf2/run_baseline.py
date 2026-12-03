@@ -1,5 +1,6 @@
 import argparse
 import glob
+import json
 import os
 import time
 import warnings
@@ -19,7 +20,7 @@ import Dagma
 def get_args():
     p = argparse.ArgumentParser(description='C-CHVAE baseline on Give Me Some Credit',
                                 formatter_class=argparse.ArgumentDefaultsHelpFormatter)
-    p.add_argument('--data_dir', default='../data/givme/')
+    p.add_argument('--data_dir', default=None, help='real data folder (default ../data/givme/ or ../data/heloc/)')
     p.add_argument('--epochs', type=int, default=5)
     p.add_argument('--test_size', type=float, default=0.1, help='share of rows used as test set')
     p.add_argument('--batch_size', type=int, default=100)
@@ -39,7 +40,15 @@ def get_args():
     p.add_argument('--sparsity_tol', type=float, default=0.05,
                    help='continuous feature counts as changed if it moves more than this * training std')
     p.add_argument('--methods', default='baseline',
-                   help='comma list of: baseline, filter, rank (filter/rank use the DirectLiNGAM graph)')
+                   help='comma list of: baseline, filter, rank, action, topk, diverse '
+                        '(action/topk/diverse = final delivery: actionability and diversity)')
+    p.add_argument('--k_div', type=int, default=3, help='topk/diverse: counterfactuals returned per person')
+    p.add_argument('--div_weight', type=float, default=1.0,
+                   help='diverse: cost - div_weight * distance to the nearest already chosen counterfactual')
+    p.add_argument('--clf', default='lr', choices=['lr', 'mlp'],
+                   help='classifier to explain: lr = logistic regression (as in the paper), mlp = neural network')
+    p.add_argument('--n_boot', type=int, default=5, help='stable_gat: number of bootstrap DAG-GNN graphs')
+    p.add_argument('--save_models', type=int, default=1, help='1 = save classifier, C-CHVAE and GAT to out_dir/models')
     p.add_argument('--dep_quantile', type=float, default=0.95,
                    help='filter pass line: share of real validation people that pass')
     p.add_argument('--dep_weight', type=float, default=1.0,
@@ -49,11 +58,12 @@ def get_args():
     # ---- Milestone 2 ----
     p.add_argument('--data', default='gmsc', choices=['gmsc', 'synthetic', 'heloc'],
                    help='gmsc = Give Me Some Credit; synthetic = synthetic data with known true equations; '
-                        'heloc = HELOC (use --data_dir ../data/heloc/)')
+                        'heloc = FICO HELOC')
     p.add_argument('--syn_csv', default='../data/synthetic_data/synthetic_credit_realistic.csv')
-    p.add_argument('--dep_model', default='linear_lingam', choices=['linear_lingam', 'daggnn_gat', 'dagma_gat', 'dagma_mixed_gat', 'gat_full'],
+    p.add_argument('--dep_model', default='linear_lingam', choices=['linear_lingam', 'daggnn_gat', 'dagma_gat', 'dagma_mixed_gat', 'gat_full', 'stable_gat'],
                    help='linear_lingam = Milestone 1 score; daggnn_gat = GAT on the DAG-GNN graph; '
-                        'dagma_gat = GAT on the DAGMA graph (squared error); dagma_mixed_gat = same, Poisson/binary loss for count/binary columns; gat_full = GAT on the fully connected graph')
+                        'dagma_gat = GAT on the DAGMA graph (squared error); dagma_mixed_gat = same, Poisson/binary loss for count/binary columns; gat_full = GAT on the fully connected graph; '
+                        'stable_gat = GAT on n_boot bootstrap DAG-GNN graphs, arrows weighted by how often they appear')
     p.add_argument('--daggnn_threshold', type=float, default=0.2, help='DAG-GNN arrow threshold')
     p.add_argument('--dagma_threshold', type=float, default=0.3, help='DAGMA arrow threshold')
     p.add_argument('--gat_agg', default='max', choices=['max', 'sum'],
@@ -61,7 +71,98 @@ def get_args():
     return p.parse_args()
 
 
-DEP_MODES = {'baseline': 'none', 'filter': 'filter', 'rank': 'rank'}
+# method -> (dependency mode, selection, actionability on?)
+METHODS = {'baseline': ('none', 'closest', False),     # original C-CHVAE: closest approved candidate
+           'filter': ('filter', 'closest', False),     # drop candidates above the dependency pass line
+           'rank': ('rank', 'closest', False),         # distance + dep_weight * dependency score
+           'action': ('filter', 'closest', True),      # filter + actionability (final delivery)
+           'topk': ('filter', 'topk', True),           # filter + actionability, k cheapest (reference for diverse)
+           'diverse': ('filter', 'diverse', True)}     # filter + actionability + diversity (final delivery)
+DEP_MODES = {k: v[0] for k, v in METHODS.items()}
+
+# Actionability (final delivery). Fixed features (age, dependents; HELOC's 3) are never changed by construction.
+# no_decrease: history that cannot be undone (past late payments, past derogatory trades, trades ever opened).
+# weights: effort of a change, per standardized unit (1 = easy, 2 = harder, 3 = hard, e.g. raising income).
+ACTION = {
+    'gmsc': {'no_decrease': ['NumberOfTime30-59DaysPastDueNotWorse', 'NumberOfTimes90DaysLate',
+                             'NumberOfTime60-89DaysPastDueNotWorse'],
+             'weights': {'DebtRatio': 2, 'MonthlyIncome': 3, 'NumberRealEstateLoansOrLines': 3}},
+    'synthetic': {'no_decrease': ['times_late_30_59', 'times_late_90', 'times_late_60_89'],
+                  'weights': {'debt_ratio': 2, 'monthly_income': 3, 'real_estate_loans': 3}},
+    'heloc': {'no_decrease': ['NumTrades60Ever2DerogPubRec', 'NumTrades90Ever2DerogPubRec', 'NumTotalTrades',
+                              'NumSatisfactoryTrades'],
+              'weights': {'PercentTradesNeverDelq': 2, 'MaxDelq2PublicRecLast12M': 2, 'MaxDelqEver': 3,
+                          'PercentInstallTrades': 2, 'NumInstallTradesWBalance': 2}},
+}
+
+
+def explain(i, orig, cfs, names, n_c, scorer, types_dict, rel_tol=0.01):
+    # Turns the counterfactual(s) of one person into plain sentences. Template-based on purpose: every number in the
+    # text comes straight from the counterfactual, so the explanation cannot invent anything (unlike an LLM).
+    def fmt(v, t):
+        return f'{v:.0f}' if t in DISCRETE else (f'{v:,.0f}' if abs(v) >= 100 else f'{v:.2f}')
+    lines = [f'Person {i}: the model rejects this application.']
+    for j, cf in enumerate(cfs):
+        steps = []
+        for f in range(n_c, len(names)):
+            a, b, t = orig[f], cf[f], types_dict[f - n_c]['type']
+            if (t in DISCRETE and a != b) or (t not in DISCRETE and abs(b - a) > rel_tol * max(abs(a), 1e-9)):
+                steps.append(f'{"raise" if b > a else "lower"} {names[f]} from {fmt(a, t)} to {fmt(b, t)}')
+        head = 'Option ' + str(j + 1) + ': ' if len(cfs) > 1 else 'To be approved, '
+        text = head + ('you could ' + '; '.join(steps) + '.' if steps else 'no change found.')
+        if scorer is not None:
+            sc = float(scorer.score(cf[None, :n_c], cf[None, n_c:])[0])
+            text += (f' This combination fits how these features usually go together (dependency score {sc:.2f}, '
+                     f'pass line {scorer.threshold:.2f}).' if sc <= scorer.threshold else
+                     f' Warning: this combination is unusual (dependency score {sc:.2f} > {scorer.threshold:.2f}).')
+        lines.append(text)
+    lines.append('Fixed features (' + ', '.join(names[:n_c]) + ') are never changed.')
+    return '\n'.join(lines)
+
+
+def action_config(data, free_names):
+    cfg = ACTION[data]
+    no_dec = np.array([f in cfg['no_decrease'] for f in free_names])
+    weights = np.array([float(cfg['weights'].get(f, 1.0)) for f in free_names])
+    return {'no_decrease': no_dec, 'weights': weights}
+
+
+def extra_metrics(cf, m, out, types_dict, n_c, k, sparsity_tol, action, scorer, judge, judge_line):
+    # Final-delivery metrics: actionability of the first counterfactual, and diversity of the k returned.
+    originals = out['test_counter'][0]
+    ok = m['ok']
+    e = {'infeasible': np.array([]), 'effort': np.array([])}
+    if ok.any():
+        orig_free, cf_free = originals[ok, n_c:], cf[ok, 0, n_c:]
+        e['infeasible'] = np.any(cf_free[:, action['no_decrease']] < orig_free[:, action['no_decrease']] - 1e-9, 1)
+        _, scaler = Helpers.standardize(out['test_counter'][1])
+        e['effort'] = np.abs(scaler.transform(cf_free) - scaler.transform(orig_free)) @ action['weights']
+    if k > 1:
+        allv = m['valid'].all(1)
+        e['all_k_valid'] = float(allv.mean())
+        if allv.any():
+            _, scaler = Helpers.standardize(out['test_counter'][1])
+            train_free = out['training'][1]
+            pair, sets, dpass, tpass = [], [], [], []
+            for i in np.where(allv)[0]:
+                xs = scaler.transform(cf[i, :, n_c:])
+                pair.append(np.mean([np.abs(xs[a] - xs[b]).sum() for a in range(k) for b in range(a + 1, k)]))
+                ch = sparsity_changed(np.repeat(originals[i:i + 1, n_c:], k, 0), cf[i, :, n_c:], types_dict,
+                                      train_free, sparsity_tol)
+                sets.append(len({tuple(r) for r in ch}))
+                if scorer is not None:
+                    dpass.append(np.mean(scorer.score(cf[i, :, :n_c], cf[i, :, n_c:]) <= scorer.threshold))
+                if judge is not None:
+                    tpass.append(np.mean(judge(cf[i, :, :n_c], cf[i, :, n_c:]) <= judge_line))
+            e['div_pairwise'] = float(np.mean(pair))
+            e['div_sets'] = float(np.mean(sets))
+            if dpass:
+                e['k_dep_pass'] = float(np.mean(dpass))
+            if tpass:
+                e['k_true_pass'] = float(np.mean(tpass))
+    return e
+
+
 
 
 # -----------------------------------------------------------------------------------#
@@ -157,6 +258,21 @@ def build_scorer(args, train_cond, train_free, val_cond, val_free, all_names, lo
         B = DagGnn.binarize(A, args.dagma_threshold)
         lines += [f'DEPENDENCY MODEL: {args.dep_model} (GAT on the DAGMA graph, threshold {args.dagma_threshold}, '
                   f'{int(B.sum())} arrows)'] + ['    ' + e for e in DagGnn.edge_list(B, all_names, A)]
+    elif args.dep_model == 'stable_gat':
+        # Graph uncertainty (final delivery): n_boot DAG-GNN graphs on bootstrap resamples; every arrow gets the
+        # share of graphs that contain it, and the GAT gives unstable parents less attention.
+        allowed = np.ones((d, d))
+        allowed[:, :n_c] = 0
+        log(f'[*] learning {args.n_boot} bootstrap DAG-GNN graphs ...')
+        B = DagGnn.edge_stability(X_fit, allowed=allowed, n_boot=args.n_boot, threshold=args.daggnn_threshold,
+                                  seed=args.seed, log=log)
+        lines += [f'DEPENDENCY MODEL: stable_gat (GAT on {args.n_boot} bootstrap DAG-GNN graphs, threshold '
+                  f'{args.daggnn_threshold}; {int((B > 0).sum())} arrows seen at least once, '
+                  f'{int((B == 1).sum())} in every graph)']
+        for i in range(d):
+            for j in range(d):
+                if B[i, j] > 0:
+                    lines.append(f'    {all_names[i]} -> {all_names[j]}  (in {B[i, j]:.0%} of the graphs)')
     else:
         B = (np.ones((d, d)) - np.eye(d)).astype(int)
         B[:, :n_c] = 0                             # every feature may use every other one, except to predict age / dependents
@@ -283,7 +399,7 @@ def main():
     args = get_args()
     np.random.seed(args.seed)
     tf.random.set_seed(args.seed)
-    d = args.data_dir
+    d = args.data_dir or {'gmsc': '../data/givme/', 'heloc': '../data/heloc/'}.get(args.data, '')
 
     # ---------- 1. Load the data ----------
     judge, judge_line = None, None
@@ -305,13 +421,15 @@ def main():
     t0 = time.time()
     with warnings.catch_warnings():
         warnings.simplefilter('ignore')   # lbfgs convergence warnings on the raw features
-        ncf, clf, out, _, grid = Helpers.Read_Split_Data(args.test_size, 'RLinearR', data, data_c, y,
+        ncf, clf, out, _, grid = Helpers.Read_Split_Data(args.test_size, 'MLP' if args.clf == 'mlp' else 'RLinearR', data, data_c, y,
                                                          types_dict, types_dict_c,
                                                          normalization=bool(args.normalization))
     time_clf = time.time() - t0
     test_x, test_y = out['test']
     clf_acc = float(np.mean(clf.predict(test_x) == test_y.ravel()))
-    print(f'[*] classifier: C={grid.best_params_["C"]:.4g}, test accuracy {clf_acc:.4f}, '
+    clf_desc = (f'logistic regression: C = {grid.best_params_["C"]:.4g}' if args.clf == 'lr' else
+                f'MLP classifier (64-32-16, ReLU): weight decay alpha = {grid.best_params_["mlpclassifier__alpha"]:g}')
+    print(f'[*] classifier: {clf_desc}, test accuracy {clf_acc:.4f}, '
           f'{ncf} test points need a counterfactual')
 
     # ---------- 3. Train the C-CHVAE ----------
@@ -324,22 +442,24 @@ def main():
     # ---------- 4. Dependency graph (only if a dependency-aware method is requested) ----------
     methods = [s.strip() for s in args.methods.split(',') if s.strip()]
     for name in methods:
-        if name not in DEP_MODES:
-            raise ValueError(f'unknown method {name}; choose from {list(DEP_MODES)}')
+        if name not in METHODS:
+            raise ValueError(f'unknown method {name}; choose from {list(METHODS)}')
     n_c = data_c.shape[1]
     n_free = data.shape[1]
     if args.data == 'synthetic':
         free_names, all_names = SYN_FREE, SYN_COND + SYN_FREE
     elif args.data == 'heloc':
-        free_names = [f'x{i}' for i in range(n_free)]          # generic names (the types files carry no names)
-        all_names = [f'c{i}' for i in range(n_c)] + free_names
+        all_names = list(DagGnn.REAL_DATA['heloc'][2])         # the HELOC column names, same order as the files
+        free_names = all_names[n_c:]
     else:
         free_names = FREE_NAMES if len(FREE_NAMES) == n_free else [f'x{i}' for i in range(n_free)]
         all_names = (['age', 'NumberOfDependents'] if n_c == 2 else [f'c{i}' for i in range(n_c)]) + free_names
     train_free, train_cond = out['training'][1], out['training'][2]
+    action = action_config(args.data, free_names)
 
     scorer, time_graph, n_val, dep_lines = None, 0.0, 0, []
-    if any(DEP_MODES[m] != 'none' for m in methods):
+    xscorer = None                                  # second, independent judge (the Milestone 1 linear score)
+    if any(METHODS[m][0] != 'none' for m in methods):
         # Hold out val_share of the training rows: graph/GAT learned on the rest, pass line set on these
         perm = np.random.RandomState(args.seed).permutation(train_free.shape[0])
         n_val = int(args.val_share * len(perm))
@@ -348,6 +468,10 @@ def main():
         scorer, dep_lines = build_scorer(args, train_cond[fit_idx], train_free[fit_idx],
                                          train_cond[val_idx], train_free[val_idx], all_names)
         time_graph = time.time() - t0
+        if args.dep_model != 'linear_lingam':
+            # Cross-judge: the GAT filter is also graded by the linear score it never used (no self-grading)
+            xscorer = DependencyScorer(train_cond[fit_idx], train_free[fit_idx], train_cond[val_idx],
+                                       train_free[val_idx], args.dep_quantile)
         print(f'[*] dependency model {args.dep_model} built in {time_graph:.1f} s, pass line {scorer.threshold:.3f}')
 
     if judge is not None:
@@ -360,29 +484,48 @@ def main():
     os.makedirs(args.out_dir, exist_ok=True)
     # File-name tag: empty for the Milestone 1 setting (GMSC + linear_lingam), otherwise e.g. "synthetic_gat_full_"
     tag = '' if (args.data == 'gmsc' and args.dep_model == 'linear_lingam') else f'{args.data}_{args.dep_model}_'
+    if args.clf == 'mlp':
+        tag = f'{args.data}_{args.dep_model}_mlp_'
     names = [f'c{i}' for i in range(n_c)] + [f'x{i}' for i in range(n_free)]
     header = ['point', 'cf_number', 'valid'] + ['orig_' + n for n in names] + ['cf_' + n for n in names]
     originals = out['test_counter'][0]
     for name in methods:
         print(f'[*] counterfactual search: {name}')
+        dep_mode, select, use_action = METHODS[name]
+        k_m = args.k if select == 'closest' else args.k_div
         np.random.seed(args.seed)            # same random darts for every method -> fair comparison
         t0 = time.time()
-        cf, info = Sampling.counterfactual_search(model, out, types_dict, types_dict_c, clf, args.k, n_input,
+        cf, info = Sampling.counterfactual_search(model, out, types_dict, types_dict_c, clf, k_m, n_input,
                                                   args.degree_active, search_samples=args.search_samples,
                                                   step_size=args.step_size, max_step=args.max_step,
-                                                  dependency=scorer, dep_mode=DEP_MODES[name],
-                                                  dep_weight=args.dep_weight)
-        m = evaluate(cf, info, clf, out, types_dict, n_c, args.k, args.sparsity_tol, scorer, judge, judge_line)
+                                                  dependency=scorer, dep_mode=dep_mode,
+                                                  dep_weight=args.dep_weight,
+                                                  action=action if use_action else None,
+                                                  select=select, div_weight=args.div_weight)
+        m = evaluate(cf, info, clf, out, types_dict, n_c, k_m, args.sparsity_tol, scorer, judge, judge_line)
+        m.update(extra_metrics(cf, m, out, types_dict, n_c, k_m, args.sparsity_tol, action, scorer, judge,
+                               judge_line))
         m['time_search'] = time.time() - t0
+        m['k'] = k_m
+        if xscorer is not None and m['ok'].any():
+            ok_ = m['ok']
+            m['x_pass'] = xscorer.score(originals[ok_, :n_c], cf[ok_, 0, n_c:]) <= xscorer.threshold
         results[name] = m
 
         # Save this method's counterfactuals (Milestone 1 settings keep their old file names)
         rows = [[i, j, int(m['valid'][i, j])] + list(originals[i]) + list(cf[i, j])
-                for i in range(m['n_points']) for j in range(args.k)]
+                for i in range(m['n_points']) for j in range(k_m)]
         cf_file = os.path.join(args.out_dir, f'counterfactuals_{tag}{name}.csv')
         np.savetxt(cf_file, np.array(rows, dtype=float).reshape(-1, len(header)), delimiter=',',
                    header=','.join(header), comments='', fmt='%.6g')
         cf_files.append(cf_file)
+        if name in ('action', 'diverse'):
+            # Plain-language explanation of every counterfactual (template-based, see explain())
+            with open(os.path.join(args.out_dir, f'explanations_{tag}{name}.txt'), 'w') as f:
+                for i in range(m['n_points']):
+                    if not m['valid'][i].all():
+                        continue
+                    f.write(explain(i, originals[i], cf[i], all_names, n_c, scorer, types_dict) + '\n\n')
     n_points = originals.shape[0]
 
     # ---------- 6. Report ----------
@@ -398,14 +541,14 @@ def main():
 
     lines = []
     w = lines.append
-    data_name = {'gmsc': 'Give Me Some Credit', 'heloc': 'HELOC'}.get(args.data, 'synthetic data (known true equations)')
+    data_name = {'gmsc': 'Give Me Some Credit', 'heloc': 'FICO HELOC'}.get(args.data, 'synthetic data (known true equations)')
     w(f'C-CHVAE (TF2 port) on {data_name}: ' + ', '.join(methods))
     w('=' * 60)
     w(f'command options: {vars(args)}')
     w('')
     w('DATA AND CLASSIFIER')
     w(f'  train rows {out["training"][1].shape[0]}, test rows {test_x.shape[0]} (test_size {args.test_size})')
-    w(f'  logistic regression: C = {grid.best_params_["C"]:.4g}, test accuracy {clf_acc:.4f}')
+    w(f'  {clf_desc}, test accuracy {clf_acc:.4f}')
     w(f'  test points predicted 1 (need a counterfactual): {n_points}')
     w('')
 
@@ -451,9 +594,18 @@ def main():
         row('plausibility (all in training range)', lambda r: r['plaus'].all(1).mean())
         row('dependency score (lower better)', lambda r: r['dep_score'].mean(), '{:.3f}')
         row('share passing dependency line', lambda r: r['dep_pass'].mean())
+        row('CROSS-JUDGE: share passing the linear line', lambda r: r['x_pass'].mean())
         if judge is not None:
             row('TRUE score, real equations (lower better)', lambda r: r['true_score'].mean(), '{:.3f}')
             row('share respecting the TRUE rules', lambda r: r['true_pass'].mean())
+        row('ACTIONABILITY: lowers a past-history feature', lambda r: r['infeasible'].mean())
+        row('effort (weighted standardized L1)', lambda r: r['effort'].mean())
+        row('DIVERSITY (k>1): all k valid', lambda r: r['all_k_valid'])
+        row('mean pairwise distance of the k', lambda r: r['div_pairwise'])
+        row('different sets of changed features (of k)', lambda r: r['div_sets'], '{:.2f}')
+        row('share of all k passing dependency line', lambda r: r['k_dep_pass'])
+        if judge is not None:
+            row('share of all k respecting TRUE rules', lambda r: r['k_true_pass'])
         row('search steps per point', lambda r: r['steps'], '{:.1f}')
         row('search time per point (s)', lambda r: r['time_mean'], '{:.3f}')
         row('approved candidates kept', lambda r: r['n_kept'] / r['n_approved'], '{:.1%}')
@@ -509,6 +661,44 @@ def main():
     out_name = tag + out_name               # e.g. synthetic_gat_full_results_dependency.txt
     with open(os.path.join(args.out_dir, out_name), 'w') as f:
         f.write(report + '\n')
+    # Machine-readable summary for the figures (make_figures.py)
+    summ = {'data': args.data, 'dep_model': args.dep_model, 'seed': args.seed, 'classifier': clf_desc, 'clf_acc': clf_acc,
+            'n_points': int(n_points), 'methods': {}}
+    for name in methods:
+        r = results[name]
+        def mean(key):
+            return float(np.mean(r[key])) if key in r and np.size(r[key]) else None
+        summ['methods'][name] = {
+            'validity': float(r['validity_all']), 'coverage': float(r['coverage']),
+            'proximity': mean('l1_std'), 'sparsity': float(r['changed'].sum(1).mean()) if 'changed' in r else None,
+            'plausibility': float(r['plaus'].all(1).mean()) if 'plaus' in r else None,
+            'dep_violation': 1 - mean('dep_pass') if 'dep_pass' in r else None,
+            'true_violation': 1 - mean('true_pass') if 'true_pass' in r else None,
+            'cross_violation': 1 - mean('x_pass') if 'x_pass' in r else None,
+            'infeasible': mean('infeasible'), 'effort': mean('effort'), 'time': float(r['time_mean']),
+            'k': int(r['k']), 'all_k_valid': r.get('all_k_valid'), 'div_pairwise': r.get('div_pairwise'),
+            'div_sets': r.get('div_sets'), 'k_dep_pass': r.get('k_dep_pass'), 'k_true_pass': r.get('k_true_pass')}
+    with open(os.path.join(args.out_dir, tag + 'summary.json'), 'w') as f:
+        json.dump(summ, f, indent=1)
+
+
+    # ---------- 7. Save the trained models (for the demo and the submission) ----------
+    if args.save_models:
+        import joblib
+        mdir = os.path.join(args.out_dir, 'models')
+        os.makedirs(mdir, exist_ok=True)
+        joblib.dump(clf, os.path.join(mdir, tag + 'classifier.joblib'))                 # sklearn classifier
+        tf.train.Checkpoint(model=model).write(os.path.join(mdir, tag + 'cchvae'))     # C-CHVAE weights
+        if isinstance(scorer, GatScorer):
+            tf.train.Checkpoint(model=scorer.model).write(os.path.join(mdir, tag + 'gat'))
+            np.savez(os.path.join(mdir, tag + 'gat_settings.npz'), parent_mask=scorer.model.M.numpy(),
+                     targets=scorer.model.targets.numpy(), mean=scorer.mean.numpy(), std=scorer.std.numpy(),
+                     sigma=scorer.sigma.numpy(), threshold=scorer.threshold, mode=scorer.mode)
+        elif scorer is not None:
+            joblib.dump(scorer, os.path.join(mdir, tag + 'linear_scorer.joblib'))
+        with open(os.path.join(mdir, tag + 'settings.json'), 'w') as f:
+            json.dump(vars(args), f, indent=1)
+        print(f'[*] models saved to {mdir}')
 
 
 if __name__ == '__main__':

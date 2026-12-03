@@ -574,7 +574,18 @@ def Read_Split_Data(test_size, classifier, data_total, data_total_c, y_true, typ
         grid.fit(train_concat_x, y_train.reshape(-1))
         clf = grid.best_estimator_
         print(grid.cv_results_)
-
+    elif classifier == 'MLP':
+        # Final delivery: neural-network classifier. 3 hidden layers (64, 32, 16), ReLU, inputs standardized
+        # inside the pipeline (so it still takes raw features), L2 weight decay chosen by 3-fold CV on ROC-AUC.
+        from sklearn.pipeline import make_pipeline
+        from sklearn.neural_network import MLPClassifier
+        clf = make_pipeline(preprocessing.StandardScaler(),
+                            MLPClassifier(hidden_layer_sizes=(64, 32, 16), early_stopping=True, max_iter=300,
+                                          random_state=619))
+        grid = GridSearchCV(clf, param_grid={'mlpclassifier__alpha': [1e-4, 1e-3, 1e-2]}, cv=3,
+                            scoring='roc_auc', n_jobs=-1)
+        grid.fit(train_concat_x, y_train.reshape(-1))
+        clf = grid.best_estimator_
 
     else:
 

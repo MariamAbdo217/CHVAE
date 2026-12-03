@@ -1,0 +1,48 @@
+{
+ "data": "heloc",
+ "dep_model": "stable_gat",
+ "seed": 619,
+ "classifier": "logistic regression: C = 0.01931",
+ "clf_acc": 0.708433734939759,
+ "n_points": 429,
+ "methods": {
+  "filter": {
+   "validity": 0.0,
+   "coverage": 0.0,
+   "proximity": null,
+   "sparsity": null,
+   "plausibility": null,
+   "dep_violation": null,
+   "true_violation": null,
+   "cross_violation": null,
+   "infeasible": null,
+   "effort": null,
+   "time": 5.458991451419039,
+   "k": 1,
+   "all_k_valid": null,
+   "div_pairwise": null,
+   "div_sets": null,
+   "k_dep_pass": null,
+   "k_true_pass": null
+  },
+  "rank": {
+   "validity": 1.0,
+   "coverage": 1.0,
+   "proximity": 30.079476096797332,
+   "sparsity": 15.186480186480187,
+   "plausibility": 0.002331002331002331,
+   "dep_violation": 1.0,
+   "true_violation": null,
+   "cross_violation": 1.0,
+   "infeasible": 0.9417249417249417,
+   "effort": 45.075385561217495,
+   "time": 0.2191124673767801,
+   "k": 1,
+   "all_k_valid": null,
+   "div_pairwise": null,
+   "div_sets": null,
+   "k_dep_pass": null,
+   "k_true_pass": null
+  }
+ }
+}

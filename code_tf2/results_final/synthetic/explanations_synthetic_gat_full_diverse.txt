@@ -1,0 +1,474 @@
+Person 0: the model rejects this application.
+Option 1: you could lower revolving_utilization from 0.87 to 0.59; lower debt_ratio from 0.65 to 0.40; raise monthly_income from 2,018 to 3,520. This combination fits how these features usually go together (dependency score 2.14, pass line 2.73).
+Option 2: you could lower revolving_utilization from 0.87 to 0.61; lower debt_ratio from 0.65 to 0.40; raise monthly_income from 2,018 to 2,765; lower open_credit_lines from 8 to 7; raise real_estate_loans from 1 to 2. This combination fits how these features usually go together (dependency score 2.03, pass line 2.73).
+Option 3: you could lower revolving_utilization from 0.87 to 0.62; lower debt_ratio from 0.65 to 0.37; raise monthly_income from 2,018 to 3,471; raise open_credit_lines from 8 to 9. This combination fits how these features usually go together (dependency score 2.71, pass line 2.73).
+Fixed features (age, num_dependents) are never changed.
+
+Person 1: the model rejects this application.
+Option 1: you could lower revolving_utilization from 0.75 to 0.58; lower debt_ratio from 0.75 to 0.41; raise monthly_income from 1,636 to 3,444; lower open_credit_lines from 8 to 4. This combination fits how these features usually go together (dependency score 2.65, pass line 2.73).
+Option 2: you could lower revolving_utilization from 0.75 to 0.60; lower debt_ratio from 0.75 to 0.40; raise monthly_income from 1,636 to 3,089; raise real_estate_loans from 1 to 2. This combination fits how these features usually go together (dependency score 1.96, pass line 2.73).
+Option 3: you could lower revolving_utilization from 0.75 to 0.64; lower debt_ratio from 0.75 to 0.34; raise monthly_income from 1,636 to 3,228; lower open_credit_lines from 8 to 5; raise real_estate_loans from 1 to 2. This combination fits how these features usually go together (dependency score 1.84, pass line 2.73).
+Fixed features (age, num_dependents) are never changed.
+
+Person 2: the model rejects this application.
+Option 1: you could lower revolving_utilization from 0.88 to 0.83; lower debt_ratio from 0.68 to 0.66; raise monthly_income from 2,031 to 2,062. This combination fits how these features usually go together (dependency score 0.79, pass line 2.73).
+Option 2: you could raise revolving_utilization from 0.88 to 0.90; lower debt_ratio from 0.68 to 0.59; lower monthly_income from 2,031 to 1,876; lower open_credit_lines from 10 to 9; raise real_estate_loans from 1 to 2. This combination fits how these features usually go together (dependency score 2.28, pass line 2.73).
+Option 3: you could raise revolving_utilization from 0.88 to 0.89; lower debt_ratio from 0.68 to 0.56; lower monthly_income from 2,031 to 1,928. This combination fits how these features usually go together (dependency score 2.51, pass line 2.73).
+Fixed features (age, num_dependents) are never changed.
+
+Person 5: the model rejects this application.
+Option 1: you could lower revolving_utilization from 0.66 to 0.58; lower debt_ratio from 0.49 to 0.44; raise open_credit_lines from 6 to 7. This combination fits how these features usually go together (dependency score 1.86, pass line 2.73).
+Option 2: you could lower revolving_utilization from 0.66 to 0.59; lower debt_ratio from 0.49 to 0.40; raise monthly_income from 3,145 to 3,238; raise open_credit_lines from 6 to 9. This combination fits how these features usually go together (dependency score 2.63, pass line 2.73).
+Option 3: you could lower revolving_utilization from 0.66 to 0.57; lower debt_ratio from 0.49 to 0.40; raise monthly_income from 3,145 to 3,500; raise open_credit_lines from 6 to 9. This combination fits how these features usually go together (dependency score 2.50, pass line 2.73).
+Fixed features (age, num_dependents) are never changed.
+
+Person 9: the model rejects this application.
+Option 1: you could lower revolving_utilization from 0.75 to 0.67; raise debt_ratio from 0.48 to 0.53; raise monthly_income from 2,842 to 2,886. This combination fits how these features usually go together (dependency score 1.87, pass line 2.73).
+Option 2: you could lower revolving_utilization from 0.75 to 0.72; raise debt_ratio from 0.48 to 0.49; lower monthly_income from 2,842 to 2,616; raise open_credit_lines from 6 to 9. This combination fits how these features usually go together (dependency score 2.62, pass line 2.73).
+Option 3: you could lower revolving_utilization from 0.75 to 0.69; lower debt_ratio from 0.48 to 0.48; raise open_credit_lines from 6 to 8; lower real_estate_loans from 2 to 1. This combination fits how these features usually go together (dependency score 1.77, pass line 2.73).
+Fixed features (age, num_dependents) are never changed.
+
+Person 10: the model rejects this application.
+Option 1: you could lower revolving_utilization from 0.86 to 0.58; lower debt_ratio from 0.54 to 0.40; raise monthly_income from 2,060 to 3,173; raise open_credit_lines from 3 to 7. This combination fits how these features usually go together (dependency score 1.72, pass line 2.73).
+Option 2: you could lower revolving_utilization from 0.86 to 0.65; lower debt_ratio from 0.54 to 0.40; raise monthly_income from 2,060 to 2,481; raise open_credit_lines from 3 to 6; raise real_estate_loans from 1 to 2. This combination fits how these features usually go together (dependency score 2.19, pass line 2.73).
+Option 3: you could lower revolving_utilization from 0.86 to 0.61; lower debt_ratio from 0.54 to 0.39; raise monthly_income from 2,060 to 3,301; raise open_credit_lines from 3 to 9. This combination fits how these features usually go together (dependency score 2.56, pass line 2.73).
+Fixed features (age, num_dependents) are never changed.
+
+Person 14: the model rejects this application.
+Option 1: you could lower revolving_utilization from 0.80 to 0.59; lower debt_ratio from 0.60 to 0.42; raise monthly_income from 2,160 to 2,975; raise open_credit_lines from 5 to 8. This combination fits how these features usually go together (dependency score 1.58, pass line 2.73).
+Option 2: you could lower revolving_utilization from 0.80 to 0.60; lower debt_ratio from 0.60 to 0.47; raise monthly_income from 2,160 to 3,057; raise open_credit_lines from 5 to 6; raise real_estate_loans from 1 to 2. This combination fits how these features usually go together (dependency score 1.88, pass line 2.73).
+Option 3: you could lower revolving_utilization from 0.80 to 0.66; lower debt_ratio from 0.60 to 0.37; raise monthly_income from 2,160 to 3,096; raise open_credit_lines from 5 to 8; raise real_estate_loans from 1 to 2. This combination fits how these features usually go together (dependency score 2.13, pass line 2.73).
+Fixed features (age, num_dependents) are never changed.
+
+Person 17: the model rejects this application.
+Option 1: you could lower revolving_utilization from 0.88 to 0.84; raise open_credit_lines from 7 to 8. This combination fits how these features usually go together (dependency score 0.85, pass line 2.73).
+Option 2: you could raise revolving_utilization from 0.88 to 0.89; lower debt_ratio from 0.68 to 0.64; lower monthly_income from 1,817 to 1,763; lower open_credit_lines from 7 to 6. This combination fits how these features usually go together (dependency score 1.93, pass line 2.73).
+Option 3: you could lower revolving_utilization from 0.88 to 0.86; raise monthly_income from 1,817 to 2,191; lower open_credit_lines from 7 to 6. This combination fits how these features usually go together (dependency score 2.28, pass line 2.73).
+Fixed features (age, num_dependents) are never changed.
+
+Person 18: the model rejects this application.
+Option 1: you could lower revolving_utilization from 0.77 to 0.60; lower debt_ratio from 0.58 to 0.39; raise monthly_income from 2,534 to 3,059; raise open_credit_lines from 5 to 7. This combination fits how these features usually go together (dependency score 1.63, pass line 2.73).
+Option 2: you could lower revolving_utilization from 0.77 to 0.61; lower debt_ratio from 0.58 to 0.43; raise monthly_income from 2,534 to 3,372; raise open_credit_lines from 5 to 7; raise real_estate_loans from 1 to 2. This combination fits how these features usually go together (dependency score 2.27, pass line 2.73).
+Option 3: you could lower revolving_utilization from 0.77 to 0.55; lower debt_ratio from 0.58 to 0.36; raise monthly_income from 2,534 to 3,439; raise open_credit_lines from 5 to 8. This combination fits how these features usually go together (dependency score 1.89, pass line 2.73).
+Fixed features (age, num_dependents) are never changed.
+
+Person 19: the model rejects this application.
+Option 1: you could lower revolving_utilization from 0.85 to 0.70; lower debt_ratio from 0.73 to 0.56; raise monthly_income from 1,502 to 2,218; raise open_credit_lines from 9 to 10; raise real_estate_loans from 0 to 1. This combination fits how these features usually go together (dependency score 2.05, pass line 2.73).
+Option 2: you could lower revolving_utilization from 0.85 to 0.72; lower debt_ratio from 0.73 to 0.58; raise monthly_income from 1,502 to 1,821; raise real_estate_loans from 0 to 2. This combination fits how these features usually go together (dependency score 2.70, pass line 2.73).
+Option 3: you could lower revolving_utilization from 0.85 to 0.83; lower debt_ratio from 0.73 to 0.53; raise monthly_income from 1,502 to 2,105; lower open_credit_lines from 9 to 8; raise real_estate_loans from 0 to 2. This combination fits how these features usually go together (dependency score 2.52, pass line 2.73).
+Fixed features (age, num_dependents) are never changed.
+
+Person 20: the model rejects this application.
+Option 1: you could lower revolving_utilization from 0.87 to 0.84; lower debt_ratio from 0.84 to 0.75; lower monthly_income from 1,643 to 1,582; lower open_credit_lines from 9 to 8. This combination fits how these features usually go together (dependency score 0.95, pass line 2.73).
+Option 2: you could lower revolving_utilization from 0.87 to 0.78; lower debt_ratio from 0.84 to 0.80; raise open_credit_lines from 9 to 12. This combination fits how these features usually go together (dependency score 1.37, pass line 2.73).
+Option 3: you could lower debt_ratio from 0.84 to 0.68; raise monthly_income from 1,643 to 2,181; raise open_credit_lines from 9 to 11; raise real_estate_loans from 1 to 2. This combination fits how these features usually go together (dependency score 2.28, pass line 2.73).
+Fixed features (age, num_dependents) are never changed.
+
+Person 23: the model rejects this application.
+Option 1: you could lower revolving_utilization from 0.84 to 0.61; lower debt_ratio from 0.65 to 0.41; raise monthly_income from 2,023 to 3,212; raise open_credit_lines from 4 to 6; raise real_estate_loans from 0 to 1. This combination fits how these features usually go together (dependency score 1.68, pass line 2.73).
+Option 2: you could lower revolving_utilization from 0.84 to 0.63; lower debt_ratio from 0.65 to 0.36; raise monthly_income from 2,023 to 3,651; raise open_credit_lines from 4 to 7; raise real_estate_loans from 0 to 2. This combination fits how these features usually go together (dependency score 2.65, pass line 2.73).
+Option 3: you could lower revolving_utilization from 0.84 to 0.59; lower debt_ratio from 0.65 to 0.42; raise monthly_income from 2,023 to 3,401; raise open_credit_lines from 4 to 7; raise real_estate_loans from 0 to 1. This combination fits how these features usually go together (dependency score 2.20, pass line 2.73).
+Fixed features (age, num_dependents) are never changed.
+
+Person 24: the model rejects this application.
+Option 1: you could lower revolving_utilization from 0.76 to 0.56; lower debt_ratio from 0.59 to 0.45; raise monthly_income from 2,318 to 3,077; raise open_credit_lines from 7 to 9. This combination fits how these features usually go together (dependency score 2.08, pass line 2.73).
+Option 2: you could lower revolving_utilization from 0.76 to 0.59; lower debt_ratio from 0.59 to 0.47; raise monthly_income from 2,318 to 2,604; lower open_credit_lines from 7 to 6; raise real_estate_loans from 1 to 2. This combination fits how these features usually go together (dependency score 2.08, pass line 2.73).
+Option 3: you could lower revolving_utilization from 0.76 to 0.59; lower debt_ratio from 0.59 to 0.42; raise monthly_income from 2,318 to 3,631; raise open_credit_lines from 7 to 9; raise real_estate_loans from 1 to 2. This combination fits how these features usually go together (dependency score 2.46, pass line 2.73).
+Fixed features (age, num_dependents) are never changed.
+
+Person 26: the model rejects this application.
+Option 1: you could lower revolving_utilization from 0.80 to 0.74; lower debt_ratio from 0.78 to 0.56; raise monthly_income from 1,448 to 2,142. This combination fits how these features usually go together (dependency score 2.02, pass line 2.73).
+Option 2: you could lower revolving_utilization from 0.80 to 0.73; lower debt_ratio from 0.78 to 0.57; raise monthly_income from 1,448 to 1,936; raise real_estate_loans from 1 to 2. This combination fits how these features usually go together (dependency score 2.61, pass line 2.73).
+Option 3: you could lower revolving_utilization from 0.80 to 0.70; lower debt_ratio from 0.78 to 0.53; raise monthly_income from 1,448 to 1,949; raise open_credit_lines from 7 to 14. This combination fits how these features usually go together (dependency score 2.72, pass line 2.73).
+Fixed features (age, num_dependents) are never changed.
+
+Person 33: the model rejects this application.
+Option 1: you could lower revolving_utilization from 0.68 to 0.55; lower debt_ratio from 0.58 to 0.42; raise monthly_income from 2,211 to 3,200; raise real_estate_loans from 0 to 1. This combination fits how these features usually go together (dependency score 1.95, pass line 2.73).
+Option 2: you could lower revolving_utilization from 0.68 to 0.63; lower debt_ratio from 0.58 to 0.35; raise monthly_income from 2,211 to 3,600; raise open_credit_lines from 6 to 8; raise real_estate_loans from 0 to 2. This combination fits how these features usually go together (dependency score 2.71, pass line 2.73).
+Option 3: you could lower revolving_utilization from 0.68 to 0.55; lower debt_ratio from 0.58 to 0.37; raise monthly_income from 2,211 to 3,321; raise open_credit_lines from 6 to 9; raise real_estate_loans from 0 to 2. This combination fits how these features usually go together (dependency score 2.43, pass line 2.73).
+Fixed features (age, num_dependents) are never changed.
+
+Person 34: the model rejects this application.
+Option 1: you could lower revolving_utilization from 0.72 to 0.66; lower debt_ratio from 0.43 to 0.42; lower monthly_income from 3,305 to 3,157; raise open_credit_lines from 5 to 7. This combination fits how these features usually go together (dependency score 1.59, pass line 2.73).
+Option 2: you could lower revolving_utilization from 0.72 to 0.64; raise debt_ratio from 0.43 to 0.48; raise monthly_income from 3,305 to 3,369; raise real_estate_loans from 2 to 3. This combination fits how these features usually go together (dependency score 2.69, pass line 2.73).
+Option 3: you could lower revolving_utilization from 0.72 to 0.64; raise debt_ratio from 0.43 to 0.45; lower monthly_income from 3,305 to 3,093; lower real_estate_loans from 2 to 1. This combination fits how these features usually go together (dependency score 1.63, pass line 2.73).
+Fixed features (age, num_dependents) are never changed.
+
+Person 35: the model rejects this application.
+Option 1: you could lower revolving_utilization from 0.71 to 0.67; lower debt_ratio from 0.52 to 0.52; lower monthly_income from 2,880 to 2,705; lower open_credit_lines from 7 to 5. This combination fits how these features usually go together (dependency score 1.45, pass line 2.73).
+Option 2: you could lower debt_ratio from 0.52 to 0.48; raise open_credit_lines from 7 to 8; raise real_estate_loans from 1 to 2. This combination fits how these features usually go together (dependency score 1.92, pass line 2.73).
+Option 3: you could lower revolving_utilization from 0.71 to 0.69; lower debt_ratio from 0.52 to 0.50; lower monthly_income from 2,880 to 2,734; lower real_estate_loans from 1 to 0. This combination fits how these features usually go together (dependency score 2.68, pass line 2.73).
+Fixed features (age, num_dependents) are never changed.
+
+Person 36: the model rejects this application.
+Option 1: you could lower revolving_utilization from 0.78 to 0.74; lower debt_ratio from 0.54 to 0.47; lower monthly_income from 3,786 to 3,698; lower open_credit_lines from 8 to 7. This combination fits how these features usually go together (dependency score 1.27, pass line 2.73).
+Option 2: you could lower revolving_utilization from 0.78 to 0.62; raise debt_ratio from 0.54 to 0.55; raise monthly_income from 3,786 to 3,893; raise open_credit_lines from 8 to 10; lower real_estate_loans from 2 to 1. This combination fits how these features usually go together (dependency score 1.85, pass line 2.73).
+Option 3: you could lower revolving_utilization from 0.78 to 0.72; raise debt_ratio from 0.54 to 0.58; lower monthly_income from 3,786 to 2,684. This combination fits how these features usually go together (dependency score 2.55, pass line 2.73).
+Fixed features (age, num_dependents) are never changed.
+
+Person 39: the model rejects this application.
+Option 1: you could lower revolving_utilization from 0.68 to 0.59; lower debt_ratio from 0.46 to 0.44; raise monthly_income from 3,233 to 3,496. This combination fits how these features usually go together (dependency score 1.54, pass line 2.73).
+Option 2: you could lower revolving_utilization from 0.68 to 0.62; lower debt_ratio from 0.46 to 0.45; lower monthly_income from 3,233 to 2,956; raise real_estate_loans from 1 to 2. This combination fits how these features usually go together (dependency score 1.91, pass line 2.73).
+Option 3: you could lower revolving_utilization from 0.68 to 0.62; lower debt_ratio from 0.46 to 0.42; lower monthly_income from 3,233 to 3,006; lower open_credit_lines from 8 to 7. This combination fits how these features usually go together (dependency score 1.48, pass line 2.73).
+Fixed features (age, num_dependents) are never changed.
+
+Person 41: the model rejects this application.
+Option 1: you could lower revolving_utilization from 0.73 to 0.67; raise monthly_income from 1,915 to 2,038; lower open_credit_lines from 11 to 10. This combination fits how these features usually go together (dependency score 1.73, pass line 2.73).
+Option 2: you could lower debt_ratio from 0.67 to 0.56; raise real_estate_loans from 1 to 2. This combination fits how these features usually go together (dependency score 2.26, pass line 2.73).
+Option 3: you could raise revolving_utilization from 0.73 to 0.74; lower debt_ratio from 0.67 to 0.56; lower monthly_income from 1,915 to 1,879; lower open_credit_lines from 11 to 10. This combination fits how these features usually go together (dependency score 2.41, pass line 2.73).
+Fixed features (age, num_dependents) are never changed.
+
+Person 46: the model rejects this application.
+Option 1: you could lower debt_ratio from 0.84 to 0.77; raise monthly_income from 1,555 to 1,634. This combination fits how these features usually go together (dependency score 0.92, pass line 2.73).
+Option 2: you could lower revolving_utilization from 0.84 to 0.80; lower debt_ratio from 0.84 to 0.78; raise open_credit_lines from 9 to 12; raise real_estate_loans from 1 to 2. This combination fits how these features usually go together (dependency score 2.45, pass line 2.73).
+Option 3: you could raise revolving_utilization from 0.84 to 0.86; lower debt_ratio from 0.84 to 0.66; lower monthly_income from 1,555 to 1,508; raise open_credit_lines from 9 to 12; lower real_estate_loans from 1 to 0. This combination fits how these features usually go together (dependency score 2.59, pass line 2.73).
+Fixed features (age, num_dependents) are never changed.
+
+Person 47: the model rejects this application.
+Option 1: you could lower revolving_utilization from 0.86 to 0.82; lower debt_ratio from 0.82 to 0.76; raise monthly_income from 1,614 to 1,787; lower open_credit_lines from 9 to 7. This combination fits how these features usually go together (dependency score 1.92, pass line 2.73).
+Option 2: you could lower debt_ratio from 0.82 to 0.63; lower monthly_income from 1,614 to 1,596; raise open_credit_lines from 9 to 11; raise real_estate_loans from 0 to 1. This combination fits how these features usually go together (dependency score 2.53, pass line 2.73).
+Option 3: you could lower revolving_utilization from 0.86 to 0.82; lower debt_ratio from 0.82 to 0.62; raise monthly_income from 1,614 to 1,663; raise open_credit_lines from 9 to 12. This combination fits how these features usually go together (dependency score 2.27, pass line 2.73).
+Fixed features (age, num_dependents) are never changed.
+
+Person 50: the model rejects this application.
+Option 1: you could lower revolving_utilization from 0.86 to 0.63; lower debt_ratio from 0.57 to 0.41; raise monthly_income from 2,480 to 3,047; raise open_credit_lines from 6 to 8. This combination fits how these features usually go together (dependency score 1.76, pass line 2.73).
+Option 2: you could lower revolving_utilization from 0.86 to 0.63; lower debt_ratio from 0.57 to 0.45; raise monthly_income from 2,480 to 3,217; raise real_estate_loans from 1 to 2. This combination fits how these features usually go together (dependency score 1.76, pass line 2.73).
+Option 3: you could lower revolving_utilization from 0.86 to 0.62; lower debt_ratio from 0.57 to 0.43; raise monthly_income from 2,480 to 3,466; raise open_credit_lines from 6 to 7. This combination fits how these features usually go together (dependency score 2.10, pass line 2.73).
+Fixed features (age, num_dependents) are never changed.
+
+Person 54: the model rejects this application.
+Option 1: you could lower revolving_utilization from 0.77 to 0.71; lower debt_ratio from 1.03 to 0.76; raise monthly_income from 1,342 to 1,499; raise open_credit_lines from 9 to 12. This combination fits how these features usually go together (dependency score 2.24, pass line 2.73).
+Option 2: you could raise revolving_utilization from 0.77 to 0.82; lower debt_ratio from 1.03 to 0.58; raise monthly_income from 1,342 to 1,757; lower open_credit_lines from 9 to 8; raise real_estate_loans from 0 to 2. This combination fits how these features usually go together (dependency score 2.72, pass line 2.73).
+Option 3: you could raise revolving_utilization from 0.77 to 0.79; lower debt_ratio from 1.03 to 0.50; raise monthly_income from 1,342 to 2,097; lower open_credit_lines from 9 to 7. This combination fits how these features usually go together (dependency score 2.49, pass line 2.73).
+Fixed features (age, num_dependents) are never changed.
+
+Person 55: the model rejects this application.
+Option 1: you could lower debt_ratio from 0.75 to 0.52; raise monthly_income from 1,635 to 2,490. This combination fits how these features usually go together (dependency score 1.74, pass line 2.73).
+Option 2: you could lower debt_ratio from 0.75 to 0.53; raise monthly_income from 1,635 to 2,255; raise open_credit_lines from 11 to 13; raise real_estate_loans from 1 to 2. This combination fits how these features usually go together (dependency score 2.11, pass line 2.73).
+Option 3: you could raise revolving_utilization from 0.67 to 0.73; lower debt_ratio from 0.75 to 0.50; raise monthly_income from 1,635 to 2,320; raise open_credit_lines from 11 to 12. This combination fits how these features usually go together (dependency score 2.24, pass line 2.73).
+Fixed features (age, num_dependents) are never changed.
+
+Person 56: the model rejects this application.
+Option 1: you could lower revolving_utilization from 0.63 to 0.62; lower debt_ratio from 0.48 to 0.40; raise monthly_income from 2,510 to 3,003; raise open_credit_lines from 5 to 6. This combination fits how these features usually go together (dependency score 1.58, pass line 2.73).
+Option 2: you could raise revolving_utilization from 0.63 to 0.66; lower debt_ratio from 0.48 to 0.36; raise monthly_income from 2,510 to 2,968; raise open_credit_lines from 5 to 7; raise real_estate_loans from 1 to 2. This combination fits how these features usually go together (dependency score 2.31, pass line 2.73).
+Option 3: you could lower revolving_utilization from 0.63 to 0.60; lower debt_ratio from 0.48 to 0.39; raise monthly_income from 2,510 to 3,310; raise open_credit_lines from 5 to 9; raise real_estate_loans from 1 to 2. This combination fits how these features usually go together (dependency score 2.41, pass line 2.73).
+Fixed features (age, num_dependents) are never changed.
+
+Person 58: the model rejects this application.
+Option 1: you could lower revolving_utilization from 0.74 to 0.71; lower debt_ratio from 0.59 to 0.51; raise real_estate_loans from 0 to 1. This combination fits how these features usually go together (dependency score 1.63, pass line 2.73).
+Option 2: you could lower revolving_utilization from 0.74 to 0.65; raise debt_ratio from 0.59 to 0.60; lower monthly_income from 2,612 to 2,486; raise real_estate_loans from 0 to 1. This combination fits how these features usually go together (dependency score 1.46, pass line 2.73).
+Option 3: you could lower revolving_utilization from 0.74 to 0.72; lower debt_ratio from 0.59 to 0.53; lower monthly_income from 2,612 to 2,400; lower open_credit_lines from 8 to 5; raise real_estate_loans from 0 to 2. This combination fits how these features usually go together (dependency score 2.11, pass line 2.73).
+Fixed features (age, num_dependents) are never changed.
+
+Person 59: the model rejects this application.
+Option 1: you could lower revolving_utilization from 0.88 to 0.80; lower debt_ratio from 0.76 to 0.61; lower open_credit_lines from 12 to 9. This combination fits how these features usually go together (dependency score 2.59, pass line 2.73).
+Option 2: you could lower revolving_utilization from 0.88 to 0.77; lower debt_ratio from 0.76 to 0.66; raise monthly_income from 1,698 to 1,774; lower open_credit_lines from 12 to 11; raise real_estate_loans from 1 to 2. This combination fits how these features usually go together (dependency score 2.54, pass line 2.73).
+Option 3: you could lower revolving_utilization from 0.88 to 0.78; lower debt_ratio from 0.76 to 0.59; raise monthly_income from 1,698 to 2,314. This combination fits how these features usually go together (dependency score 1.55, pass line 2.73).
+Fixed features (age, num_dependents) are never changed.
+
+Person 60: the model rejects this application.
+Option 1: you could lower revolving_utilization from 0.67 to 0.60; lower debt_ratio from 0.53 to 0.39; lower monthly_income from 2,951 to 2,635. This combination fits how these features usually go together (dependency score 2.27, pass line 2.73).
+Option 2: you could lower revolving_utilization from 0.67 to 0.61; lower debt_ratio from 0.53 to 0.42; raise monthly_income from 2,951 to 3,548; lower open_credit_lines from 8 to 6; raise real_estate_loans from 1 to 2. This combination fits how these features usually go together (dependency score 2.69, pass line 2.73).
+Option 3: you could lower revolving_utilization from 0.67 to 0.63; lower debt_ratio from 0.53 to 0.37; raise monthly_income from 2,951 to 3,266; lower open_credit_lines from 8 to 7; raise real_estate_loans from 1 to 2. This combination fits how these features usually go together (dependency score 1.86, pass line 2.73).
+Fixed features (age, num_dependents) are never changed.
+
+Person 61: the model rejects this application.
+Option 1: you could lower revolving_utilization from 0.83 to 0.58; lower debt_ratio from 0.63 to 0.42; raise monthly_income from 2,130 to 3,064; raise open_credit_lines from 6 to 7; raise real_estate_loans from 0 to 1. This combination fits how these features usually go together (dependency score 1.72, pass line 2.73).
+Option 2: you could lower revolving_utilization from 0.83 to 0.55; lower debt_ratio from 0.63 to 0.45; raise monthly_income from 2,130 to 3,091; raise open_credit_lines from 6 to 8; raise real_estate_loans from 0 to 2. This combination fits how these features usually go together (dependency score 1.85, pass line 2.73).
+Option 3: you could lower revolving_utilization from 0.83 to 0.57; lower debt_ratio from 0.63 to 0.38; raise monthly_income from 2,130 to 3,460; raise open_credit_lines from 6 to 8; raise real_estate_loans from 0 to 2. This combination fits how these features usually go together (dependency score 2.16, pass line 2.73).
+Fixed features (age, num_dependents) are never changed.
+
+Person 62: the model rejects this application.
+Option 1: you could lower revolving_utilization from 0.75 to 0.66; lower debt_ratio from 0.55 to 0.48; raise monthly_income from 2,365 to 3,181; raise open_credit_lines from 5 to 7. This combination fits how these features usually go together (dependency score 2.04, pass line 2.73).
+Option 2: you could lower revolving_utilization from 0.75 to 0.68; lower monthly_income from 2,365 to 2,277; lower open_credit_lines from 5 to 4; raise real_estate_loans from 1 to 2. This combination fits how these features usually go together (dependency score 2.39, pass line 2.73).
+Option 3: you could lower revolving_utilization from 0.75 to 0.67; lower debt_ratio from 0.55 to 0.49; raise monthly_income from 2,365 to 2,818; raise open_credit_lines from 5 to 9; raise real_estate_loans from 1 to 2. This combination fits how these features usually go together (dependency score 2.60, pass line 2.73).
+Fixed features (age, num_dependents) are never changed.
+
+Person 65: the model rejects this application.
+Option 1: you could lower revolving_utilization from 0.82 to 0.62; lower debt_ratio from 0.55 to 0.40; lower monthly_income from 2,818 to 2,731; raise open_credit_lines from 4 to 5; raise real_estate_loans from 1 to 2. This combination fits how these features usually go together (dependency score 1.93, pass line 2.73).
+Option 2: you could lower revolving_utilization from 0.82 to 0.60; lower debt_ratio from 0.55 to 0.40; raise monthly_income from 2,818 to 3,531; raise open_credit_lines from 4 to 6; raise real_estate_loans from 1 to 2. This combination fits how these features usually go together (dependency score 2.69, pass line 2.73).
+Option 3: you could lower revolving_utilization from 0.82 to 0.63; lower debt_ratio from 0.55 to 0.36; raise monthly_income from 2,818 to 3,389; raise open_credit_lines from 4 to 6; raise real_estate_loans from 1 to 2. This combination fits how these features usually go together (dependency score 2.10, pass line 2.73).
+Fixed features (age, num_dependents) are never changed.
+
+Person 66: the model rejects this application.
+Option 1: you could lower revolving_utilization from 0.69 to 0.61; lower debt_ratio from 0.66 to 0.38; raise monthly_income from 1,988 to 3,013; lower open_credit_lines from 7 to 5; raise real_estate_loans from 1 to 2. This combination fits how these features usually go together (dependency score 1.90, pass line 2.73).
+Option 2: you could lower revolving_utilization from 0.69 to 0.56; lower debt_ratio from 0.66 to 0.41; raise monthly_income from 1,988 to 3,493; raise open_credit_lines from 7 to 8; raise real_estate_loans from 1 to 2. This combination fits how these features usually go together (dependency score 2.67, pass line 2.73).
+Option 3: you could lower revolving_utilization from 0.69 to 0.58; lower debt_ratio from 0.66 to 0.42; raise monthly_income from 1,988 to 3,348; lower open_credit_lines from 7 to 5; raise real_estate_loans from 1 to 2. This combination fits how these features usually go together (dependency score 2.49, pass line 2.73).
+Fixed features (age, num_dependents) are never changed.
+
+Person 67: the model rejects this application.
+Option 1: you could lower revolving_utilization from 0.79 to 0.62; lower debt_ratio from 0.51 to 0.36; raise monthly_income from 2,290 to 3,266; raise open_credit_lines from 4 to 8. This combination fits how these features usually go together (dependency score 2.07, pass line 2.73).
+Option 2: you could lower revolving_utilization from 0.79 to 0.57; lower debt_ratio from 0.51 to 0.38; raise monthly_income from 2,290 to 3,740; raise open_credit_lines from 4 to 9; raise real_estate_loans from 1 to 2. This combination fits how these features usually go together (dependency score 2.59, pass line 2.73).
+Option 3: you could lower revolving_utilization from 0.79 to 0.58; lower debt_ratio from 0.51 to 0.38; raise monthly_income from 2,290 to 3,349; raise open_credit_lines from 4 to 8; raise real_estate_loans from 1 to 2. This combination fits how these features usually go together (dependency score 1.75, pass line 2.73).
+Fixed features (age, num_dependents) are never changed.
+
+Person 68: the model rejects this application.
+Option 1: you could lower revolving_utilization from 0.68 to 0.64; lower debt_ratio from 0.48 to 0.40; lower monthly_income from 3,490 to 3,134; raise open_credit_lines from 6 to 9. This combination fits how these features usually go together (dependency score 2.26, pass line 2.73).
+Option 2: you could lower revolving_utilization from 0.68 to 0.64; raise debt_ratio from 0.48 to 0.49; lower monthly_income from 3,490 to 3,423; raise open_credit_lines from 6 to 7; raise real_estate_loans from 1 to 2. This combination fits how these features usually go together (dependency score 1.48, pass line 2.73).
+Option 3: you could raise revolving_utilization from 0.68 to 0.69; lower debt_ratio from 0.48 to 0.38; raise monthly_income from 3,490 to 3,685; raise real_estate_loans from 1 to 2. This combination fits how these features usually go together (dependency score 1.50, pass line 2.73).
+Fixed features (age, num_dependents) are never changed.
+
+Person 70: the model rejects this application.
+Option 1: you could lower revolving_utilization from 0.84 to 0.82; lower debt_ratio from 0.75 to 0.68; lower monthly_income from 1,631 to 1,546; lower open_credit_lines from 10 to 7. This combination fits how these features usually go together (dependency score 1.93, pass line 2.73).
+Option 2: you could lower revolving_utilization from 0.84 to 0.81; lower debt_ratio from 0.75 to 0.72; raise monthly_income from 1,631 to 1,711; raise real_estate_loans from 0 to 2. This combination fits how these features usually go together (dependency score 2.56, pass line 2.73).
+Option 3: you could raise revolving_utilization from 0.84 to 0.87; lower debt_ratio from 0.75 to 0.58; raise monthly_income from 1,631 to 2,104. This combination fits how these features usually go together (dependency score 2.40, pass line 2.73).
+Fixed features (age, num_dependents) are never changed.
+
+Person 73: the model rejects this application.
+Option 1: you could lower revolving_utilization from 0.82 to 0.61; lower debt_ratio from 0.54 to 0.45; raise monthly_income from 2,474 to 3,172; raise open_credit_lines from 5 to 7; raise real_estate_loans from 0 to 1. This combination fits how these features usually go together (dependency score 1.58, pass line 2.73).
+Option 2: you could lower revolving_utilization from 0.82 to 0.61; lower debt_ratio from 0.54 to 0.42; raise monthly_income from 2,474 to 2,950; raise open_credit_lines from 5 to 9; raise real_estate_loans from 0 to 2. This combination fits how these features usually go together (dependency score 2.28, pass line 2.73).
+Option 3: you could lower revolving_utilization from 0.82 to 0.63; lower debt_ratio from 0.54 to 0.40; raise monthly_income from 2,474 to 3,017; raise open_credit_lines from 5 to 8; raise real_estate_loans from 0 to 1. This combination fits how these features usually go together (dependency score 1.81, pass line 2.73).
+Fixed features (age, num_dependents) are never changed.
+
+Person 74: the model rejects this application.
+Option 1: you could lower revolving_utilization from 0.70 to 0.67; raise debt_ratio from 0.49 to 0.51; raise open_credit_lines from 4 to 6; raise real_estate_loans from 0 to 1. This combination fits how these features usually go together (dependency score 1.25, pass line 2.73).
+Option 2: you could raise revolving_utilization from 0.70 to 0.75; lower debt_ratio from 0.49 to 0.42; raise monthly_income from 2,642 to 2,687; raise open_credit_lines from 4 to 7; raise real_estate_loans from 0 to 2. This combination fits how these features usually go together (dependency score 2.13, pass line 2.73).
+Option 3: you could lower debt_ratio from 0.49 to 0.45; raise monthly_income from 2,642 to 3,151; raise open_credit_lines from 4 to 8; raise real_estate_loans from 0 to 1. This combination fits how these features usually go together (dependency score 2.06, pass line 2.73).
+Fixed features (age, num_dependents) are never changed.
+
+Person 79: the model rejects this application.
+Option 1: you could lower revolving_utilization from 0.73 to 0.64; lower debt_ratio from 0.51 to 0.40; raise monthly_income from 3,008 to 3,452; raise open_credit_lines from 5 to 7. This combination fits how these features usually go together (dependency score 1.72, pass line 2.73).
+Option 2: you could lower revolving_utilization from 0.73 to 0.64; lower debt_ratio from 0.51 to 0.37; raise monthly_income from 3,008 to 3,234; raise open_credit_lines from 5 to 8; lower real_estate_loans from 2 to 1. This combination fits how these features usually go together (dependency score 1.98, pass line 2.73).
+Option 3: you could lower revolving_utilization from 0.73 to 0.63; lower debt_ratio from 0.51 to 0.38; raise monthly_income from 3,008 to 3,346; raise open_credit_lines from 5 to 9. This combination fits how these features usually go together (dependency score 2.59, pass line 2.73).
+Fixed features (age, num_dependents) are never changed.
+
+Person 80: the model rejects this application.
+Option 1: you could lower revolving_utilization from 0.77 to 0.64; lower debt_ratio from 0.52 to 0.42; raise monthly_income from 3,208 to 3,549; lower open_credit_lines from 7 to 4. This combination fits how these features usually go together (dependency score 2.69, pass line 2.73).
+Option 2: you could lower revolving_utilization from 0.77 to 0.61; lower debt_ratio from 0.52 to 0.44; raise monthly_income from 3,208 to 3,296; raise open_credit_lines from 7 to 10; raise real_estate_loans from 1 to 2. This combination fits how these features usually go together (dependency score 2.60, pass line 2.73).
+Option 3: you could lower revolving_utilization from 0.77 to 0.61; lower debt_ratio from 0.52 to 0.42; raise monthly_income from 3,208 to 3,580; raise open_credit_lines from 7 to 8; raise real_estate_loans from 1 to 2. This combination fits how these features usually go together (dependency score 1.63, pass line 2.73).
+Fixed features (age, num_dependents) are never changed.
+
+Person 82: the model rejects this application.
+Option 1: you could lower debt_ratio from 0.84 to 0.74; lower monthly_income from 1,439 to 1,423. This combination fits how these features usually go together (dependency score 1.77, pass line 2.73).
+Option 2: you could lower revolving_utilization from 0.84 to 0.82; lower debt_ratio from 0.84 to 0.81; raise monthly_income from 1,439 to 1,665; lower open_credit_lines from 10 to 9; raise real_estate_loans from 1 to 2. This combination fits how these features usually go together (dependency score 2.69, pass line 2.73).
+Option 3: you could lower revolving_utilization from 0.84 to 0.82; lower debt_ratio from 0.84 to 0.78; raise monthly_income from 1,439 to 2,010. This combination fits how these features usually go together (dependency score 2.64, pass line 2.73).
+Fixed features (age, num_dependents) are never changed.
+
+Person 84: the model rejects this application.
+Option 1: you could lower revolving_utilization from 0.83 to 0.53; lower debt_ratio from 0.67 to 0.44; raise monthly_income from 1,872 to 3,031; raise open_credit_lines from 5 to 7. This combination fits how these features usually go together (dependency score 1.76, pass line 2.73).
+Option 2: you could lower revolving_utilization from 0.83 to 0.63; lower debt_ratio from 0.67 to 0.38; raise monthly_income from 1,872 to 2,835; raise open_credit_lines from 5 to 7; raise real_estate_loans from 1 to 2. This combination fits how these features usually go together (dependency score 2.04, pass line 2.73).
+Option 3: you could lower revolving_utilization from 0.83 to 0.57; lower debt_ratio from 0.67 to 0.44; raise monthly_income from 1,872 to 3,527; raise open_credit_lines from 5 to 9; raise real_estate_loans from 1 to 2. This combination fits how these features usually go together (dependency score 2.32, pass line 2.73).
+Fixed features (age, num_dependents) are never changed.
+
+Person 87: the model rejects this application.
+Option 1: you could lower revolving_utilization from 0.71 to 0.56; lower debt_ratio from 0.59 to 0.40; raise monthly_income from 1,928 to 3,418. This combination fits how these features usually go together (dependency score 2.45, pass line 2.73).
+Option 2: you could lower revolving_utilization from 0.71 to 0.61; lower debt_ratio from 0.59 to 0.44; raise monthly_income from 1,928 to 3,216; lower open_credit_lines from 6 to 5; raise real_estate_loans from 1 to 2. This combination fits how these features usually go together (dependency score 2.16, pass line 2.73).
+Option 3: you could lower revolving_utilization from 0.71 to 0.54; lower debt_ratio from 0.59 to 0.40; raise monthly_income from 1,928 to 3,275; raise open_credit_lines from 6 to 7; raise real_estate_loans from 1 to 2. This combination fits how these features usually go together (dependency score 1.92, pass line 2.73).
+Fixed features (age, num_dependents) are never changed.
+
+Person 89: the model rejects this application.
+Option 1: you could lower revolving_utilization from 0.66 to 0.58; lower debt_ratio from 0.51 to 0.36; raise monthly_income from 2,499 to 3,536; raise open_credit_lines from 5 to 9. This combination fits how these features usually go together (dependency score 2.55, pass line 2.73).
+Option 2: you could lower revolving_utilization from 0.66 to 0.61; lower debt_ratio from 0.51 to 0.42; raise monthly_income from 2,499 to 3,208; lower open_credit_lines from 5 to 4; raise real_estate_loans from 1 to 2. This combination fits how these features usually go together (dependency score 2.41, pass line 2.73).
+Option 3: you could lower revolving_utilization from 0.66 to 0.55; lower debt_ratio from 0.51 to 0.38; raise monthly_income from 2,499 to 3,349; raise open_credit_lines from 5 to 6; raise real_estate_loans from 1 to 2. This combination fits how these features usually go together (dependency score 1.93, pass line 2.73).
+Fixed features (age, num_dependents) are never changed.
+
+Person 90: the model rejects this application.
+Option 1: you could lower revolving_utilization from 0.89 to 0.83; lower debt_ratio from 0.65 to 0.60. This combination fits how these features usually go together (dependency score 1.15, pass line 2.73).
+Option 2: you could lower revolving_utilization from 0.89 to 0.78; raise debt_ratio from 0.65 to 0.66; raise monthly_income from 2,164 to 2,287; lower open_credit_lines from 7 to 6; lower real_estate_loans from 1 to 0. This combination fits how these features usually go together (dependency score 2.44, pass line 2.73).
+Option 3: you could lower revolving_utilization from 0.89 to 0.76; raise monthly_income from 2,164 to 2,196; raise open_credit_lines from 7 to 8. This combination fits how these features usually go together (dependency score 1.15, pass line 2.73).
+Fixed features (age, num_dependents) are never changed.
+
+Person 92: the model rejects this application.
+Option 1: you could raise revolving_utilization from 0.75 to 0.85; lower debt_ratio from 0.88 to 0.69; raise monthly_income from 1,393 to 1,477. This combination fits how these features usually go together (dependency score 2.22, pass line 2.73).
+Option 2: you could raise revolving_utilization from 0.75 to 0.80; lower debt_ratio from 0.88 to 0.77; raise monthly_income from 1,393 to 1,757; raise real_estate_loans from 1 to 2. This combination fits how these features usually go together (dependency score 2.57, pass line 2.73).
+Option 3: you could raise revolving_utilization from 0.75 to 0.76; lower debt_ratio from 0.88 to 0.73; raise monthly_income from 1,393 to 1,582; raise open_credit_lines from 10 to 14. This combination fits how these features usually go together (dependency score 2.59, pass line 2.73).
+Fixed features (age, num_dependents) are never changed.
+
+Person 93: the model rejects this application.
+Option 1: you could lower revolving_utilization from 0.78 to 0.69; lower debt_ratio from 0.57 to 0.48; raise monthly_income from 2,095 to 2,215; raise real_estate_loans from 1 to 2. This combination fits how these features usually go together (dependency score 2.05, pass line 2.73).
+Option 2: you could lower revolving_utilization from 0.78 to 0.60; lower debt_ratio from 0.57 to 0.48; raise monthly_income from 2,095 to 3,278; raise open_credit_lines from 5 to 9. This combination fits how these features usually go together (dependency score 2.52, pass line 2.73).
+Option 3: you could lower revolving_utilization from 0.78 to 0.67; lower debt_ratio from 0.57 to 0.43; raise monthly_income from 2,095 to 2,864; raise open_credit_lines from 5 to 8. This combination fits how these features usually go together (dependency score 2.54, pass line 2.73).
+Fixed features (age, num_dependents) are never changed.
+
+Person 94: the model rejects this application.
+Option 1: you could lower revolving_utilization from 0.83 to 0.59; lower debt_ratio from 0.54 to 0.43; raise monthly_income from 2,332 to 3,275; raise open_credit_lines from 7 to 8; raise real_estate_loans from 0 to 1. This combination fits how these features usually go together (dependency score 1.64, pass line 2.73).
+Option 2: you could lower revolving_utilization from 0.83 to 0.61; lower debt_ratio from 0.54 to 0.43; raise monthly_income from 2,332 to 2,561; raise open_credit_lines from 7 to 8; raise real_estate_loans from 0 to 2. This combination fits how these features usually go together (dependency score 2.11, pass line 2.73).
+Option 3: you could lower revolving_utilization from 0.83 to 0.60; lower debt_ratio from 0.54 to 0.35; raise monthly_income from 2,332 to 3,561; raise open_credit_lines from 7 to 8; raise real_estate_loans from 0 to 2. This combination fits how these features usually go together (dependency score 1.98, pass line 2.73).
+Fixed features (age, num_dependents) are never changed.
+
+Person 95: the model rejects this application.
+Option 1: you could lower revolving_utilization from 0.88 to 0.61; lower debt_ratio from 0.56 to 0.43; raise monthly_income from 2,352 to 3,494; raise open_credit_lines from 4 to 10. This combination fits how these features usually go together (dependency score 2.68, pass line 2.73).
+Option 2: you could lower revolving_utilization from 0.88 to 0.63; lower debt_ratio from 0.56 to 0.41; raise monthly_income from 2,352 to 3,217; raise open_credit_lines from 4 to 9; raise real_estate_loans from 1 to 2. This combination fits how these features usually go together (dependency score 2.34, pass line 2.73).
+Option 3: you could lower revolving_utilization from 0.88 to 0.64; lower debt_ratio from 0.56 to 0.37; raise monthly_income from 2,352 to 3,962; raise open_credit_lines from 4 to 8. This combination fits how these features usually go together (dependency score 2.09, pass line 2.73).
+Fixed features (age, num_dependents) are never changed.
+
+Person 96: the model rejects this application.
+Option 1: you could lower revolving_utilization from 0.96 to 0.78; lower debt_ratio from 0.69 to 0.53; raise monthly_income from 1,984 to 2,159; lower open_credit_lines from 7 to 6. This combination fits how these features usually go together (dependency score 2.24, pass line 2.73).
+Option 2: you could lower revolving_utilization from 0.96 to 0.76; lower debt_ratio from 0.69 to 0.65; raise monthly_income from 1,984 to 2,026; raise real_estate_loans from 0 to 2. This combination fits how these features usually go together (dependency score 2.68, pass line 2.73).
+Option 3: you could lower revolving_utilization from 0.96 to 0.79; lower debt_ratio from 0.69 to 0.57; raise monthly_income from 1,984 to 2,057; raise open_credit_lines from 7 to 8; raise real_estate_loans from 0 to 1. This combination fits how these features usually go together (dependency score 1.52, pass line 2.73).
+Fixed features (age, num_dependents) are never changed.
+
+Person 97: the model rejects this application.
+Option 1: you could lower revolving_utilization from 0.74 to 0.58; lower debt_ratio from 0.45 to 0.42; lower monthly_income from 3,411 to 3,259; raise open_credit_lines from 5 to 8. This combination fits how these features usually go together (dependency score 1.78, pass line 2.73).
+Option 2: you could lower revolving_utilization from 0.74 to 0.62; lower debt_ratio from 0.45 to 0.40; raise monthly_income from 3,411 to 3,547; raise open_credit_lines from 5 to 6; lower real_estate_loans from 2 to 1. This combination fits how these features usually go together (dependency score 2.16, pass line 2.73).
+Option 3: you could lower revolving_utilization from 0.74 to 0.56; lower debt_ratio from 0.45 to 0.41; raise monthly_income from 3,411 to 3,631; raise open_credit_lines from 5 to 10. This combination fits how these features usually go together (dependency score 2.63, pass line 2.73).
+Fixed features (age, num_dependents) are never changed.
+
+Person 98: the model rejects this application.
+Option 1: you could lower revolving_utilization from 0.82 to 0.66; lower debt_ratio from 0.56 to 0.44; raise monthly_income from 2,799 to 3,124; lower open_credit_lines from 7 to 6. This combination fits how these features usually go together (dependency score 1.47, pass line 2.73).
+Option 2: you could lower revolving_utilization from 0.82 to 0.61; lower debt_ratio from 0.56 to 0.48; raise monthly_income from 2,799 to 2,938; raise open_credit_lines from 7 to 8; raise real_estate_loans from 1 to 2. This combination fits how these features usually go together (dependency score 1.80, pass line 2.73).
+Option 3: you could lower revolving_utilization from 0.82 to 0.64; lower debt_ratio from 0.56 to 0.43; raise monthly_income from 2,799 to 3,454; raise real_estate_loans from 1 to 2. This combination fits how these features usually go together (dependency score 1.51, pass line 2.73).
+Fixed features (age, num_dependents) are never changed.
+
+Person 103: the model rejects this application.
+Option 1: you could lower revolving_utilization from 0.82 to 0.65; lower debt_ratio from 0.66 to 0.53; raise monthly_income from 1,846 to 2,557; raise open_credit_lines from 6 to 7; raise real_estate_loans from 0 to 1. This combination fits how these features usually go together (dependency score 1.27, pass line 2.73).
+Option 2: you could lower revolving_utilization from 0.82 to 0.67; lower debt_ratio from 0.66 to 0.52; raise monthly_income from 1,846 to 2,311; raise real_estate_loans from 0 to 2. This combination fits how these features usually go together (dependency score 2.12, pass line 2.73).
+Option 3: you could lower revolving_utilization from 0.82 to 0.65; lower debt_ratio from 0.66 to 0.50; raise monthly_income from 1,846 to 2,510; raise open_credit_lines from 6 to 8; raise real_estate_loans from 0 to 1. This combination fits how these features usually go together (dependency score 1.93, pass line 2.73).
+Fixed features (age, num_dependents) are never changed.
+
+Person 104: the model rejects this application.
+Option 1: you could raise revolving_utilization from 0.66 to 0.71; lower debt_ratio from 0.70 to 0.54; raise monthly_income from 1,707 to 2,193. This combination fits how these features usually go together (dependency score 1.79, pass line 2.73).
+Option 2: you could raise revolving_utilization from 0.66 to 0.68; lower debt_ratio from 0.70 to 0.58; raise monthly_income from 1,707 to 2,311; raise open_credit_lines from 11 to 12; raise real_estate_loans from 1 to 2. This combination fits how these features usually go together (dependency score 2.19, pass line 2.73).
+Option 3: you could raise revolving_utilization from 0.66 to 0.71; lower debt_ratio from 0.70 to 0.59; raise monthly_income from 1,707 to 2,278; lower open_credit_lines from 11 to 9. This combination fits how these features usually go together (dependency score 1.83, pass line 2.73).
+Fixed features (age, num_dependents) are never changed.
+
+Person 105: the model rejects this application.
+Option 1: you could lower revolving_utilization from 0.78 to 0.62; lower debt_ratio from 0.59 to 0.43; raise monthly_income from 1,928 to 2,819; raise open_credit_lines from 4 to 6; raise real_estate_loans from 1 to 2. This combination fits how these features usually go together (dependency score 2.01, pass line 2.73).
+Option 2: you could lower revolving_utilization from 0.78 to 0.61; lower debt_ratio from 0.59 to 0.45; raise monthly_income from 1,928 to 3,191; raise open_credit_lines from 4 to 5; raise real_estate_loans from 1 to 2. This combination fits how these features usually go together (dependency score 1.84, pass line 2.73).
+Option 3: you could lower revolving_utilization from 0.78 to 0.62; lower debt_ratio from 0.59 to 0.37; raise monthly_income from 1,928 to 3,395; raise open_credit_lines from 4 to 9; raise real_estate_loans from 1 to 2. This combination fits how these features usually go together (dependency score 2.66, pass line 2.73).
+Fixed features (age, num_dependents) are never changed.
+
+Person 108: the model rejects this application.
+Option 1: you could lower revolving_utilization from 0.78 to 0.63; lower debt_ratio from 0.62 to 0.39; raise monthly_income from 2,305 to 2,671; raise open_credit_lines from 7 to 8. This combination fits how these features usually go together (dependency score 2.59, pass line 2.73).
+Option 2: you could lower revolving_utilization from 0.78 to 0.57; lower debt_ratio from 0.62 to 0.44; raise monthly_income from 2,305 to 3,601; raise open_credit_lines from 7 to 8; raise real_estate_loans from 0 to 1. This combination fits how these features usually go together (dependency score 1.71, pass line 2.73).
+Option 3: you could lower revolving_utilization from 0.78 to 0.66; lower debt_ratio from 0.62 to 0.36; raise monthly_income from 2,305 to 2,982; raise open_credit_lines from 7 to 8; raise real_estate_loans from 0 to 2. This combination fits how these features usually go together (dependency score 2.39, pass line 2.73).
+Fixed features (age, num_dependents) are never changed.
+
+Person 109: the model rejects this application.
+Option 1: you could lower revolving_utilization from 0.72 to 0.65; lower monthly_income from 3,347 to 3,300. This combination fits how these features usually go together (dependency score 2.25, pass line 2.73).
+Option 2: you could lower debt_ratio from 0.49 to 0.46; lower monthly_income from 3,347 to 2,653; lower open_credit_lines from 7 to 6. This combination fits how these features usually go together (dependency score 0.99, pass line 2.73).
+Option 3: you could lower revolving_utilization from 0.72 to 0.68; lower debt_ratio from 0.49 to 0.47; lower monthly_income from 3,347 to 2,903; raise open_credit_lines from 7 to 9; raise real_estate_loans from 1 to 2. This combination fits how these features usually go together (dependency score 2.57, pass line 2.73).
+Fixed features (age, num_dependents) are never changed.
+
+Person 110: the model rejects this application.
+Option 1: you could lower revolving_utilization from 0.83 to 0.63; lower debt_ratio from 0.47 to 0.37; raise monthly_income from 2,493 to 3,401; raise open_credit_lines from 3 to 5; raise real_estate_loans from 1 to 2. This combination fits how these features usually go together (dependency score 2.35, pass line 2.73).
+Option 2: you could lower revolving_utilization from 0.83 to 0.60; lower debt_ratio from 0.47 to 0.39; raise monthly_income from 2,493 to 3,216; raise open_credit_lines from 3 to 8; raise real_estate_loans from 1 to 2. This combination fits how these features usually go together (dependency score 2.16, pass line 2.73).
+Option 3: you could lower revolving_utilization from 0.83 to 0.62; lower debt_ratio from 0.47 to 0.33; raise monthly_income from 2,493 to 3,326; raise open_credit_lines from 3 to 6; raise real_estate_loans from 1 to 2. This combination fits how these features usually go together (dependency score 2.09, pass line 2.73).
+Fixed features (age, num_dependents) are never changed.
+
+Person 111: the model rejects this application.
+Option 1: you could lower revolving_utilization from 0.74 to 0.62; raise debt_ratio from 0.45 to 0.47; lower monthly_income from 4,013 to 3,318. This combination fits how these features usually go together (dependency score 1.53, pass line 2.73).
+Option 2: you could lower revolving_utilization from 0.74 to 0.63; lower debt_ratio from 0.45 to 0.36; lower monthly_income from 4,013 to 3,653; raise open_credit_lines from 6 to 9; raise real_estate_loans from 1 to 3. This combination fits how these features usually go together (dependency score 2.61, pass line 2.73).
+Option 3: you could lower revolving_utilization from 0.74 to 0.62; lower debt_ratio from 0.45 to 0.40; lower monthly_income from 4,013 to 3,441; raise open_credit_lines from 6 to 8; raise real_estate_loans from 1 to 2. This combination fits how these features usually go together (dependency score 1.48, pass line 2.73).
+Fixed features (age, num_dependents) are never changed.
+
+Person 112: the model rejects this application.
+Option 1: you could lower revolving_utilization from 0.78 to 0.57; lower debt_ratio from 0.52 to 0.46; raise monthly_income from 2,645 to 3,249; raise open_credit_lines from 7 to 10; raise real_estate_loans from 1 to 2. This combination fits how these features usually go together (dependency score 2.65, pass line 2.73).
+Option 2: you could lower revolving_utilization from 0.78 to 0.60; lower debt_ratio from 0.52 to 0.36; raise monthly_income from 2,645 to 3,625; lower open_credit_lines from 7 to 6; raise real_estate_loans from 1 to 2. This combination fits how these features usually go together (dependency score 2.34, pass line 2.73).
+Option 3: you could lower revolving_utilization from 0.78 to 0.55; lower debt_ratio from 0.52 to 0.41; raise monthly_income from 2,645 to 3,478; raise open_credit_lines from 7 to 10; raise real_estate_loans from 1 to 2. This combination fits how these features usually go together (dependency score 2.65, pass line 2.73).
+Fixed features (age, num_dependents) are never changed.
+
+Person 113: the model rejects this application.
+Option 1: you could lower revolving_utilization from 0.88 to 0.62; lower debt_ratio from 0.68 to 0.42; raise monthly_income from 1,734 to 3,033; lower open_credit_lines from 7 to 6; raise real_estate_loans from 1 to 2. This combination fits how these features usually go together (dependency score 1.91, pass line 2.73).
+Option 2: you could lower revolving_utilization from 0.88 to 0.56; lower debt_ratio from 0.68 to 0.44; raise monthly_income from 1,734 to 3,151; raise real_estate_loans from 1 to 2. This combination fits how these features usually go together (dependency score 1.99, pass line 2.73).
+Option 3: you could lower revolving_utilization from 0.88 to 0.58; lower debt_ratio from 0.68 to 0.42; raise monthly_income from 1,734 to 3,283; raise open_credit_lines from 7 to 9; raise real_estate_loans from 1 to 2. This combination fits how these features usually go together (dependency score 2.43, pass line 2.73).
+Fixed features (age, num_dependents) are never changed.
+
+Person 116: the model rejects this application.
+Option 1: you could lower revolving_utilization from 0.87 to 0.78; lower debt_ratio from 0.64 to 0.62; raise monthly_income from 1,981 to 2,011. This combination fits how these features usually go together (dependency score 1.54, pass line 2.73).
+Option 2: you could lower debt_ratio from 0.64 to 0.62; lower monthly_income from 1,981 to 1,952; raise real_estate_loans from 1 to 2. This combination fits how these features usually go together (dependency score 2.42, pass line 2.73).
+Option 3: you could lower revolving_utilization from 0.87 to 0.83; raise debt_ratio from 0.64 to 0.65; raise open_credit_lines from 7 to 9. This combination fits how these features usually go together (dependency score 0.69, pass line 2.73).
+Fixed features (age, num_dependents) are never changed.
+
+Person 117: the model rejects this application.
+Option 1: you could lower revolving_utilization from 0.78 to 0.63; raise debt_ratio from 0.53 to 0.54; raise monthly_income from 2,425 to 2,841; raise open_credit_lines from 4 to 8. This combination fits how these features usually go together (dependency score 1.71, pass line 2.73).
+Option 2: you could lower revolving_utilization from 0.78 to 0.68; lower debt_ratio from 0.53 to 0.48; raise monthly_income from 2,425 to 2,699; raise open_credit_lines from 4 to 7; raise real_estate_loans from 1 to 2. This combination fits how these features usually go together (dependency score 1.93, pass line 2.73).
+Option 3: you could lower revolving_utilization from 0.78 to 0.63; lower debt_ratio from 0.53 to 0.49; raise monthly_income from 2,425 to 3,091; raise open_credit_lines from 4 to 9. This combination fits how these features usually go together (dependency score 2.56, pass line 2.73).
+Fixed features (age, num_dependents) are never changed.
+
+Person 122: the model rejects this application.
+Option 1: you could lower revolving_utilization from 0.88 to 0.64; lower debt_ratio from 0.59 to 0.36; raise monthly_income from 2,517 to 3,272; raise open_credit_lines from 5 to 8. This combination fits how these features usually go together (dependency score 2.11, pass line 2.73).
+Option 2: you could lower revolving_utilization from 0.88 to 0.64; lower debt_ratio from 0.59 to 0.40; raise monthly_income from 2,517 to 3,475; raise real_estate_loans from 1 to 2. This combination fits how these features usually go together (dependency score 1.81, pass line 2.73).
+Option 3: you could lower revolving_utilization from 0.88 to 0.62; lower debt_ratio from 0.59 to 0.37; raise monthly_income from 2,517 to 3,209; raise open_credit_lines from 5 to 9. This combination fits how these features usually go together (dependency score 2.71, pass line 2.73).
+Fixed features (age, num_dependents) are never changed.
+
+Person 126: the model rejects this application.
+Option 1: you could lower revolving_utilization from 0.78 to 0.61; lower debt_ratio from 0.62 to 0.36; raise monthly_income from 2,234 to 3,788; raise open_credit_lines from 6 to 9. This combination fits how these features usually go together (dependency score 2.67, pass line 2.73).
+Option 2: you could lower revolving_utilization from 0.78 to 0.59; lower debt_ratio from 0.62 to 0.38; raise monthly_income from 2,234 to 3,465; lower open_credit_lines from 6 to 5; raise real_estate_loans from 1 to 2. This combination fits how these features usually go together (dependency score 1.83, pass line 2.73).
+Option 3: you could lower revolving_utilization from 0.78 to 0.63; lower debt_ratio from 0.62 to 0.37; raise monthly_income from 2,234 to 3,662; raise open_credit_lines from 6 to 9; raise real_estate_loans from 1 to 2. This combination fits how these features usually go together (dependency score 2.65, pass line 2.73).
+Fixed features (age, num_dependents) are never changed.
+
+Person 127: the model rejects this application.
+Option 1: you could lower revolving_utilization from 0.96 to 0.81; lower debt_ratio from 0.93 to 0.59; raise monthly_income from 1,501 to 2,010; lower open_credit_lines from 10 to 7. This combination fits how these features usually go together (dependency score 1.55, pass line 2.73).
+Option 2: you could lower revolving_utilization from 0.96 to 0.76; lower debt_ratio from 0.93 to 0.66; raise monthly_income from 1,501 to 2,327; lower open_credit_lines from 10 to 8. This combination fits how these features usually go together (dependency score 2.53, pass line 2.73).
+Option 3: you could lower revolving_utilization from 0.96 to 0.78; lower debt_ratio from 0.93 to 0.54; raise monthly_income from 1,501 to 2,020; lower open_credit_lines from 10 to 9; lower real_estate_loans from 1 to 0. This combination fits how these features usually go together (dependency score 2.32, pass line 2.73).
+Fixed features (age, num_dependents) are never changed.
+
+Person 128: the model rejects this application.
+Option 1: you could lower revolving_utilization from 0.91 to 0.81; lower debt_ratio from 0.71 to 0.58; raise monthly_income from 1,885 to 1,907. This combination fits how these features usually go together (dependency score 2.04, pass line 2.73).
+Option 2: you could lower revolving_utilization from 0.91 to 0.74; lower debt_ratio from 0.71 to 0.68; raise open_credit_lines from 8 to 11; raise real_estate_loans from 0 to 1. This combination fits how these features usually go together (dependency score 1.66, pass line 2.73).
+Option 3: you could lower revolving_utilization from 0.91 to 0.75; lower debt_ratio from 0.71 to 0.64; lower monthly_income from 1,885 to 1,812; raise open_credit_lines from 8 to 9. This combination fits how these features usually go together (dependency score 1.98, pass line 2.73).
+Fixed features (age, num_dependents) are never changed.
+
+Person 131: the model rejects this application.
+Option 1: you could lower revolving_utilization from 0.89 to 0.76; lower debt_ratio from 0.86 to 0.60; raise monthly_income from 1,338 to 1,824; lower open_credit_lines from 11 to 8. This combination fits how these features usually go together (dependency score 1.64, pass line 2.73).
+Option 2: you could lower revolving_utilization from 0.89 to 0.81; lower debt_ratio from 0.86 to 0.54; raise monthly_income from 1,338 to 1,905; raise open_credit_lines from 11 to 12; raise real_estate_loans from 1 to 2. This combination fits how these features usually go together (dependency score 2.69, pass line 2.73).
+Option 3: you could lower revolving_utilization from 0.89 to 0.77; lower debt_ratio from 0.86 to 0.57; raise monthly_income from 1,338 to 2,079; raise open_credit_lines from 11 to 13; lower real_estate_loans from 1 to 0. This combination fits how these features usually go together (dependency score 2.34, pass line 2.73).
+Fixed features (age, num_dependents) are never changed.
+
+Person 132: the model rejects this application.
+Option 1: you could lower revolving_utilization from 0.82 to 0.56; lower debt_ratio from 0.78 to 0.39; raise monthly_income from 1,786 to 3,462; lower open_credit_lines from 8 to 7. This combination fits how these features usually go together (dependency score 2.22, pass line 2.73).
+Option 2: you could lower revolving_utilization from 0.82 to 0.61; lower debt_ratio from 0.78 to 0.40; raise monthly_income from 1,786 to 3,296; lower open_credit_lines from 8 to 6; raise real_estate_loans from 1 to 2. This combination fits how these features usually go together (dependency score 1.93, pass line 2.73).
+Option 3: you could lower revolving_utilization from 0.82 to 0.55; lower debt_ratio from 0.78 to 0.46; raise monthly_income from 1,786 to 3,450; lower open_credit_lines from 8 to 6; raise real_estate_loans from 1 to 2. This combination fits how these features usually go together (dependency score 2.64, pass line 2.73).
+Fixed features (age, num_dependents) are never changed.
+
+Person 134: the model rejects this application.
+Option 1: you could lower revolving_utilization from 0.81 to 0.64; lower debt_ratio from 0.77 to 0.39; raise monthly_income from 1,607 to 3,061; raise open_credit_lines from 6 to 8. This combination fits how these features usually go together (dependency score 2.43, pass line 2.73).
+Option 2: you could lower revolving_utilization from 0.81 to 0.66; lower debt_ratio from 0.77 to 0.46; raise monthly_income from 1,607 to 2,404; lower open_credit_lines from 6 to 5; raise real_estate_loans from 1 to 2. This combination fits how these features usually go together (dependency score 2.03, pass line 2.73).
+Option 3: you could lower revolving_utilization from 0.81 to 0.61; lower debt_ratio from 0.77 to 0.50; raise monthly_income from 1,607 to 3,343; raise open_credit_lines from 6 to 8. This combination fits how these features usually go together (dependency score 2.37, pass line 2.73).
+Fixed features (age, num_dependents) are never changed.
+
+Person 135: the model rejects this application.
+Option 1: you could lower revolving_utilization from 0.70 to 0.65; lower debt_ratio from 0.43 to 0.38; raise monthly_income from 2,352 to 3,444; raise open_credit_lines from 7 to 8. This combination fits how these features usually go together (dependency score 1.85, pass line 2.73).
+Option 2: you could lower revolving_utilization from 0.70 to 0.57; raise debt_ratio from 0.43 to 0.46; raise monthly_income from 2,352 to 3,698; lower open_credit_lines from 7 to 6; raise real_estate_loans from 1 to 2. This combination fits how these features usually go together (dependency score 2.66, pass line 2.73).
+Option 3: you could lower revolving_utilization from 0.70 to 0.59; lower debt_ratio from 0.43 to 0.40; raise monthly_income from 2,352 to 3,811; raise open_credit_lines from 7 to 10. This combination fits how these features usually go together (dependency score 2.64, pass line 2.73).
+Fixed features (age, num_dependents) are never changed.
+
+Person 136: the model rejects this application.
+Option 1: you could lower revolving_utilization from 0.89 to 0.87; lower debt_ratio from 0.77 to 0.63; raise monthly_income from 1,676 to 1,695; lower open_credit_lines from 11 to 10. This combination fits how these features usually go together (dependency score 2.22, pass line 2.73).
+Option 2: you could lower revolving_utilization from 0.89 to 0.76; lower monthly_income from 1,676 to 1,448; lower open_credit_lines from 11 to 8; raise real_estate_loans from 0 to 2. This combination fits how these features usually go together (dependency score 2.66, pass line 2.73).
+Option 3: you could lower revolving_utilization from 0.89 to 0.80; lower debt_ratio from 0.77 to 0.70; lower monthly_income from 1,676 to 1,526; raise open_credit_lines from 11 to 13; raise real_estate_loans from 0 to 1. This combination fits how these features usually go together (dependency score 2.45, pass line 2.73).
+Fixed features (age, num_dependents) are never changed.
+
+Person 137: the model rejects this application.
+Option 1: you could lower revolving_utilization from 0.90 to 0.65; lower debt_ratio from 0.60 to 0.38; raise monthly_income from 1,835 to 2,994; raise open_credit_lines from 4 to 6; raise real_estate_loans from 1 to 2. This combination fits how these features usually go together (dependency score 1.93, pass line 2.73).
+Option 2: you could lower revolving_utilization from 0.90 to 0.61; lower debt_ratio from 0.60 to 0.42; raise monthly_income from 1,835 to 3,006; raise open_credit_lines from 4 to 7; raise real_estate_loans from 1 to 2. This combination fits how these features usually go together (dependency score 1.90, pass line 2.73).
+Option 3: you could lower revolving_utilization from 0.90 to 0.55; lower debt_ratio from 0.60 to 0.37; raise monthly_income from 1,835 to 3,527; raise open_credit_lines from 4 to 9; raise real_estate_loans from 1 to 2. This combination fits how these features usually go together (dependency score 2.26, pass line 2.73).
+Fixed features (age, num_dependents) are never changed.
+
+Person 138: the model rejects this application.
+Option 1: you could lower revolving_utilization from 0.83 to 0.82; raise monthly_income from 2,061 to 2,102. This combination fits how these features usually go together (dependency score 0.87, pass line 2.73).
+Option 2: you could raise debt_ratio from 0.65 to 0.68; lower monthly_income from 2,061 to 1,754; lower open_credit_lines from 10 to 6. This combination fits how these features usually go together (dependency score 2.23, pass line 2.73).
+Option 3: you could raise revolving_utilization from 0.83 to 0.86; lower debt_ratio from 0.65 to 0.56; lower monthly_income from 2,061 to 1,972; raise open_credit_lines from 10 to 11. This combination fits how these features usually go together (dependency score 2.02, pass line 2.73).
+Fixed features (age, num_dependents) are never changed.
+
+Person 139: the model rejects this application.
+Option 1: you could lower revolving_utilization from 0.79 to 0.55; lower debt_ratio from 0.65 to 0.45; raise monthly_income from 1,929 to 3,011; lower open_credit_lines from 8 to 5; raise real_estate_loans from 1 to 2. This combination fits how these features usually go together (dependency score 1.89, pass line 2.73).
+Option 2: you could lower revolving_utilization from 0.79 to 0.61; lower debt_ratio from 0.65 to 0.38; raise monthly_income from 1,929 to 3,457; raise real_estate_loans from 1 to 2. This combination fits how these features usually go together (dependency score 2.22, pass line 2.73).
+Option 3: you could lower revolving_utilization from 0.79 to 0.58; lower debt_ratio from 0.65 to 0.42; raise monthly_income from 1,929 to 3,424; raise open_credit_lines from 8 to 9; raise real_estate_loans from 1 to 2. This combination fits how these features usually go together (dependency score 2.39, pass line 2.73).
+Fixed features (age, num_dependents) are never changed.
+
+Person 141: the model rejects this application.
+Option 1: you could lower revolving_utilization from 0.66 to 0.63; lower debt_ratio from 0.59 to 0.47; raise monthly_income from 2,119 to 2,797; lower open_credit_lines from 7 to 6; raise real_estate_loans from 0 to 1. This combination fits how these features usually go together (dependency score 1.34, pass line 2.73).
+Option 2: you could raise revolving_utilization from 0.66 to 0.67; lower debt_ratio from 0.59 to 0.53; raise monthly_income from 2,119 to 2,581; lower open_credit_lines from 7 to 4; raise real_estate_loans from 0 to 2. This combination fits how these features usually go together (dependency score 2.11, pass line 2.73).
+Option 3: you could lower revolving_utilization from 0.66 to 0.64; lower debt_ratio from 0.59 to 0.48; raise monthly_income from 2,119 to 3,042; raise open_credit_lines from 7 to 8; raise real_estate_loans from 0 to 1. This combination fits how these features usually go together (dependency score 2.02, pass line 2.73).
+Fixed features (age, num_dependents) are never changed.
+
+Person 142: the model rejects this application.
+Option 1: you could lower revolving_utilization from 0.78 to 0.70; lower debt_ratio from 0.66 to 0.47; raise monthly_income from 1,849 to 2,662; raise open_credit_lines from 5 to 6. This combination fits how these features usually go together (dependency score 1.12, pass line 2.73).
+Option 2: you could lower revolving_utilization from 0.78 to 0.69; lower debt_ratio from 0.66 to 0.47; raise monthly_income from 1,849 to 2,512; raise open_credit_lines from 5 to 8; raise real_estate_loans from 1 to 2. This combination fits how these features usually go together (dependency score 2.05, pass line 2.73).
+Option 3: you could lower revolving_utilization from 0.78 to 0.66; lower debt_ratio from 0.66 to 0.51; raise monthly_income from 1,849 to 2,770; raise open_credit_lines from 5 to 7. This combination fits how these features usually go together (dependency score 1.33, pass line 2.73).
+Fixed features (age, num_dependents) are never changed.
+
+Person 144: the model rejects this application.
+Option 1: you could raise revolving_utilization from 0.82 to 0.85; lower debt_ratio from 0.85 to 0.75; raise monthly_income from 1,307 to 1,474; lower open_credit_lines from 11 to 9. This combination fits how these features usually go together (dependency score 2.05, pass line 2.73).
+Option 2: you could raise revolving_utilization from 0.82 to 0.84; lower debt_ratio from 0.85 to 0.75; raise monthly_income from 1,307 to 1,382; raise real_estate_loans from 0 to 2. This combination fits how these features usually go together (dependency score 2.41, pass line 2.73).
+Option 3: you could lower revolving_utilization from 0.82 to 0.80; lower debt_ratio from 0.85 to 0.78; raise monthly_income from 1,307 to 1,656; lower open_credit_lines from 11 to 10; raise real_estate_loans from 0 to 1. This combination fits how these features usually go together (dependency score 0.86, pass line 2.73).
+Fixed features (age, num_dependents) are never changed.
+
+Person 145: the model rejects this application.
+Option 1: you could lower revolving_utilization from 0.92 to 0.54; lower debt_ratio from 0.71 to 0.48; raise monthly_income from 1,763 to 2,966; raise open_credit_lines from 6 to 10; raise real_estate_loans from 1 to 2. This combination fits how these features usually go together (dependency score 2.61, pass line 2.73).
+Option 2: you could lower revolving_utilization from 0.92 to 0.60; lower debt_ratio from 0.71 to 0.39; raise monthly_income from 1,763 to 3,568; raise open_credit_lines from 6 to 8; raise real_estate_loans from 1 to 2. This combination fits how these features usually go together (dependency score 2.50, pass line 2.73).
+Option 3: you could lower revolving_utilization from 0.92 to 0.60; lower debt_ratio from 0.71 to 0.37; raise monthly_income from 1,763 to 3,695; raise open_credit_lines from 6 to 9; raise real_estate_loans from 1 to 2. This combination fits how these features usually go together (dependency score 2.71, pass line 2.73).
+Fixed features (age, num_dependents) are never changed.
+

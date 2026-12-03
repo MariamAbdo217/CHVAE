@@ -1,0 +1,214 @@
+C-CHVAE (TF2 port) on FICO HELOC: filter, rank
+============================================================
+command options: {'data_dir': None, 'epochs': 5, 'test_size': 0.1, 'batch_size': 100, 'z_dim': 2, 's_dim': 3, 'y_dim': 5, 'learning_rate': 0.001, 'k': 1, 'degree_active': 1, 'search_samples': 1000, 'step_size': 0.5, 'max_step': 100, 'normalization': 0, 'seed': 619, 'out_dir': 'results_final\\heloc', 'sparsity_tol': 0.05, 'methods': 'filter,rank', 'k_div': 3, 'div_weight': 1.0, 'clf': 'lr', 'n_boot': 5, 'save_models': 1, 'dep_quantile': 0.95, 'dep_weight': 1.0, 'val_share': 0.1, 'data': 'heloc', 'syn_csv': '../data/synthetic_data/synthetic_credit_realistic.csv', 'dep_model': 'stable_gat', 'daggnn_threshold': 0.2, 'dagma_threshold': 0.3, 'gat_agg': 'max'}
+
+DATA AND CLASSIFIER
+  train rows 7461, test rows 830 (test_size 0.1)
+  logistic regression: C = 0.01931, test accuracy 0.7084
+  test points predicted 1 (need a counterfactual): 429
+
+DEPENDENCY MODEL: stable_gat (GAT on 5 bootstrap DAG-GNN graphs, threshold 0.2; 33 arrows seen at least once, 4 in every graph)
+    ExternalRiskEstimate -> PercentTradesNeverDelq  (in 60% of the graphs)
+    ExternalRiskEstimate -> MaxDelq2PublicRecLast12M  (in 20% of the graphs)
+    ExternalRiskEstimate -> NetFractionRevolvingBurden  (in 80% of the graphs)
+    ExternalRiskEstimate -> NumBank2NatlTradesWHighUtilization  (in 40% of the graphs)
+    AverageMInFile -> NumSatisfactoryTrades  (in 80% of the graphs)
+    AverageMInFile -> NumTradesOpeninLast12M  (in 80% of the graphs)
+    MSinceMostRecentTradeOpen -> NumSatisfactoryTrades  (in 20% of the graphs)
+    NumSatisfactoryTrades -> NumTotalTrades  (in 100% of the graphs)
+    NumSatisfactoryTrades -> NumRevolvingTradesWBalance  (in 80% of the graphs)
+    NumSatisfactoryTrades -> NumInstallTradesWBalance  (in 80% of the graphs)
+    NumTrades60Ever2DerogPubRec -> NumTrades90Ever2DerogPubRec  (in 100% of the graphs)
+    NumTrades90Ever2DerogPubRec -> NumInqLast6M  (in 20% of the graphs)
+    PercentTradesNeverDelq -> NumSatisfactoryTrades  (in 80% of the graphs)
+    PercentTradesNeverDelq -> NumTrades60Ever2DerogPubRec  (in 60% of the graphs)
+    PercentTradesNeverDelq -> MaxDelqEver  (in 60% of the graphs)
+    MaxDelq2PublicRecLast12M -> MaxDelqEver  (in 80% of the graphs)
+    MaxDelqEver -> NumTrades60Ever2DerogPubRec  (in 100% of the graphs)
+    NumTotalTrades -> NumInstallTradesWBalance  (in 20% of the graphs)
+    NumTradesOpeninLast12M -> MSinceMostRecentTradeOpen  (in 100% of the graphs)
+    PercentInstallTrades -> NumRevolvingTradesWBalance  (in 80% of the graphs)
+    PercentInstallTrades -> NumInstallTradesWBalance  (in 80% of the graphs)
+    NumInqLast6M -> NumInqLast6Mexcl7days  (in 40% of the graphs)
+    NumInqLast6Mexcl7days -> NumInqLast6M  (in 60% of the graphs)
+    NumInqLast6Mexcl7days -> NetFractionRevolvingBurden  (in 20% of the graphs)
+    NetFractionRevolvingBurden -> PercentInstallTrades  (in 20% of the graphs)
+    NetFractionRevolvingBurden -> NumRevolvingTradesWBalance  (in 20% of the graphs)
+    NetFractionRevolvingBurden -> NumBank2NatlTradesWHighUtilization  (in 80% of the graphs)
+    NumRevolvingTradesWBalance -> PercentInstallTrades  (in 20% of the graphs)
+    NumRevolvingTradesWBalance -> NumBank2NatlTradesWHighUtilization  (in 20% of the graphs)
+    NumBank2NatlTradesWHighUtilization -> NumTradesOpeninLast12M  (in 20% of the graphs)
+    PercentTradesWBalance -> PercentInstallTrades  (in 80% of the graphs)
+    PercentTradesWBalance -> NetFractionRevolvingBurden  (in 80% of the graphs)
+    PercentTradesWBalance -> NumRevolvingTradesWBalance  (in 80% of the graphs)
+  score of a person = max over features of |x - GAT guess| / sigma
+  features never scored (no parents): PercentTradesWBalance
+  learned on 6715 training rows; pass line set on 746 held-out training rows (95% of them pass): 4.689
+  time to build the dependency model and pass line: 726.45 s
+  for reference, the ORIGINAL rejected people: mean dependency score 2.616, 92.5% pass the line
+  NOTE: the dependency score uses the same model that filter/rank use, so it favours them by construction
+
+COMPARISON (valid first counterfactuals)
+  metric                                            filter        rank
+  validity (all points)                             0.0000      1.0000
+  coverage                                          0.0000      1.0000
+  search gave up (points)                              429           0
+  L1 distance, standardized (lower better)               -     30.0795
+  L1 distance, raw units                                 -       272.9
+  L2 distance, raw units                                 -       120.5
+  features changed of 17 (lower = sparser)               -       15.19
+  plausibility (all in training range)                   -      0.0023
+  dependency score (lower better)                        -      26.025
+  share passing dependency line                          -      0.0000
+  CROSS-JUDGE: share passing the linear line             -      0.0000
+  ACTIONABILITY: lowers a past-history feature         nan      0.9417
+  effort (weighted standardized L1)                    nan     45.0754
+  DIVERSITY (k>1): all k valid                           -           -
+  mean pairwise distance of the k                        -           -
+  different sets of changed features (of k)              -           -
+  share of all k passing dependency line                 -           -
+  search steps per point                             101.0         5.1
+  search time per point (s)                          5.459       0.219
+  approved candidates kept                            0.0%      100.0%
+
+COUNTERFACTUAL RESULTS: filter
+  validity (all 429 points, missing = invalid): 0.0000
+  validity (only the 0 points that got a counterfactual): nan
+  coverage (>= 1 valid counterfactual): 0.0000
+  search gave up (max_step reached): 429 points
+  average search steps per point: 101.0
+  search time per point: mean 5.459 s, median 5.552 s, max 7.110 s
+  approved candidates kept after filtering: 0 of 2914273 (0.0%)
+
+COUNTERFACTUAL RESULTS: rank
+  validity (all 429 points, missing = invalid): 1.0000
+  validity (only the 429 points that got a counterfactual): 1.0000
+  coverage (>= 1 valid counterfactual): 1.0000
+  search gave up (max_step reached): 0 points
+  average search steps per point: 5.1
+  search time per point: mean 0.219 s, median 0.188 s, max 0.740 s
+  approved candidates kept after filtering: 2643 of 2643 (100.0%)
+  average L1 distance (raw units): 272.8765   (median 272.0000)
+  average L2 distance (raw units): 120.4867   (median 121.3590)
+  average L1 distance (standardized free features): 30.0795
+  sparsity: average features changed 15.19 of 17 (strict: 15.19; tolerance 0.05 x training std)
+  share of counterfactuals changing each feature:
+    MSinceMostRecentTradeOpen                 93.0%
+    NumSatisfactoryTrades                     97.9%
+    NumTrades60Ever2DerogPubRec               71.8%
+    NumTrades90Ever2DerogPubRec               65.7%
+    PercentTradesNeverDelq                   100.0%
+    MaxDelq2PublicRecLast12M                  87.6%
+    MaxDelqEver                               87.9%
+    NumTotalTrades                            98.4%
+    NumTradesOpeninLast12M                    81.6%
+    PercentInstallTrades                      99.8%
+    NumInqLast6M                              84.1%
+    NumInqLast6Mexcl7days                     98.6%
+    NetFractionRevolvingBurden                99.3%
+    NumRevolvingTradesWBalance                90.2%
+    NumInstallTradesWBalance                  84.6%
+    NumBank2NatlTradesWHighUtilization        78.1%
+    PercentTradesWBalance                    100.0%
+  plausibility (all features inside training range): 0.0023
+    NumTrades60Ever2DerogPubRec              48 implausible values (training range 1 .. 20)
+    NumTrades90Ever2DerogPubRec              134 implausible values (training range 1 .. 20)
+    PercentTradesNeverDelq                   392 implausible values (training range 21 .. 101)
+    MaxDelq2PublicRecLast12M                 133 implausible values (training range 1 .. 10)
+    MaxDelqEver                              155 implausible values (training range 3 .. 9)
+    NumTotalTrades                           1 implausible values (training range 2 .. 105)
+    NumTradesOpeninLast12M                   14 implausible values (training range 1 .. 20)
+    PercentInstallTrades                     3 implausible values (training range 3 .. 94)
+    NumInqLast6M                             164 implausible values (training range 1 .. 67)
+    NumRevolvingTradesWBalance               6 implausible values (training range 1 .. 33)
+    NumInstallTradesWBalance                 33 implausible values (training range 2 .. 24)
+    NumBank2NatlTradesWHighUtilization       96 implausible values (training range 1 .. 19)
+    PercentTradesWBalance                    130 implausible values (training range 9 .. 101)
+  dependency score (the chosen dependency model, lower = fits better): mean 26.025, median 24.782
+  share passing the pass line 4.689: 0.0000
+
+TRAINING LOSS PER EPOCH (loss = -ELBO with reconstruction weight 1.2)
+  epoch   0  tau 1.000  loss 1270.4142  loglik -1057.0996  KL_z 1.8919  KL_s 0.0027
+  epoch   1  tau 0.999  loss 1179.7558  loglik -981.4579  KL_z 1.9866  KL_s 0.0196
+  epoch   2  tau 0.998  loss 937.8898  loglik -779.2099  KL_z 2.6410  KL_s 0.1969
+  epoch   3  tau 0.997  loss 666.4812  loglik -551.8840  KL_z 3.7300  KL_s 0.4903
+  epoch   4  tau 0.996  loss 488.9545  loglik -402.8591  KL_z 4.8676  KL_s 0.6560
+  loss went down: True
+
+TIME
+  classifier (split + 2 grid searches): 29.2 s
+  C-CHVAE training: 18.2 s
+  dependency model (stable_gat) + pass line: 726.4 s
+  counterfactual search, filter: 2342.9 s (per point: mean 5.459 s, median 5.552 s, max 7.110 s)
+  counterfactual search, rank: 94.8 s (per point: mean 0.219 s, median 0.188 s, max 0.740 s)
+
+MODEL AND TRAINING SETTINGS
+  z_dim 2, s_dim 3, y_dim 5 per feature (y total 85)
+  batch size 100, epochs 5, Adam learning rate 0.001
+  Gumbel-softmax temperature: tau = max(1 - 0.001 * epoch, 0.001); test time uses argmax
+  number of dense (linear) layers: 54 (encoder 36, decoder 18); all linear, no activation
+  each layer: name, input size -> units, parameters
+    enc_s                   20 ->   3     63
+    mean_enc_z0              7 ->   2     16
+    mean_enc_z1              7 ->   2     16
+    mean_enc_z2              7 ->   2     16
+    mean_enc_z3              7 ->   2     16
+    mean_enc_z4              7 ->   2     16
+    mean_enc_z5              7 ->   2     16
+    mean_enc_z6              7 ->   2     16
+    mean_enc_z7              7 ->   2     16
+    mean_enc_z8              7 ->   2     16
+    mean_enc_z9              7 ->   2     16
+    mean_enc_z10             7 ->   2     16
+    mean_enc_z11             7 ->   2     16
+    mean_enc_z12             7 ->   2     16
+    mean_enc_z13             7 ->   2     16
+    mean_enc_z14             7 ->   2     16
+    mean_enc_z15             7 ->   2     16
+    mean_enc_z16             7 ->   2     16
+    logvar_enc_z0            7 ->   2     16
+    logvar_enc_z1            7 ->   2     16
+    logvar_enc_z2            7 ->   2     16
+    logvar_enc_z3            7 ->   2     16
+    logvar_enc_z4            7 ->   2     16
+    logvar_enc_z5            7 ->   2     16
+    logvar_enc_z6            7 ->   2     16
+    logvar_enc_z7            7 ->   2     16
+    logvar_enc_z8            7 ->   2     16
+    logvar_enc_z9            7 ->   2     16
+    logvar_enc_z10           7 ->   2     16
+    logvar_enc_z11           7 ->   2     16
+    logvar_enc_z12           7 ->   2     16
+    logvar_enc_z13           7 ->   2     16
+    logvar_enc_z14           7 ->   2     16
+    logvar_enc_z15           7 ->   2     16
+    logvar_enc_z16           7 ->   2     16
+    mean_dec_z               3 ->   2      8
+    layer_h1_                2 ->  85    255
+    layer_h20                5 ->   1      6
+    layer_h21                5 ->   1      6
+    layer_h22                5 ->   1      6
+    layer_h23                5 ->   1      6
+    layer_h24                5 ->   1      6
+    layer_h25                5 ->   1      6
+    layer_h26                5 ->   1      6
+    layer_h27                5 ->   1      6
+    layer_h28                5 ->   1      6
+    layer_h29                5 ->   1      6
+    layer_h210               5 ->   1      6
+    layer_h211               5 ->   1      6
+    layer_h212               5 ->   1      6
+    layer_h213               5 ->   1      6
+    layer_h214               5 ->   1      6
+    layer_h215               5 ->   1      6
+    layer_h216               5 ->   1      6
+  total trainable parameters: 972
+
+PROJECT SIZE
+  .py files in code_tf2: 22 (13 code + 9 tests)
+    code : CCHVAE.py, DagGnn.py, Dagma.py, Decoder.py, Dependency.py, Encoder.py, Evaluation.py, Helpers.py, LaugelEtAl.py, Loglik.py, Sampling.py, make_figures.py, run_baseline.py
+    tests: test_cchvae.py, test_data.py, test_dependency.py, test_evaluation.py, test_helpers.py, test_loglik.py, test_metrics.py, test_model.py, test_sampling.py
+  .py files in the whole project (code + code_tf2, no .venv): 44
+  limit to compare with: 20
+
+counterfactuals saved to: results_final\heloc\counterfactuals_heloc_stable_gat_filter.csv, results_final\heloc\counterfactuals_heloc_stable_gat_rank.csv

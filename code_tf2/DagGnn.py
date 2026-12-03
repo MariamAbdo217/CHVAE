@@ -160,6 +160,18 @@ def parent_mask(B):
             assert M[i, j] == B[j, i]          # the easy bug to make: forgetting this transpose
     return M
 
+def edge_stability(X, allowed=None, n_boot=5, threshold=0.2, seed=0, log=print, **kwargs):
+    # Graph uncertainty (final delivery): learn the DAG-GNN graph n_boot times, each on a bootstrap resample of
+    # the rows, and return F[i, j] = share of the graphs that contain the arrow i -> j (0 = never, 1 = always).
+    # Used as soft parent weights for the GAT: parent_mask(F) instead of parent_mask(B).
+    rng = np.random.RandomState(seed)
+    F = np.zeros((X.shape[1], X.shape[1]))
+    for b in range(n_boot):
+        rows = rng.randint(0, X.shape[0], X.shape[0])           # bootstrap: draw rows with replacement
+        log(f'  bootstrap graph {b + 1}/{n_boot}')
+        A = learn_dag_gnn(X[rows], allowed=allowed, seed=seed + b, log=lambda *_: None, **kwargs)
+        F += binarize(A, threshold)
+    return F / n_boot
 
 def edge_list(B, names, A=None):
     out = []

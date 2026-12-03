@@ -1,0 +1,80 @@
+Person 3: the model rejects this application.
+To be approved, you could lower DebtRatio from 0.51 to 0.23; raise MonthlyIncome from 3,900 to 4,819; lower NumberOfOpenCreditLinesAndLoans from 8 to 4; raise NumberOfTime60-89DaysPastDueNotWorse from 0 to 2. This combination fits how these features usually go together (dependency score 3.42, pass line 3.98).
+Fixed features (age, NumberOfDependents) are never changed.
+
+Person 5: the model rejects this application.
+To be approved, you could raise RevolvingUtilizationOfUnsecuredLines from 0.75 to 1.00; raise DebtRatio from 0.18 to 0.29; raise MonthlyIncome from 3,000 to 3,264; lower NumberOfOpenCreditLinesAndLoans from 6 to 1; raise NumberOfTime60-89DaysPastDueNotWorse from 0 to 1. This combination fits how these features usually go together (dependency score 3.31, pass line 3.98).
+Fixed features (age, NumberOfDependents) are never changed.
+
+Person 6: the model rejects this application.
+To be approved, you could lower RevolvingUtilizationOfUnsecuredLines from 1.08 to 0.98; raise DebtRatio from 0.18 to 0.30; raise MonthlyIncome from 2,783 to 2,972; lower NumberOfOpenCreditLinesAndLoans from 4 to 2; raise NumberOfTime60-89DaysPastDueNotWorse from 0 to 1. This combination fits how these features usually go together (dependency score 2.92, pass line 3.98).
+Fixed features (age, NumberOfDependents) are never changed.
+
+Person 9: the model rejects this application.
+To be approved, you could raise RevolvingUtilizationOfUnsecuredLines from 1.00 to 1.08; lower DebtRatio from 0.23 to 0.12; lower MonthlyIncome from 2,000 to 1,873; raise NumberOfOpenCreditLinesAndLoans from 6 to 14; raise NumberOfTime60-89DaysPastDueNotWorse from 0 to 1. This combination fits how these features usually go together (dependency score 3.17, pass line 3.98).
+Fixed features (age, NumberOfDependents) are never changed.
+
+Person 10: the model rejects this application.
+To be approved, you could lower RevolvingUtilizationOfUnsecuredLines from 0.99 to 0.88; raise DebtRatio from 0.04 to 0.07; lower MonthlyIncome from 8,000 to 7,272; raise NumberOfOpenCreditLinesAndLoans from 4 to 8; raise NumberOfTime60-89DaysPastDueNotWorse from 0 to 1. This combination fits how these features usually go together (dependency score 3.57, pass line 3.98).
+Fixed features (age, NumberOfDependents) are never changed.
+
+Person 12: the model rejects this application.
+To be approved, you could raise RevolvingUtilizationOfUnsecuredLines from 0.98 to 1.22; lower DebtRatio from 0.51 to 0.30; raise MonthlyIncome from 3,324 to 3,786; raise NumberOfOpenCreditLinesAndLoans from 10 to 11; raise NumberRealEstateLoansOrLines from 1 to 2; raise NumberOfTime60-89DaysPastDueNotWorse from 0 to 1. This combination fits how these features usually go together (dependency score 3.91, pass line 3.98).
+Fixed features (age, NumberOfDependents) are never changed.
+
+Person 15: the model rejects this application.
+To be approved, you could raise RevolvingUtilizationOfUnsecuredLines from 0.96 to 1.32; lower DebtRatio from 0.62 to 0.29; lower MonthlyIncome from 6,304 to 5,333; raise NumberOfOpenCreditLinesAndLoans from 7 to 10; raise NumberOfTime60-89DaysPastDueNotWorse from 0 to 1. This combination fits how these features usually go together (dependency score 3.05, pass line 3.98).
+Fixed features (age, NumberOfDependents) are never changed.
+
+Person 16: the model rejects this application.
+To be approved, you could lower RevolvingUtilizationOfUnsecuredLines from 1.62 to 1.41; raise DebtRatio from 0.28 to 0.39; raise MonthlyIncome from 1,655 to 2,532; lower NumberOfOpenCreditLinesAndLoans from 2 to 1; raise NumberOfTime60-89DaysPastDueNotWorse from 0 to 1. This combination fits how these features usually go together (dependency score 3.83, pass line 3.98).
+Fixed features (age, NumberOfDependents) are never changed.
+
+Person 17: the model rejects this application.
+To be approved, you could raise RevolvingUtilizationOfUnsecuredLines from 1.00 to 1.60; raise NumberOfTime30-59DaysPastDueNotWorse from 1 to 2; lower DebtRatio from 0.80 to 0.17; lower MonthlyIncome from 2,524 to 2,230; lower NumberOfOpenCreditLinesAndLoans from 4 to 1; lower NumberRealEstateLoansOrLines from 2 to 0; raise NumberOfTime60-89DaysPastDueNotWorse from 0 to 1. This combination fits how these features usually go together (dependency score 3.97, pass line 3.98).
+Fixed features (age, NumberOfDependents) are never changed.
+
+Person 20: the model rejects this application.
+To be approved, you could raise RevolvingUtilizationOfUnsecuredLines from 0.41 to 0.75; lower DebtRatio from 0.37 to 0.33; lower MonthlyIncome from 6,166 to 5,100; lower NumberOfOpenCreditLinesAndLoans from 17 to 8; lower NumberRealEstateLoansOrLines from 1 to 0; raise NumberOfTime60-89DaysPastDueNotWorse from 0 to 2. This combination fits how these features usually go together (dependency score 3.83, pass line 3.98).
+Fixed features (age, NumberOfDependents) are never changed.
+
+Person 22: the model rejects this application.
+To be approved, you could lower RevolvingUtilizationOfUnsecuredLines from 1.58 to 0.95; raise DebtRatio from 0.30 to 0.48; raise MonthlyIncome from 2,585 to 3,358; lower NumberOfOpenCreditLinesAndLoans from 9 to 7; lower NumberRealEstateLoansOrLines from 1 to 0; raise NumberOfTime60-89DaysPastDueNotWorse from 0 to 1. This combination fits how these features usually go together (dependency score 3.96, pass line 3.98).
+Fixed features (age, NumberOfDependents) are never changed.
+
+Person 25: the model rejects this application.
+To be approved, you could raise RevolvingUtilizationOfUnsecuredLines from 0.99 to 1.07; raise DebtRatio from 0.04 to 0.35; lower MonthlyIncome from 3,200 to 3,157; raise NumberOfTime60-89DaysPastDueNotWorse from 0 to 1. This combination fits how these features usually go together (dependency score 2.89, pass line 3.98).
+Fixed features (age, NumberOfDependents) are never changed.
+
+Person 26: the model rejects this application.
+To be approved, you could raise RevolvingUtilizationOfUnsecuredLines from 0.42 to 1.84; raise DebtRatio from 0.12 to 0.43; lower MonthlyIncome from 3,750 to 2,344; lower NumberOfOpenCreditLinesAndLoans from 8 to 2; raise NumberOfTime60-89DaysPastDueNotWorse from 0 to 1. This combination fits how these features usually go together (dependency score 3.83, pass line 3.98).
+Fixed features (age, NumberOfDependents) are never changed.
+
+Person 27: the model rejects this application.
+To be approved, you could raise RevolvingUtilizationOfUnsecuredLines from 0.96 to 1.57; raise NumberOfTime30-59DaysPastDueNotWorse from 1 to 3; lower DebtRatio from 0.41 to 0.00; raise MonthlyIncome from 5,613 to 7,935; lower NumberOfOpenCreditLinesAndLoans from 5 to 0; lower NumberRealEstateLoansOrLines from 1 to 0; raise NumberOfTime60-89DaysPastDueNotWorse from 0 to 1. This combination fits how these features usually go together (dependency score 3.74, pass line 3.98).
+Fixed features (age, NumberOfDependents) are never changed.
+
+Person 30: the model rejects this application.
+To be approved, you could raise RevolvingUtilizationOfUnsecuredLines from 0.96 to 1.55; raise DebtRatio from 0.11 to 0.63; raise MonthlyIncome from 2,500 to 3,574; raise NumberOfOpenCreditLinesAndLoans from 2 to 3; raise NumberOfTime60-89DaysPastDueNotWorse from 0 to 1. This combination fits how these features usually go together (dependency score 3.67, pass line 3.98).
+Fixed features (age, NumberOfDependents) are never changed.
+
+Person 31: the model rejects this application.
+To be approved, you could lower RevolvingUtilizationOfUnsecuredLines from 1.00 to 0.93; lower DebtRatio from 0.83 to 0.20; raise MonthlyIncome from 1,500 to 2,343; raise NumberOfOpenCreditLinesAndLoans from 4 to 7; lower NumberRealEstateLoansOrLines from 1 to 0; raise NumberOfTime60-89DaysPastDueNotWorse from 0 to 2. This combination fits how these features usually go together (dependency score 3.97, pass line 3.98).
+Fixed features (age, NumberOfDependents) are never changed.
+
+Person 32: the model rejects this application.
+To be approved, you could raise RevolvingUtilizationOfUnsecuredLines from 0.83 to 1.19; raise DebtRatio from 0.16 to 0.17; lower MonthlyIncome from 3,000 to 2,751; lower NumberOfOpenCreditLinesAndLoans from 9 to 4; raise NumberOfTime60-89DaysPastDueNotWorse from 1 to 2. This combination fits how these features usually go together (dependency score 3.49, pass line 3.98).
+Fixed features (age, NumberOfDependents) are never changed.
+
+Person 37: the model rejects this application.
+To be approved, you could raise RevolvingUtilizationOfUnsecuredLines from 0.61 to 1.05; lower DebtRatio from 1.04 to 0.54; lower MonthlyIncome from 4,345 to 3,294; lower NumberOfOpenCreditLinesAndLoans from 7 to 5; raise NumberOfTimes90DaysLate from 0 to 1; raise NumberOfTime60-89DaysPastDueNotWorse from 0 to 1. This combination fits how these features usually go together (dependency score 3.76, pass line 3.98).
+Fixed features (age, NumberOfDependents) are never changed.
+
+Person 41: the model rejects this application.
+To be approved, you could raise RevolvingUtilizationOfUnsecuredLines from 0.77 to 0.89; lower DebtRatio from 1.43 to 0.17; lower MonthlyIncome from 3,050 to 3,008; raise NumberOfTime60-89DaysPastDueNotWorse from 1 to 2. This combination fits how these features usually go together (dependency score 3.87, pass line 3.98).
+Fixed features (age, NumberOfDependents) are never changed.
+
+Person 43: the model rejects this application.
+To be approved, you could lower RevolvingUtilizationOfUnsecuredLines from 1.00 to 0.81; lower DebtRatio from 1.42 to 0.01; raise MonthlyIncome from 8,050 to 12,781; lower NumberOfOpenCreditLinesAndLoans from 17 to 8; lower NumberRealEstateLoansOrLines from 7 to 0; raise NumberOfTime60-89DaysPastDueNotWorse from 0 to 2. This combination fits how these features usually go together (dependency score 3.94, pass line 3.98).
+Fixed features (age, NumberOfDependents) are never changed.
+

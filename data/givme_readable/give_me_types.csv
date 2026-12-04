@@ -1,0 +1,9 @@
+name,type,dim,nclass
+RevolvingUtilizationOfUnsecuredLines,pos,1,
+NumberOfTime30-59DaysPastDueNotWorse,count,1,
+DebtRatio,pos,1,
+MonthlyIncome,pos,1,
+NumberOfOpenCreditLinesAndLoans,count,1,
+NumberOfTimes90DaysLate,count,1,
+NumberRealEstateLoansOrLines,count,1,
+NumberOfTime60-89DaysPastDueNotWorse,count,1,

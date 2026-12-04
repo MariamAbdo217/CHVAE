@@ -1,0 +1,11 @@
+,age,monthly_income,num_dependents,open_credit_lines,debt_ratio,revolving_utilization,times_late_30_59,times_late_60_89,times_late_90,real_estate_loans
+age,0,1,1,1,0,0,0,0,0,0
+monthly_income,0,0,0,1,1,0,0,0,0,1
+num_dependents,0,0,0,0,1,0,0,0,0,0
+open_credit_lines,0,0,0,0,0,1,0,0,0,0
+debt_ratio,0,0,0,0,0,1,0,0,0,0
+revolving_utilization,0,0,0,0,0,0,1,0,1,0
+times_late_30_59,0,0,0,0,0,0,0,1,0,0
+times_late_60_89,0,0,0,0,0,0,0,0,1,0
+times_late_90,0,0,0,0,0,0,0,0,0,0
+real_estate_loans,0,0,0,0,0,0,0,0,0,0

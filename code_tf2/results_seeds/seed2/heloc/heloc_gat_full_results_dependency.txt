@@ -1,0 +1,437 @@
+C-CHVAE (TF2 port) on FICO HELOC: baseline, filter, rank, action, topk, diverse
+============================================================
+command options: {'data_dir': None, 'epochs': 50, 'test_size': 0.1, 'batch_size': 100, 'z_dim': 2, 's_dim': 3, 'y_dim': 5, 'learning_rate': 0.001, 'k': 1, 'degree_active': 1, 'search_samples': 1000, 'step_size': 0.5, 'max_step': 100, 'normalization': 0, 'seed': 2, 'out_dir': 'results_seeds\\seed2\\heloc', 'sparsity_tol': 0.05, 'methods': 'baseline,filter,rank,action,topk,diverse', 'k_div': 3, 'div_weight': 1.0, 'clf': 'lr', 'n_boot': 5, 'save_models': 1, 'dep_quantile': 0.95, 'dep_weight': 1.0, 'val_share': 0.1, 'data': 'heloc', 'syn_csv': '../data/synthetic_data/synthetic_credit_realistic.csv', 'dep_model': 'gat_full', 'daggnn_threshold': 0.2, 'gat_agg': 'max'}
+
+DATA AND CLASSIFIER
+  train rows 7461, test rows 830 (test_size 0.1)
+  logistic regression: C = 0.01, test accuracy 0.7096
+  test points predicted 1 (need a counterfactual): 428
+
+DEPENDENCY MODEL: gat_full (GAT on the fully connected graph, 323 arrows)
+  score of a person = max over features of |x - GAT guess| / sigma
+  features never scored (no parents): none
+  learned on 6715 training rows; pass line set on 746 held-out training rows (95% of them pass): 4.442
+  time to build the dependency model and pass line: 17.49 s
+  for reference, the ORIGINAL rejected people: mean dependency score 2.493, 90.0% pass the line
+  NOTE: the dependency score uses the same model that filter/rank use, so it favours them by construction
+
+COMPARISON (valid first counterfactuals)
+  metric                                          baseline      filter        rank      action        topk     diverse
+  validity (all points)                             1.0000      0.7196      1.0000      0.8061      0.7780      0.7780
+  coverage                                          1.0000      0.7196      1.0000      0.8061      0.7780      0.7780
+  search gave up (points)                                0         120           0          83          95          95
+  L1 distance, standardized (lower better)         11.4268     13.2462     13.3433     11.6198     10.9408     10.9408
+  L1 distance, raw units                              90.3        93.6        97.9        84.9        84.0        84.0
+  L2 distance, raw units                              39.2        39.2        41.1        36.5        37.0        37.0
+  features changed of 17 (lower = sparser)           12.96       13.79       13.51       12.30       11.95       11.95
+  plausibility (all in training range)              0.2103      0.4026      0.3645      0.4580      0.5405      0.5405
+  dependency score (lower better)                   13.173       3.622       6.539       3.597       3.542       3.542
+  share passing dependency line                     0.0584      1.0000      0.4346      1.0000      1.0000      1.0000
+  CROSS-JUDGE: share passing the linear line        0.1192      0.6623      0.4019      0.6551      0.7538      0.7538
+  ACTIONABILITY: lowers a past-history feature      0.7150      0.6104      0.6379      0.0000      0.0000      0.0000
+  effort (weighted standardized L1)                15.5997     18.9503     18.9044     16.4130     15.0008     15.0008
+  DIVERSITY (k>1): all k valid                           -           -           -           -      0.7780      0.7780
+  mean pairwise distance of the k                        -           -           -           -      9.3470     11.6634
+  different sets of changed features (of k)              -           -           -           -        2.95        2.97
+  share of all k passing dependency line                 -           -           -           -      1.0000      1.0000
+  search steps per point                               2.0        30.3         2.0        21.6        23.8        23.8
+  search time per point (s)                          0.025       0.753       0.049       0.536       0.588       0.595
+  approved candidates kept                          100.0%        0.1%      100.0%        0.5%        0.2%        0.2%
+
+COUNTERFACTUAL RESULTS: baseline
+  validity (all 428 points, missing = invalid): 1.0000
+  validity (only the 428 points that got a counterfactual): 1.0000
+  coverage (>= 1 valid counterfactual): 1.0000
+  search gave up (max_step reached): 0 points
+  average search steps per point: 2.0
+  search time per point: mean 0.025 s, median 0.025 s, max 0.061 s
+  approved candidates kept after filtering: 201220 of 201220 (100.0%)
+  average L1 distance (raw units): 90.3294   (median 86.0000)
+  average L2 distance (raw units): 39.1742   (median 36.5376)
+  average L1 distance (standardized free features): 11.4268
+  sparsity: average features changed 12.96 of 17 (strict: 12.96; tolerance 0.05 x training std)
+  share of counterfactuals changing each feature:
+    MSinceMostRecentTradeOpen                 93.0%
+    NumSatisfactoryTrades                     93.7%
+    NumTrades60Ever2DerogPubRec               47.4%
+    NumTrades90Ever2DerogPubRec               32.5%
+    PercentTradesNeverDelq                    94.9%
+    MaxDelq2PublicRecLast12M                  62.6%
+    MaxDelqEver                               65.0%
+    NumTotalTrades                            96.0%
+    NumTradesOpeninLast12M                    65.9%
+    PercentInstallTrades                      96.3%
+    NumInqLast6M                              77.8%
+    NumInqLast6Mexcl7days                     69.6%
+    NetFractionRevolvingBurden                97.7%
+    NumRevolvingTradesWBalance                82.0%
+    NumInstallTradesWBalance                  57.0%
+    NumBank2NatlTradesWHighUtilization        67.8%
+    PercentTradesWBalance                     97.4%
+  plausibility (all features inside training range): 0.2103
+    NumTrades60Ever2DerogPubRec              34 implausible values (training range 1 .. 20)
+    NumTrades90Ever2DerogPubRec              40 implausible values (training range 1 .. 20)
+    PercentTradesNeverDelq                   179 implausible values (training range 21 .. 101)
+    MaxDelq2PublicRecLast12M                 11 implausible values (training range 1 .. 10)
+    MaxDelqEver                              35 implausible values (training range 3 .. 9)
+    NumTradesOpeninLast12M                   19 implausible values (training range 1 .. 20)
+    NumInqLast6M                             121 implausible values (training range 1 .. 67)
+    NumInqLast6Mexcl7days                    5 implausible values (training range 1 .. 67)
+    NumRevolvingTradesWBalance               2 implausible values (training range 1 .. 33)
+    NumInstallTradesWBalance                 18 implausible values (training range 2 .. 24)
+    NumBank2NatlTradesWHighUtilization       65 implausible values (training range 1 .. 19)
+    PercentTradesWBalance                    5 implausible values (training range 9 .. 101)
+  dependency score (the chosen dependency model, lower = fits better): mean 13.173, median 12.481
+  share passing the pass line 4.442: 0.0584
+
+COUNTERFACTUAL RESULTS: filter
+  validity (all 428 points, missing = invalid): 0.7196
+  validity (only the 308 points that got a counterfactual): 1.0000
+  coverage (>= 1 valid counterfactual): 0.7196
+  search gave up (max_step reached): 120 points
+  average search steps per point: 30.3
+  search time per point: mean 0.753 s, median 0.063 s, max 2.982 s
+  approved candidates kept after filtering: 6992 of 5133396 (0.1%)
+  average L1 distance (raw units): 93.6169   (median 89.0000)
+  average L2 distance (raw units): 39.2012   (median 37.1548)
+  average L1 distance (standardized free features): 13.2462
+  sparsity: average features changed 13.79 of 17 (strict: 13.79; tolerance 0.05 x training std)
+  share of counterfactuals changing each feature:
+    MSinceMostRecentTradeOpen                 90.6%
+    NumSatisfactoryTrades                     97.1%
+    NumTrades60Ever2DerogPubRec               57.5%
+    NumTrades90Ever2DerogPubRec               42.2%
+    PercentTradesNeverDelq                    92.9%
+    MaxDelq2PublicRecLast12M                  80.2%
+    MaxDelqEver                               81.2%
+    NumTotalTrades                            96.4%
+    NumTradesOpeninLast12M                    73.4%
+    PercentInstallTrades                      97.4%
+    NumInqLast6M                              72.4%
+    NumInqLast6Mexcl7days                     72.1%
+    NetFractionRevolvingBurden                98.7%
+    NumRevolvingTradesWBalance                82.8%
+    NumInstallTradesWBalance                  73.7%
+    NumBank2NatlTradesWHighUtilization        73.1%
+    PercentTradesWBalance                     97.4%
+  plausibility (all features inside training range): 0.4026
+    NumTrades60Ever2DerogPubRec              1 implausible values (training range 1 .. 20)
+    NumTrades90Ever2DerogPubRec              1 implausible values (training range 1 .. 20)
+    PercentTradesNeverDelq                   90 implausible values (training range 21 .. 101)
+    MaxDelq2PublicRecLast12M                 52 implausible values (training range 1 .. 10)
+    MaxDelqEver                              63 implausible values (training range 3 .. 9)
+    NumInqLast6M                             16 implausible values (training range 1 .. 67)
+    NumInqLast6Mexcl7days                    18 implausible values (training range 1 .. 67)
+    NumInstallTradesWBalance                 20 implausible values (training range 2 .. 24)
+    NumBank2NatlTradesWHighUtilization       40 implausible values (training range 1 .. 19)
+    PercentTradesWBalance                    2 implausible values (training range 9 .. 101)
+  dependency score (the chosen dependency model, lower = fits better): mean 3.622, median 3.814
+  share passing the pass line 4.442: 1.0000
+
+COUNTERFACTUAL RESULTS: rank
+  validity (all 428 points, missing = invalid): 1.0000
+  validity (only the 428 points that got a counterfactual): 1.0000
+  coverage (>= 1 valid counterfactual): 1.0000
+  search gave up (max_step reached): 0 points
+  average search steps per point: 2.0
+  search time per point: mean 0.049 s, median 0.048 s, max 0.075 s
+  approved candidates kept after filtering: 201220 of 201220 (100.0%)
+  average L1 distance (raw units): 97.8925   (median 92.0000)
+  average L2 distance (raw units): 41.1165   (median 38.5810)
+  average L1 distance (standardized free features): 13.3433
+  sparsity: average features changed 13.51 of 17 (strict: 13.51; tolerance 0.05 x training std)
+  share of counterfactuals changing each feature:
+    MSinceMostRecentTradeOpen                 92.1%
+    NumSatisfactoryTrades                     94.6%
+    NumTrades60Ever2DerogPubRec               53.5%
+    NumTrades90Ever2DerogPubRec               38.6%
+    PercentTradesNeverDelq                    97.0%
+    MaxDelq2PublicRecLast12M                  84.1%
+    MaxDelqEver                               72.0%
+    NumTotalTrades                            94.4%
+    NumTradesOpeninLast12M                    71.3%
+    PercentInstallTrades                      95.6%
+    NumInqLast6M                              72.0%
+    NumInqLast6Mexcl7days                     70.6%
+    NetFractionRevolvingBurden                98.4%
+    NumRevolvingTradesWBalance                81.3%
+    NumInstallTradesWBalance                  67.1%
+    NumBank2NatlTradesWHighUtilization        71.7%
+    PercentTradesWBalance                     97.4%
+  plausibility (all features inside training range): 0.3645
+    MSinceMostRecentTradeOpen                1 implausible values (training range 1 .. 107)
+    NumTrades60Ever2DerogPubRec              17 implausible values (training range 1 .. 20)
+    NumTrades90Ever2DerogPubRec              18 implausible values (training range 1 .. 20)
+    PercentTradesNeverDelq                   141 implausible values (training range 21 .. 101)
+    MaxDelq2PublicRecLast12M                 62 implausible values (training range 1 .. 10)
+    MaxDelqEver                              62 implausible values (training range 3 .. 9)
+    NumTradesOpeninLast12M                   2 implausible values (training range 1 .. 20)
+    NumInqLast6M                             35 implausible values (training range 1 .. 67)
+    NumInqLast6Mexcl7days                    12 implausible values (training range 1 .. 67)
+    NumRevolvingTradesWBalance               4 implausible values (training range 1 .. 33)
+    NumInstallTradesWBalance                 24 implausible values (training range 2 .. 24)
+    NumBank2NatlTradesWHighUtilization       65 implausible values (training range 1 .. 19)
+    PercentTradesWBalance                    7 implausible values (training range 9 .. 101)
+  dependency score (the chosen dependency model, lower = fits better): mean 6.539, median 4.915
+  share passing the pass line 4.442: 0.4346
+
+COUNTERFACTUAL RESULTS: action
+  validity (all 428 points, missing = invalid): 0.8061
+  validity (only the 345 points that got a counterfactual): 1.0000
+  coverage (>= 1 valid counterfactual): 0.8061
+  search gave up (max_step reached): 83 points
+  average search steps per point: 21.6
+  search time per point: mean 0.536 s, median 0.056 s, max 2.701 s
+  approved candidates kept after filtering: 16598 of 3639691 (0.5%)
+  average L1 distance (raw units): 84.8841   (median 79.0000)
+  average L2 distance (raw units): 36.5149   (median 34.6554)
+  average L1 distance (standardized free features): 11.6198
+  sparsity: average features changed 12.30 of 17 (strict: 12.30; tolerance 0.05 x training std)
+  share of counterfactuals changing each feature:
+    MSinceMostRecentTradeOpen                 95.1%
+    NumSatisfactoryTrades                     62.0%
+    NumTrades60Ever2DerogPubRec               25.8%
+    NumTrades90Ever2DerogPubRec               19.1%
+    PercentTradesNeverDelq                    95.7%
+    MaxDelq2PublicRecLast12M                  73.6%
+    MaxDelqEver                               62.3%
+    NumTotalTrades                            53.6%
+    NumTradesOpeninLast12M                    78.6%
+    PercentInstallTrades                      96.2%
+    NumInqLast6M                              73.3%
+    NumInqLast6Mexcl7days                     73.6%
+    NetFractionRevolvingBurden                98.0%
+    NumRevolvingTradesWBalance                86.4%
+    NumInstallTradesWBalance                  65.2%
+    NumBank2NatlTradesWHighUtilization        72.5%
+    PercentTradesWBalance                     99.1%
+  plausibility (all features inside training range): 0.4580
+    PercentTradesNeverDelq                   100 implausible values (training range 21 .. 101)
+    MaxDelq2PublicRecLast12M                 44 implausible values (training range 1 .. 10)
+    MaxDelqEver                              42 implausible values (training range 3 .. 9)
+    NumInqLast6M                             19 implausible values (training range 1 .. 67)
+    NumInqLast6Mexcl7days                    21 implausible values (training range 1 .. 67)
+    NumInstallTradesWBalance                 16 implausible values (training range 2 .. 24)
+    NumBank2NatlTradesWHighUtilization       44 implausible values (training range 1 .. 19)
+    PercentTradesWBalance                    1 implausible values (training range 9 .. 101)
+  dependency score (the chosen dependency model, lower = fits better): mean 3.597, median 3.766
+  share passing the pass line 4.442: 1.0000
+
+COUNTERFACTUAL RESULTS: topk
+  validity (all 428 points, missing = invalid): 0.7780
+  validity (only the 333 points that got a counterfactual): 1.0000
+  coverage (>= 1 valid counterfactual): 0.7780
+  search gave up (max_step reached): 95 points
+  average search steps per point: 23.8
+  search time per point: mean 0.588 s, median 0.032 s, max 2.805 s
+  approved candidates kept after filtering: 8906 of 4031072 (0.2%)
+  average L1 distance (raw units): 83.9820   (median 77.0000)
+  average L2 distance (raw units): 37.0406   (median 34.8569)
+  average L1 distance (standardized free features): 10.9408
+  sparsity: average features changed 11.95 of 17 (strict: 11.95; tolerance 0.05 x training std)
+  share of counterfactuals changing each feature:
+    MSinceMostRecentTradeOpen                 91.6%
+    NumSatisfactoryTrades                     60.4%
+    NumTrades60Ever2DerogPubRec               27.3%
+    NumTrades90Ever2DerogPubRec               15.0%
+    PercentTradesNeverDelq                    91.6%
+    MaxDelq2PublicRecLast12M                  69.7%
+    MaxDelqEver                               54.1%
+    NumTotalTrades                            52.0%
+    NumTradesOpeninLast12M                    75.1%
+    PercentInstallTrades                      97.9%
+    NumInqLast6M                              71.2%
+    NumInqLast6Mexcl7days                     76.6%
+    NetFractionRevolvingBurden                98.2%
+    NumRevolvingTradesWBalance                83.5%
+    NumInstallTradesWBalance                  62.8%
+    NumBank2NatlTradesWHighUtilization        71.2%
+    PercentTradesWBalance                     96.7%
+  plausibility (all features inside training range): 0.5405
+    PercentTradesNeverDelq                   75 implausible values (training range 21 .. 101)
+    MaxDelq2PublicRecLast12M                 28 implausible values (training range 1 .. 10)
+    MaxDelqEver                              25 implausible values (training range 3 .. 9)
+    NumInqLast6M                             22 implausible values (training range 1 .. 67)
+    NumInqLast6Mexcl7days                    24 implausible values (training range 1 .. 67)
+    NumInstallTradesWBalance                 10 implausible values (training range 2 .. 24)
+    NumBank2NatlTradesWHighUtilization       33 implausible values (training range 1 .. 19)
+    PercentTradesWBalance                    2 implausible values (training range 9 .. 101)
+  dependency score (the chosen dependency model, lower = fits better): mean 3.542, median 3.710
+  share passing the pass line 4.442: 1.0000
+
+COUNTERFACTUAL RESULTS: diverse
+  validity (all 428 points, missing = invalid): 0.7780
+  validity (only the 333 points that got a counterfactual): 1.0000
+  coverage (>= 1 valid counterfactual): 0.7780
+  search gave up (max_step reached): 95 points
+  average search steps per point: 23.8
+  search time per point: mean 0.595 s, median 0.032 s, max 2.904 s
+  approved candidates kept after filtering: 8906 of 4031072 (0.2%)
+  average L1 distance (raw units): 83.9820   (median 77.0000)
+  average L2 distance (raw units): 37.0406   (median 34.8569)
+  average L1 distance (standardized free features): 10.9408
+  sparsity: average features changed 11.95 of 17 (strict: 11.95; tolerance 0.05 x training std)
+  share of counterfactuals changing each feature:
+    MSinceMostRecentTradeOpen                 91.6%
+    NumSatisfactoryTrades                     60.4%
+    NumTrades60Ever2DerogPubRec               27.3%
+    NumTrades90Ever2DerogPubRec               15.0%
+    PercentTradesNeverDelq                    91.6%
+    MaxDelq2PublicRecLast12M                  69.7%
+    MaxDelqEver                               54.1%
+    NumTotalTrades                            52.0%
+    NumTradesOpeninLast12M                    75.1%
+    PercentInstallTrades                      97.9%
+    NumInqLast6M                              71.2%
+    NumInqLast6Mexcl7days                     76.6%
+    NetFractionRevolvingBurden                98.2%
+    NumRevolvingTradesWBalance                83.5%
+    NumInstallTradesWBalance                  62.8%
+    NumBank2NatlTradesWHighUtilization        71.2%
+    PercentTradesWBalance                     96.7%
+  plausibility (all features inside training range): 0.5405
+    PercentTradesNeverDelq                   75 implausible values (training range 21 .. 101)
+    MaxDelq2PublicRecLast12M                 28 implausible values (training range 1 .. 10)
+    MaxDelqEver                              25 implausible values (training range 3 .. 9)
+    NumInqLast6M                             22 implausible values (training range 1 .. 67)
+    NumInqLast6Mexcl7days                    24 implausible values (training range 1 .. 67)
+    NumInstallTradesWBalance                 10 implausible values (training range 2 .. 24)
+    NumBank2NatlTradesWHighUtilization       33 implausible values (training range 1 .. 19)
+    PercentTradesWBalance                    2 implausible values (training range 9 .. 101)
+  dependency score (the chosen dependency model, lower = fits better): mean 3.542, median 3.710
+  share passing the pass line 4.442: 1.0000
+
+TRAINING LOSS PER EPOCH (loss = -ELBO with reconstruction weight 1.2)
+  epoch   0  tau 1.000  loss 1270.0191  loglik -1056.7644  KL_z 1.8972  KL_s 0.0046
+  epoch   1  tau 0.999  loss 1178.9727  loglik -980.7641  KL_z 2.0287  KL_s 0.0271
+  epoch   2  tau 0.998  loss 936.1233  loglik -777.5316  KL_z 2.7897  KL_s 0.2956
+  epoch   3  tau 0.997  loss 666.5107  loglik -551.6288  KL_z 3.9877  KL_s 0.5684
+  epoch   4  tau 0.996  loss 490.1070  loglik -403.5577  KL_z 5.1576  KL_s 0.6801
+  epoch   5  tau 0.995  loss 379.4054  loglik -310.4051  KL_z 6.1757  KL_s 0.7435
+  epoch   6  tau 0.994  loss 303.0632  loglik -245.9979  KL_z 7.0828  KL_s 0.7829
+  epoch   7  tau 0.993  loss 249.6042  loglik -200.8033  KL_z 7.8344  KL_s 0.8057
+  epoch   8  tau 0.992  loss 210.3518  loglik -167.5222  KL_z 8.4993  KL_s 0.8259
+  epoch   9  tau 0.991  loss 181.9150  loglik -143.4093  KL_z 8.9866  KL_s 0.8371
+  epoch  10  tau 0.990  loss 160.6272  loglik -125.3848  KL_z 9.3172  KL_s 0.8482
+  epoch  11  tau 0.989  loss 145.3392  loglik -112.4870  KL_z 9.5004  KL_s 0.8545
+  epoch  12  tau 0.988  loss 133.4781  loglik -102.5629  KL_z 9.5448  KL_s 0.8578
+  epoch  13  tau 0.987  loss 124.5048  loglik -95.1491  KL_z 9.4647  KL_s 0.8613
+  epoch  14  tau 0.986  loss 117.2754  loglik -89.2540  KL_z 9.3092  KL_s 0.8614
+  epoch  15  tau 0.985  loss 111.7903  loglik -84.8749  KL_z 9.0754  KL_s 0.8650
+  epoch  16  tau 0.984  loss 107.1983  loglik -81.3216  KL_z 8.7460  KL_s 0.8664
+  epoch  17  tau 0.983  loss 103.4225  loglik -78.4434  KL_z 8.4224  KL_s 0.8679
+  epoch  18  tau 0.982  loss 100.2698  loglik -76.0709  KL_z 8.1194  KL_s 0.8653
+  epoch  19  tau 0.981  loss 97.5884  loglik -74.1065  KL_z 7.7977  KL_s 0.8629
+  epoch  20  tau 0.980  loss 95.3103  loglik -72.4274  KL_z 7.5351  KL_s 0.8623
+  epoch  21  tau 0.979  loss 93.3810  loglik -71.0370  KL_z 7.2788  KL_s 0.8577
+  epoch  22  tau 0.978  loss 91.8703  loglik -69.9811  KL_z 7.0379  KL_s 0.8552
+  epoch  23  tau 0.977  loss 90.3918  loglik -68.9339  KL_z 6.8232  KL_s 0.8480
+  epoch  24  tau 0.976  loss 89.2338  loglik -68.1345  KL_z 6.6313  KL_s 0.8411
+  epoch  25  tau 0.975  loss 88.0541  loglik -67.3149  KL_z 6.4377  KL_s 0.8386
+  epoch  26  tau 0.974  loss 87.0293  loglik -66.6012  KL_z 6.2768  KL_s 0.8310
+  epoch  27  tau 0.973  loss 85.9881  loglik -65.8508  KL_z 6.1417  KL_s 0.8254
+  epoch  28  tau 0.972  loss 85.2391  loglik -65.3360  KL_z 6.0167  KL_s 0.8193
+  epoch  29  tau 0.971  loss 84.4564  loglik -64.7592  KL_z 5.9326  KL_s 0.8128
+  epoch  30  tau 0.970  loss 83.8399  loglik -64.3302  KL_z 5.8327  KL_s 0.8110
+  epoch  31  tau 0.969  loss 83.2512  loglik -63.9103  KL_z 5.7523  KL_s 0.8065
+  epoch  32  tau 0.968  loss 82.6647  loglik -63.4874  KL_z 5.6784  KL_s 0.8014
+  epoch  33  tau 0.967  loss 82.2481  loglik -63.2003  KL_z 5.6066  KL_s 0.8012
+  epoch  34  tau 0.966  loss 81.7935  loglik -62.8899  KL_z 5.5265  KL_s 0.7992
+  epoch  35  tau 0.965  loss 81.5080  loglik -62.7251  KL_z 5.4404  KL_s 0.7975
+  epoch  36  tau 0.964  loss 81.0683  loglik -62.4119  KL_z 5.3769  KL_s 0.7972
+  epoch  37  tau 0.963  loss 80.7741  loglik -62.2278  KL_z 5.3056  KL_s 0.7951
+  epoch  38  tau 0.962  loss 80.4363  loglik -62.0080  KL_z 5.2291  KL_s 0.7976
+  epoch  39  tau 0.961  loss 80.2172  loglik -61.8864  KL_z 5.1597  KL_s 0.7938
+  epoch  40  tau 0.960  loss 79.9651  loglik -61.7290  KL_z 5.0950  KL_s 0.7953
+  epoch  41  tau 0.959  loss 79.6744  loglik -61.5371  KL_z 5.0357  KL_s 0.7941
+  epoch  42  tau 0.958  loss 79.3933  loglik -61.3733  KL_z 4.9500  KL_s 0.7954
+  epoch  43  tau 0.957  loss 79.1999  loglik -61.2721  KL_z 4.8768  KL_s 0.7967
+  epoch  44  tau 0.956  loss 78.9331  loglik -61.1069  KL_z 4.8098  KL_s 0.7950
+  epoch  45  tau 0.955  loss 78.6907  loglik -60.9664  KL_z 4.7354  KL_s 0.7956
+  epoch  46  tau 0.954  loss 78.5132  loglik -60.8867  KL_z 4.6571  KL_s 0.7921
+  epoch  47  tau 0.953  loss 78.2987  loglik -60.7684  KL_z 4.5844  KL_s 0.7923
+  epoch  48  tau 0.952  loss 78.0754  loglik -60.6482  KL_z 4.5040  KL_s 0.7935
+  epoch  49  tau 0.951  loss 77.8621  loglik -60.5209  KL_z 4.4446  KL_s 0.7924
+  loss went down: True
+
+TIME
+  classifier (split + 2 grid searches): 22.6 s
+  C-CHVAE training: 22.9 s
+  dependency model (gat_full) + pass line: 17.5 s
+  counterfactual search, baseline: 11.1 s (per point: mean 0.025 s, median 0.025 s, max 0.061 s)
+  counterfactual search, filter: 322.6 s (per point: mean 0.753 s, median 0.063 s, max 2.982 s)
+  counterfactual search, rank: 21.0 s (per point: mean 0.049 s, median 0.048 s, max 0.075 s)
+  counterfactual search, action: 229.6 s (per point: mean 0.536 s, median 0.056 s, max 2.701 s)
+  counterfactual search, topk: 254.6 s (per point: mean 0.588 s, median 0.032 s, max 2.805 s)
+  counterfactual search, diverse: 257.6 s (per point: mean 0.595 s, median 0.032 s, max 2.904 s)
+
+MODEL AND TRAINING SETTINGS
+  z_dim 2, s_dim 3, y_dim 5 per feature (y total 85)
+  batch size 100, epochs 50, Adam learning rate 0.001
+  Gumbel-softmax temperature: tau = max(1 - 0.001 * epoch, 0.001); test time uses argmax
+  number of dense (linear) layers: 54 (encoder 36, decoder 18); all linear, no activation
+  each layer: name, input size -> units, parameters
+    enc_s                   20 ->   3     63
+    mean_enc_z0              7 ->   2     16
+    mean_enc_z1              7 ->   2     16
+    mean_enc_z2              7 ->   2     16
+    mean_enc_z3              7 ->   2     16
+    mean_enc_z4              7 ->   2     16
+    mean_enc_z5              7 ->   2     16
+    mean_enc_z6              7 ->   2     16
+    mean_enc_z7              7 ->   2     16
+    mean_enc_z8              7 ->   2     16
+    mean_enc_z9              7 ->   2     16
+    mean_enc_z10             7 ->   2     16
+    mean_enc_z11             7 ->   2     16
+    mean_enc_z12             7 ->   2     16
+    mean_enc_z13             7 ->   2     16
+    mean_enc_z14             7 ->   2     16
+    mean_enc_z15             7 ->   2     16
+    mean_enc_z16             7 ->   2     16
+    logvar_enc_z0            7 ->   2     16
+    logvar_enc_z1            7 ->   2     16
+    logvar_enc_z2            7 ->   2     16
+    logvar_enc_z3            7 ->   2     16
+    logvar_enc_z4            7 ->   2     16
+    logvar_enc_z5            7 ->   2     16
+    logvar_enc_z6            7 ->   2     16
+    logvar_enc_z7            7 ->   2     16
+    logvar_enc_z8            7 ->   2     16
+    logvar_enc_z9            7 ->   2     16
+    logvar_enc_z10           7 ->   2     16
+    logvar_enc_z11           7 ->   2     16
+    logvar_enc_z12           7 ->   2     16
+    logvar_enc_z13           7 ->   2     16
+    logvar_enc_z14           7 ->   2     16
+    logvar_enc_z15           7 ->   2     16
+    logvar_enc_z16           7 ->   2     16
+    mean_dec_z               3 ->   2      8
+    layer_h1_                2 ->  85    255
+    layer_h20                5 ->   1      6
+    layer_h21                5 ->   1      6
+    layer_h22                5 ->   1      6
+    layer_h23                5 ->   1      6
+    layer_h24                5 ->   1      6
+    layer_h25                5 ->   1      6
+    layer_h26                5 ->   1      6
+    layer_h27                5 ->   1      6
+    layer_h28                5 ->   1      6
+    layer_h29                5 ->   1      6
+    layer_h210               5 ->   1      6
+    layer_h211               5 ->   1      6
+    layer_h212               5 ->   1      6
+    layer_h213               5 ->   1      6
+    layer_h214               5 ->   1      6
+    layer_h215               5 ->   1      6
+    layer_h216               5 ->   1      6
+  total trainable parameters: 972
+
+PROJECT SIZE
+  .py files in code_tf2: 23 (14 code + 9 tests)
+    code : CCHVAE.py, DagGnn.py, Decoder.py, Dependency.py, Encoder.py, Evaluation.py, Helpers.py, LaugelEtAl.py, Loglik.py, Sampling.py, llm_explain.py, make_figures.py, patch_remove_dagma.py, run_baseline.py
+    tests: test_cchvae.py, test_data.py, test_dependency.py, test_evaluation.py, test_helpers.py, test_loglik.py, test_metrics.py, test_model.py, test_sampling.py
+  .py files in the whole project (code + code_tf2, no .venv): 45
+  limit to compare with: 20
+
+counterfactuals saved to: results_seeds\seed2\heloc\counterfactuals_heloc_gat_full_baseline.csv, results_seeds\seed2\heloc\counterfactuals_heloc_gat_full_filter.csv, results_seeds\seed2\heloc\counterfactuals_heloc_gat_full_rank.csv, results_seeds\seed2\heloc\counterfactuals_heloc_gat_full_action.csv, results_seeds\seed2\heloc\counterfactuals_heloc_gat_full_topk.csv, results_seeds\seed2\heloc\counterfactuals_heloc_gat_full_diverse.csv

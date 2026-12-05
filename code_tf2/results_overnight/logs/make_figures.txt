@@ -1,0 +1,4 @@
+Traceback (most recent call last):
+  File "I:\New Volume\Fall 2026\Advanced ML\Project\CHVAE-main\code_tf2\make_figures.py", line 10, in <module>
+    import matplotlib
+ModuleNotFoundError: No module named 'matplotlib'

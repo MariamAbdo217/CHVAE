@@ -1,6 +1,6 @@
 {
  "data_dir": null,
- "epochs": 5,
+ "epochs": 50,
  "test_size": 0.1,
  "batch_size": 100,
  "z_dim": 2,
@@ -29,6 +29,5 @@
  "syn_csv": "../data/synthetic_data/synthetic_credit_realistic.csv",
  "dep_model": "gat_full",
  "daggnn_threshold": 0.2,
- "dagma_threshold": 0.3,
  "gat_agg": "max"
 }

@@ -14,7 +14,6 @@ import Sampling
 from CCHVAE import CCHVAE
 from Dependency import DependencyScorer, fit_gat, GatScorer
 import DagGnn
-import Dagma
 
 
 def get_args():
@@ -60,12 +59,11 @@ def get_args():
                    help='gmsc = Give Me Some Credit; synthetic = synthetic data with known true equations; '
                         'heloc = FICO HELOC')
     p.add_argument('--syn_csv', default='../data/synthetic_data/synthetic_credit_realistic.csv')
-    p.add_argument('--dep_model', default='linear_lingam', choices=['linear_lingam', 'daggnn_gat', 'dagma_gat', 'dagma_mixed_gat', 'gat_full', 'stable_gat'],
+    p.add_argument('--dep_model', default='linear_lingam', choices=['linear_lingam', 'daggnn_gat', 'gat_full', 'stable_gat'],
                    help='linear_lingam = Milestone 1 score; daggnn_gat = GAT on the DAG-GNN graph; '
-                        'dagma_gat = GAT on the DAGMA graph (squared error); dagma_mixed_gat = same, Poisson/binary loss for count/binary columns; gat_full = GAT on the fully connected graph; '
+                        'gat_full = GAT on the fully connected graph; '
                         'stable_gat = GAT on n_boot bootstrap DAG-GNN graphs, arrows weighted by how often they appear')
     p.add_argument('--daggnn_threshold', type=float, default=0.2, help='DAG-GNN arrow threshold')
-    p.add_argument('--dagma_threshold', type=float, default=0.3, help='DAGMA arrow threshold')
     p.add_argument('--gat_agg', default='max', choices=['max', 'sum'],
                    help='GAT score of a person: max or sum over features')
     return p.parse_args()
@@ -243,20 +241,6 @@ def build_scorer(args, train_cond, train_free, val_cond, val_free, all_names, lo
         A = DagGnn.learn_dag_gnn(X_fit, allowed=allowed, seed=args.seed, log=lambda s: None)
         B = DagGnn.binarize(A, args.daggnn_threshold)
         lines += [f'DEPENDENCY MODEL: daggnn_gat (GAT on the DAG-GNN graph, threshold {args.daggnn_threshold}, '
-                  f'{int(B.sum())} arrows)'] + ['    ' + e for e in DagGnn.edge_list(B, all_names, A)]
-    elif args.dep_model in ('dagma_gat', 'dagma_mixed_gat'):
-        allowed = np.ones((d, d))
-        allowed[:, :n_c] = 0                       # nothing can cause age / dependents
-        log('[*] learning the DAGMA graph ...')
-        if args.dep_model == 'dagma_mixed_gat':
-            raw_fit = np.c_[train_cond, train_free]             # untransformed values, same column order as X_fit
-            kinds = Dagma.column_kinds(raw_fit)
-            log('[*] DAGMA column losses: ' + ', '.join(f'{n}:{k}' for n, k in zip(all_names, kinds)))
-            A = Dagma.learn_dagma(X_fit, allowed=allowed, seed=args.seed, log=lambda s: None, kinds=kinds, raw=raw_fit)
-        else:
-            A = Dagma.learn_dagma(X_fit, allowed=allowed, seed=args.seed, log=lambda s: None)
-        B = DagGnn.binarize(A, args.dagma_threshold)
-        lines += [f'DEPENDENCY MODEL: {args.dep_model} (GAT on the DAGMA graph, threshold {args.dagma_threshold}, '
                   f'{int(B.sum())} arrows)'] + ['    ' + e for e in DagGnn.edge_list(B, all_names, A)]
     elif args.dep_model == 'stable_gat':
         # Graph uncertainty (final delivery): n_boot DAG-GNN graphs on bootstrap resamples; every arrow gets the

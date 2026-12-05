@@ -1,0 +1,305 @@
+WARNING:tensorflow:From I:\New Volume\Fall 2026\Advanced ML\Project\CHVAE-main\.venv\Lib\site-packages\keras\src\losses.py:2976: The name tf.losses.sparse_softmax_cross_entropy is deprecated. Please use tf.compat.v1.losses.sparse_softmax_cross_entropy instead.
+
+WARNING:tensorflow:From I:\New Volume\Fall 2026\Advanced ML\Project\CHVAE-main\.venv\Lib\site-packages\tensorflow_probability\python\internal\backend\numpy\_utils.py:48: The name tf.logging.TaskLevelStatusMessage is deprecated. Please use tf.compat.v1.logging.TaskLevelStatusMessage instead.
+
+WARNING:tensorflow:From I:\New Volume\Fall 2026\Advanced ML\Project\CHVAE-main\.venv\Lib\site-packages\tensorflow_probability\python\internal\backend\numpy\_utils.py:48: The name tf.control_flow_v2_enabled is deprecated. Please use tf.compat.v1.control_flow_v2_enabled instead.
+
+WARNING:tensorflow:From I:\New Volume\Fall 2026\Advanced ML\Project\CHVAE-main\.venv\Lib\site-packages\keras\src\backend.py:873: The name tf.get_default_graph is deprecated. Please use tf.compat.v1.get_default_graph instead.
+
+[*] data: 20000 rows, 8 free + 2 conditioning features
+[*] classifier: logistic regression: C = 37.28, test accuracy 0.8985, 145 test points need a counterfactual
+  0%|          | 0/5 [00:00<?, ?it/s] 20%|##        | 1/5 [00:04<00:19,  4.93s/it] 40%|####      | 2/5 [00:05<00:06,  2.26s/it] 60%|######    | 3/5 [00:05<00:02,  1.42s/it] 80%|########  | 4/5 [00:06<00:01,  1.04s/it]100%|##########| 5/5 [00:06<00:00,  1.22it/s]100%|##########| 5/5 [00:06<00:00,  1.33s/it]
+I:\New Volume\Fall 2026\Advanced ML\Project\CHVAE-main\.venv\Lib\site-packages\keras\src\initializers\initializers.py:120: UserWarning: The initializer RandomNormal is unseeded and being called multiple times, which will return identical values each time (even if the initializer is unseeded). Please update your code to provide a seed to the initializer, or avoid using the same initializer instance more than once.
+  warnings.warn(
+Epoch: [ 0]  time: 4.9328, train_loglik: -29.71642391, KL_z: 1.22389427, KL_s: 0.00148311, ELBO: -30.94180130
+Epoch: [ 1]  time: 5.3231, train_loglik: -18.86435166, KL_z: 1.42906739, KL_s: 0.00137768, ELBO: -20.29479673
+Epoch: [ 2]  time: 5.7476, train_loglik: -13.69397828, KL_z: 1.60850404, KL_s: 0.00067419, ELBO: -15.30315651
+Epoch: [ 3]  time: 6.1908, train_loglik: -12.41868084, KL_z: 1.64208401, KL_s: 0.00039057, ELBO: -14.06115542
+Epoch: [ 4]  time: 6.6254, train_loglik: -11.77493783, KL_z: 1.72443691, KL_s: 0.00050465, ELBO: -13.49987939
+[*] training the GAT ...
+[*] dependency model gat_full built in 27.2 s, pass line 2.758
+[*] true-equation judge: pass line 3.333 (99% of real training rows pass)
+[*] counterfactual search: baseline
+  0%|          | 0/145 [00:00<?, ?it/s]  4%|4         | 6/145 [00:00<00:02, 59.22it/s]  9%|8         | 13/145 [00:00<00:02, 65.17it/s] 14%|#3        | 20/145 [00:00<00:01, 63.63it/s] 19%|#8        | 27/145 [00:00<00:01, 61.07it/s] 23%|##3       | 34/145 [00:00<00:01, 58.92it/s] 29%|##8       | 42/145 [00:00<00:01, 63.12it/s] 34%|###3      | 49/145 [00:00<00:01, 63.00it/s] 39%|###8      | 56/145 [00:00<00:01, 62.82it/s] 43%|####3     | 63/145 [00:01<00:01, 63.01it/s] 48%|####8     | 70/145 [00:01<00:01, 64.03it/s] 53%|#####3    | 77/145 [00:01<00:01, 65.66it/s] 59%|#####8    | 85/145 [00:01<00:00, 66.11it/s] 63%|######3   | 92/145 [00:01<00:00, 66.68it/s] 68%|######8   | 99/145 [00:01<00:00, 66.60it/s] 74%|#######3  | 107/145 [00:01<00:00, 67.92it/s] 79%|#######8  | 114/145 [00:01<00:00, 68.02it/s] 83%|########3 | 121/145 [00:01<00:00, 67.73it/s] 88%|########8 | 128/145 [00:01<00:00, 67.84it/s] 93%|#########3| 135/145 [00:02<00:00, 67.91it/s] 98%|#########7| 142/145 [00:02<00:00, 68.05it/s]100%|##########| 145/145 [00:02<00:00, 65.59it/s]
+[*] counterfactual search: filter
+  0%|          | 0/145 [00:00<?, ?it/s]  2%|2         | 3/145 [00:00<00:05, 26.97it/s]  4%|4         | 6/145 [00:00<00:05, 23.40it/s]  6%|6         | 9/145 [00:00<00:05, 24.26it/s]  8%|8         | 12/145 [00:00<00:05, 23.38it/s] 10%|#         | 15/145 [00:00<00:05, 22.49it/s] 12%|#2        | 18/145 [00:00<00:05, 21.93it/s] 14%|#4        | 21/145 [00:00<00:05, 21.51it/s] 17%|#6        | 24/145 [00:01<00:05, 21.47it/s] 19%|#8        | 27/145 [00:01<00:05, 20.98it/s] 21%|##        | 30/145 [00:01<00:05, 21.64it/s] 23%|##2       | 33/145 [00:01<00:04, 22.91it/s] 25%|##4       | 36/145 [00:01<00:04, 22.81it/s] 27%|##6       | 39/145 [00:01<00:04, 22.92it/s] 29%|##8       | 42/145 [00:01<00:04, 22.92it/s] 31%|###1      | 45/145 [00:01<00:04, 22.66it/s] 33%|###3      | 48/145 [00:02<00:04, 23.33it/s] 35%|###5      | 51/145 [00:02<00:04, 20.69it/s] 37%|###7      | 54/145 [00:02<00:04, 21.50it/s] 39%|###9      | 57/145 [00:02<00:04, 20.23it/s] 41%|####1     | 60/145 [00:02<00:04, 20.28it/s] 43%|####3     | 63/145 [00:02<00:04, 20.48it/s] 46%|####5     | 66/145 [00:03<00:03, 20.94it/s] 48%|####7     | 69/145 [00:03<00:03, 20.63it/s] 50%|####9     | 72/145 [00:03<00:03, 21.47it/s] 52%|#####1    | 75/145 [00:03<00:03, 22.07it/s] 54%|#####3    | 78/145 [00:03<00:02, 22.52it/s] 56%|#####5    | 81/145 [00:03<00:02, 22.64it/s] 58%|#####7    | 84/145 [00:03<00:02, 23.09it/s] 60%|######    | 87/145 [00:03<00:02, 23.24it/s] 62%|######2   | 90/145 [00:04<00:02, 23.36it/s] 64%|######4   | 93/145 [00:04<00:02, 24.32it/s] 66%|######6   | 96/145 [00:04<00:02, 23.98it/s] 68%|######8   | 99/145 [00:04<00:01, 24.06it/s] 70%|#######   | 102/145 [00:04<00:01, 23.19it/s] 72%|#######2  | 105/145 [00:04<00:01, 24.07it/s] 74%|#######4  | 108/145 [00:04<00:01, 22.91it/s] 77%|#######6  | 111/145 [00:04<00:01, 22.32it/s] 79%|#######8  | 114/145 [00:05<00:01, 22.05it/s] 81%|########  | 117/145 [00:05<00:01, 21.63it/s] 83%|########2 | 120/145 [00:05<00:01, 22.27it/s] 85%|########4 | 123/145 [00:05<00:01, 21.56it/s] 87%|########6 | 126/145 [00:05<00:00, 21.59it/s] 89%|########8 | 129/145 [00:05<00:00, 21.50it/s] 91%|#########1| 132/145 [00:05<00:00, 22.08it/s] 93%|#########3| 135/145 [00:06<00:00, 22.36it/s] 95%|#########5| 138/145 [00:06<00:00, 21.72it/s] 97%|#########7| 141/145 [00:06<00:00, 22.35it/s] 99%|#########9| 144/145 [00:06<00:00, 23.04it/s]100%|##########| 145/145 [00:06<00:00, 22.33it/s]
+[*] counterfactual search: rank
+  0%|          | 0/145 [00:00<?, ?it/s]  2%|2         | 3/145 [00:00<00:06, 21.63it/s]  4%|4         | 6/145 [00:00<00:05, 24.05it/s]  6%|6         | 9/145 [00:00<00:06, 22.54it/s]  8%|8         | 12/145 [00:00<00:05, 23.07it/s] 10%|#         | 15/145 [00:00<00:05, 22.91it/s] 12%|#2        | 18/145 [00:00<00:05, 22.29it/s] 14%|#4        | 21/145 [00:00<00:05, 22.16it/s] 17%|#6        | 24/145 [00:01<00:05, 22.08it/s] 19%|#8        | 27/145 [00:01<00:05, 21.43it/s] 21%|##        | 30/145 [00:01<00:05, 22.04it/s] 23%|##2       | 33/145 [00:01<00:04, 23.37it/s] 25%|##4       | 36/145 [00:01<00:04, 23.16it/s] 27%|##6       | 39/145 [00:01<00:04, 23.16it/s] 29%|##8       | 42/145 [00:01<00:04, 23.44it/s] 31%|###1      | 45/145 [00:01<00:04, 24.78it/s] 33%|###3      | 48/145 [00:02<00:03, 24.89it/s] 35%|###5      | 51/145 [00:02<00:03, 25.80it/s] 37%|###7      | 54/145 [00:02<00:03, 25.70it/s] 39%|###9      | 57/145 [00:02<00:03, 25.78it/s] 41%|####1     | 60/145 [00:02<00:03, 24.30it/s] 43%|####3     | 63/145 [00:02<00:03, 23.76it/s] 46%|####5     | 66/145 [00:02<00:03, 23.41it/s] 48%|####7     | 69/145 [00:02<00:03, 22.68it/s] 50%|####9     | 72/145 [00:03<00:03, 23.45it/s] 52%|#####1    | 75/145 [00:03<00:03, 21.83it/s] 54%|#####3    | 78/145 [00:03<00:02, 22.34it/s] 56%|#####5    | 81/145 [00:03<00:02, 21.88it/s] 58%|#####7    | 84/145 [00:03<00:02, 21.58it/s] 60%|######    | 87/145 [00:03<00:02, 21.44it/s] 62%|######2   | 90/145 [00:03<00:02, 21.30it/s] 64%|######4   | 93/145 [00:04<00:02, 21.54it/s] 66%|######6   | 96/145 [00:04<00:02, 21.46it/s] 68%|######8   | 99/145 [00:04<00:02, 20.97it/s] 70%|#######   | 102/145 [00:04<00:02, 21.34it/s] 72%|#######2  | 105/145 [00:04<00:01, 21.53it/s] 74%|#######4  | 108/145 [00:04<00:01, 21.64it/s] 77%|#######6  | 111/145 [00:04<00:01, 21.77it/s] 79%|#######8  | 114/145 [00:05<00:01, 22.10it/s] 81%|########  | 117/145 [00:05<00:01, 21.64it/s] 83%|########2 | 120/145 [00:05<00:01, 21.76it/s] 85%|########4 | 123/145 [00:05<00:01, 21.71it/s] 87%|########6 | 126/145 [00:05<00:00, 21.84it/s] 89%|########8 | 129/145 [00:05<00:00, 21.88it/s] 91%|#########1| 132/145 [00:05<00:00, 22.42it/s] 93%|#########3| 135/145 [00:05<00:00, 22.79it/s] 95%|#########5| 138/145 [00:06<00:00, 23.07it/s] 97%|#########7| 141/145 [00:06<00:00, 23.23it/s] 99%|#########9| 144/145 [00:06<00:00, 23.36it/s]100%|##########| 145/145 [00:06<00:00, 22.69it/s]
+[*] counterfactual search: action
+  0%|          | 0/145 [00:00<?, ?it/s]  1%|          | 1/145 [00:00<00:15,  9.18it/s]  1%|1         | 2/145 [00:01<01:57,  1.22it/s]  3%|2         | 4/145 [00:02<01:38,  1.43it/s]  3%|3         | 5/145 [00:03<01:46,  1.32it/s]  4%|4         | 6/145 [00:03<01:21,  1.71it/s]  5%|4         | 7/145 [00:04<01:46,  1.30it/s]  6%|5         | 8/145 [00:05<01:54,  1.20it/s]  6%|6         | 9/145 [00:06<01:53,  1.20it/s]  8%|8         | 12/145 [00:07<01:15,  1.75it/s]  9%|8         | 13/145 [00:08<01:29,  1.47it/s] 10%|9         | 14/145 [00:09<01:38,  1.34it/s] 11%|#1        | 16/145 [00:11<01:26,  1.49it/s] 12%|#2        | 18/145 [00:11<00:57,  2.22it/s] 14%|#3        | 20/145 [00:11<00:39,  3.17it/s] 15%|#5        | 22/145 [00:12<00:47,  2.57it/s] 16%|#5        | 23/145 [00:13<01:05,  1.86it/s] 17%|#7        | 25/145 [00:13<00:44,  2.69it/s] 18%|#7        | 26/145 [00:13<00:37,  3.13it/s] 19%|#9        | 28/145 [00:14<00:45,  2.58it/s] 20%|##        | 29/145 [00:15<01:04,  1.81it/s] 21%|##        | 30/145 [00:16<01:15,  1.52it/s] 21%|##1       | 31/145 [00:17<01:17,  1.48it/s] 22%|##2       | 32/145 [00:18<01:17,  1.46it/s] 23%|##2       | 33/145 [00:19<01:32,  1.21it/s] 23%|##3       | 34/145 [00:19<01:09,  1.60it/s] 26%|##5       | 37/145 [00:19<00:33,  3.26it/s] 27%|##6       | 39/145 [00:22<01:02,  1.68it/s] 28%|##8       | 41/145 [00:23<00:59,  1.75it/s] 30%|##9       | 43/145 [00:24<00:58,  1.74it/s] 30%|###       | 44/145 [00:25<01:04,  1.57it/s] 31%|###1      | 45/145 [00:26<01:09,  1.44it/s] 32%|###1      | 46/145 [00:27<01:15,  1.31it/s] 34%|###3      | 49/145 [00:28<00:55,  1.73it/s] 34%|###4      | 50/145 [00:29<00:57,  1.64it/s] 36%|###5      | 52/145 [00:30<00:52,  1.78it/s] 37%|###6      | 53/145 [00:31<00:59,  1.55it/s] 37%|###7      | 54/145 [00:31<01:01,  1.47it/s] 39%|###9      | 57/145 [00:31<00:31,  2.75it/s] 40%|####      | 58/145 [00:33<00:44,  1.98it/s] 42%|####2     | 61/145 [00:33<00:24,  3.38it/s] 43%|####3     | 63/145 [00:34<00:32,  2.55it/s] 44%|####4     | 64/145 [00:35<00:42,  1.90it/s] 45%|####4     | 65/145 [00:36<00:51,  1.54it/s] 46%|####5     | 66/145 [00:37<01:00,  1.32it/s] 46%|####6     | 67/145 [00:39<01:07,  1.16it/s] 48%|####8     | 70/145 [00:39<00:42,  1.75it/s] 50%|####9     | 72/145 [00:40<00:40,  1.82it/s] 50%|#####     | 73/145 [00:41<00:46,  1.54it/s] 52%|#####1    | 75/145 [00:42<00:30,  2.27it/s] 52%|#####2    | 76/145 [00:43<00:38,  1.77it/s] 53%|#####3    | 77/145 [00:44<00:45,  1.49it/s] 54%|#####3    | 78/145 [00:45<00:52,  1.27it/s] 54%|#####4    | 79/145 [00:46<00:57,  1.14it/s] 57%|#####6    | 82/145 [00:46<00:27,  2.26it/s] 58%|#####7    | 84/145 [00:47<00:29,  2.08it/s] 59%|#####9    | 86/145 [00:48<00:28,  2.04it/s] 60%|######    | 87/145 [00:49<00:34,  1.68it/s] 61%|######1   | 89/145 [00:50<00:31,  1.79it/s] 63%|######3   | 92/145 [00:51<00:25,  2.11it/s] 65%|######4   | 94/145 [00:51<00:18,  2.83it/s] 67%|######6   | 97/145 [00:52<00:11,  4.20it/s] 68%|######8   | 99/145 [00:53<00:15,  2.99it/s] 69%|######8   | 100/145 [00:54<00:21,  2.14it/s] 70%|######9   | 101/145 [00:55<00:25,  1.72it/s] 70%|#######   | 102/145 [00:56<00:29,  1.47it/s] 72%|#######1  | 104/145 [00:56<00:18,  2.24it/s] 72%|#######2  | 105/145 [00:57<00:23,  1.70it/s] 73%|#######3  | 106/145 [00:58<00:26,  1.49it/s] 75%|#######5  | 109/145 [01:00<00:19,  1.83it/s] 77%|#######7  | 112/145 [01:00<00:11,  2.92it/s] 78%|#######7  | 113/145 [01:01<00:14,  2.21it/s] 79%|#######8  | 114/145 [01:02<00:17,  1.75it/s] 80%|########  | 116/145 [01:02<00:11,  2.58it/s] 81%|########  | 117/145 [01:03<00:14,  1.94it/s] 81%|########1 | 118/145 [01:04<00:17,  1.51it/s] 82%|########2 | 119/145 [01:05<00:20,  1.26it/s] 83%|########2 | 120/145 [01:06<00:21,  1.17it/s] 84%|########4 | 122/145 [01:07<00:16,  1.38it/s] 85%|########4 | 123/145 [01:09<00:17,  1.23it/s] 86%|########5 | 124/145 [01:10<00:18,  1.14it/s] 87%|########6 | 126/145 [01:10<00:10,  1.86it/s] 88%|########8 | 128/145 [01:11<00:09,  1.87it/s] 89%|########8 | 129/145 [01:12<00:10,  1.58it/s] 90%|######### | 131/145 [01:12<00:05,  2.37it/s] 91%|#########1| 132/145 [01:13<00:07,  1.81it/s] 93%|#########3| 135/145 [01:13<00:03,  3.24it/s] 94%|#########4| 137/145 [01:14<00:03,  2.42it/s] 95%|#########5| 138/145 [01:15<00:02,  2.78it/s] 96%|#########5| 139/145 [01:16<00:03,  1.98it/s] 98%|#########7| 142/145 [01:17<00:01,  2.31it/s] 99%|#########9| 144/145 [01:17<00:00,  3.18it/s]100%|##########| 145/145 [01:17<00:00,  2.58it/s]100%|##########| 145/145 [01:17<00:00,  1.86it/s]
+[*] counterfactual search: topk
+  0%|          | 0/145 [00:00<?, ?it/s]  1%|1         | 2/145 [00:01<01:29,  1.60it/s]  3%|2         | 4/145 [00:02<01:26,  1.63it/s]  3%|3         | 5/145 [00:03<01:38,  1.43it/s]  5%|4         | 7/145 [00:04<01:32,  1.49it/s]  6%|5         | 8/145 [00:05<01:41,  1.34it/s]  6%|6         | 9/145 [00:06<01:42,  1.33it/s]  8%|7         | 11/145 [00:06<01:01,  2.19it/s]  8%|8         | 12/145 [00:07<01:14,  1.78it/s]  9%|8         | 13/145 [00:08<01:32,  1.43it/s] 10%|9         | 14/145 [00:09<01:37,  1.34it/s] 11%|#1        | 16/145 [00:10<01:23,  1.55it/s] 12%|#2        | 18/145 [00:10<00:53,  2.38it/s] 15%|#5        | 22/145 [00:11<00:41,  2.94it/s] 16%|#5        | 23/145 [00:12<00:57,  2.11it/s] 17%|#7        | 25/145 [00:12<00:41,  2.87it/s] 19%|#9        | 28/145 [00:13<00:40,  2.89it/s] 20%|##        | 29/145 [00:15<00:53,  2.16it/s] 21%|##        | 30/145 [00:16<01:05,  1.76it/s] 21%|##1       | 31/145 [00:16<01:09,  1.63it/s] 22%|##2       | 32/145 [00:17<01:12,  1.57it/s] 23%|##2       | 33/145 [00:18<01:27,  1.29it/s] 23%|##3       | 34/145 [00:18<01:09,  1.59it/s] 26%|##6       | 38/145 [00:20<00:44,  2.41it/s] 27%|##6       | 39/145 [00:21<00:57,  1.85it/s] 28%|##8       | 41/145 [00:22<00:56,  1.84it/s] 30%|##9       | 43/145 [00:23<00:57,  1.79it/s] 30%|###       | 44/145 [00:24<01:03,  1.60it/s] 31%|###1      | 45/145 [00:25<01:07,  1.48it/s] 32%|###1      | 46/145 [00:26<01:14,  1.33it/s] 34%|###3      | 49/145 [00:27<00:54,  1.76it/s] 34%|###4      | 50/145 [00:28<00:57,  1.66it/s] 36%|###5      | 52/145 [00:29<00:53,  1.74it/s] 37%|###6      | 53/145 [00:30<00:59,  1.54it/s] 37%|###7      | 54/145 [00:30<01:01,  1.49it/s] 40%|####      | 58/145 [00:32<00:40,  2.17it/s] 43%|####2     | 62/145 [00:32<00:22,  3.68it/s] 44%|####4     | 64/145 [00:33<00:28,  2.83it/s] 45%|####4     | 65/145 [00:34<00:37,  2.16it/s] 46%|####5     | 66/145 [00:35<00:46,  1.71it/s] 46%|####6     | 67/145 [00:36<00:55,  1.42it/s] 48%|####8     | 70/145 [00:37<00:37,  1.99it/s] 50%|####9     | 72/145 [00:38<00:35,  2.04it/s] 50%|#####     | 73/145 [00:39<00:42,  1.68it/s] 52%|#####2    | 76/145 [00:40<00:34,  2.00it/s] 53%|#####3    | 77/145 [00:41<00:40,  1.67it/s] 54%|#####3    | 78/145 [00:43<00:47,  1.42it/s] 54%|#####4    | 79/145 [00:44<00:52,  1.26it/s] 57%|#####6    | 82/145 [00:44<00:27,  2.32it/s] 58%|#####7    | 84/145 [00:45<00:28,  2.14it/s] 59%|#####9    | 86/145 [00:46<00:28,  2.07it/s] 60%|######    | 87/145 [00:47<00:34,  1.68it/s] 61%|######    | 88/145 [00:47<00:28,  2.00it/s] 61%|######1   | 89/145 [00:48<00:33,  1.68it/s] 63%|######3   | 92/145 [00:49<00:24,  2.13it/s] 65%|######4   | 94/145 [00:50<00:26,  1.95it/s] 67%|######6   | 97/145 [00:50<00:15,  3.12it/s] 68%|######8   | 99/145 [00:52<00:18,  2.51it/s] 69%|######8   | 100/145 [00:53<00:23,  1.89it/s] 70%|######9   | 101/145 [00:54<00:27,  1.58it/s] 70%|#######   | 102/145 [00:55<00:31,  1.39it/s] 72%|#######2  | 105/145 [00:56<00:22,  1.76it/s] 73%|#######3  | 106/145 [00:57<00:24,  1.60it/s] 75%|#######5  | 109/145 [00:58<00:19,  1.88it/s] 77%|#######7  | 112/145 [00:59<00:15,  2.08it/s] 78%|#######7  | 113/145 [01:00<00:17,  1.81it/s] 79%|#######8  | 114/145 [01:01<00:19,  1.58it/s] 81%|########  | 117/145 [01:02<00:14,  1.93it/s] 81%|########1 | 118/145 [01:04<00:17,  1.58it/s] 82%|########2 | 119/145 [01:05<00:19,  1.36it/s] 83%|########2 | 120/145 [01:06<00:20,  1.24it/s] 84%|########4 | 122/145 [01:07<00:16,  1.42it/s] 85%|########4 | 123/145 [01:08<00:17,  1.24it/s] 86%|########5 | 124/145 [01:09<00:18,  1.15it/s] 88%|########7 | 127/145 [01:09<00:08,  2.23it/s] 88%|########8 | 128/145 [01:10<00:09,  1.78it/s] 89%|########8 | 129/145 [01:11<00:10,  1.49it/s] 90%|######### | 131/145 [01:13<00:08,  1.57it/s] 91%|#########1| 132/145 [01:14<00:09,  1.40it/s] 94%|#########3| 136/145 [01:14<00:03,  2.92it/s] 94%|#########4| 137/145 [01:14<00:02,  3.04it/s] 96%|#########5| 139/145 [01:15<00:02,  2.44it/s] 98%|#########7| 142/145 [01:16<00:01,  2.68it/s] 99%|#########9| 144/145 [01:17<00:00,  2.30it/s]100%|##########| 145/145 [01:18<00:00,  2.03it/s]100%|##########| 145/145 [01:18<00:00,  1.85it/s]
+[*] counterfactual search: diverse
+  0%|          | 0/145 [00:00<?, ?it/s]  1%|1         | 2/145 [00:01<01:29,  1.59it/s]  3%|2         | 4/145 [00:02<01:27,  1.61it/s]  3%|3         | 5/145 [00:03<01:38,  1.43it/s]  5%|4         | 7/145 [00:04<01:31,  1.52it/s]  6%|5         | 8/145 [00:05<01:39,  1.38it/s]  6%|6         | 9/145 [00:06<01:38,  1.38it/s]  8%|7         | 11/145 [00:06<00:58,  2.27it/s]  8%|8         | 12/145 [00:07<01:13,  1.80it/s]  9%|8         | 13/145 [00:08<01:31,  1.45it/s] 10%|9         | 14/145 [00:09<01:38,  1.33it/s] 11%|#1        | 16/145 [00:10<01:23,  1.55it/s] 12%|#2        | 18/145 [00:10<00:53,  2.37it/s] 15%|#5        | 22/145 [00:11<00:42,  2.90it/s] 16%|#5        | 23/145 [00:12<00:58,  2.08it/s] 17%|#7        | 25/145 [00:12<00:42,  2.82it/s] 19%|#9        | 28/145 [00:13<00:41,  2.81it/s] 20%|##        | 29/145 [00:15<00:55,  2.09it/s] 21%|##        | 30/145 [00:16<01:07,  1.71it/s] 21%|##1       | 31/145 [00:16<01:10,  1.62it/s] 22%|##2       | 32/145 [00:17<01:13,  1.54it/s] 23%|##2       | 33/145 [00:18<01:26,  1.29it/s] 23%|##3       | 34/145 [00:19<01:09,  1.59it/s] 26%|##6       | 38/145 [00:20<00:44,  2.40it/s] 27%|##6       | 39/145 [00:21<00:58,  1.82it/s] 28%|##8       | 41/145 [00:22<00:56,  1.84it/s] 30%|##9       | 43/145 [00:23<00:56,  1.82it/s] 30%|###       | 44/145 [00:24<01:02,  1.61it/s] 31%|###1      | 45/145 [00:25<01:08,  1.47it/s] 32%|###1      | 46/145 [00:26<01:15,  1.32it/s] 34%|###3      | 49/145 [00:27<00:54,  1.75it/s] 34%|###4      | 50/145 [00:28<00:57,  1.65it/s] 36%|###5      | 52/145 [00:29<00:52,  1.79it/s] 37%|###6      | 53/145 [00:30<00:58,  1.58it/s] 37%|###7      | 54/145 [00:30<00:58,  1.55it/s] 40%|####      | 58/145 [00:31<00:37,  2.29it/s] 43%|####2     | 62/145 [00:32<00:21,  3.85it/s] 44%|####4     | 64/145 [00:33<00:27,  2.96it/s] 45%|####4     | 65/145 [00:34<00:36,  2.22it/s] 46%|####5     | 66/145 [00:35<00:44,  1.76it/s] 46%|####6     | 67/145 [00:36<00:53,  1.46it/s] 48%|####8     | 70/145 [00:37<00:36,  2.04it/s] 50%|####9     | 72/145 [00:38<00:34,  2.09it/s] 50%|#####     | 73/145 [00:39<00:41,  1.74it/s] 52%|#####2    | 76/145 [00:40<00:33,  2.04it/s] 53%|#####3    | 77/145 [00:41<00:39,  1.70it/s] 54%|#####3    | 78/145 [00:42<00:45,  1.46it/s] 54%|#####4    | 79/145 [00:43<00:49,  1.32it/s] 57%|#####6    | 82/145 [00:43<00:25,  2.43it/s] 58%|#####7    | 84/145 [00:44<00:27,  2.19it/s] 59%|#####9    | 86/145 [00:45<00:27,  2.11it/s] 60%|######    | 87/145 [00:46<00:33,  1.74it/s] 61%|######    | 88/145 [00:47<00:27,  2.08it/s] 61%|######1   | 89/145 [00:47<00:32,  1.72it/s] 63%|######3   | 92/145 [00:48<00:24,  2.16it/s] 65%|######4   | 94/145 [00:50<00:25,  1.97it/s] 67%|######6   | 97/145 [00:50<00:15,  3.15it/s] 68%|######8   | 99/145 [00:51<00:18,  2.52it/s] 69%|######8   | 100/145 [00:52<00:24,  1.87it/s] 70%|######9   | 101/145 [00:53<00:27,  1.59it/s] 70%|#######   | 102/145 [00:54<00:31,  1.38it/s] 72%|#######1  | 104/145 [00:54<00:19,  2.14it/s] 72%|#######2  | 105/145 [00:56<00:24,  1.63it/s] 73%|#######3  | 106/145 [00:56<00:26,  1.49it/s] 75%|#######5  | 109/145 [00:58<00:19,  1.82it/s] 77%|#######7  | 112/145 [00:59<00:16,  2.02it/s] 78%|#######7  | 113/145 [01:00<00:18,  1.74it/s] 79%|#######8  | 114/145 [01:01<00:20,  1.49it/s] 81%|########  | 117/145 [01:02<00:15,  1.87it/s] 81%|########1 | 118/145 [01:03<00:17,  1.53it/s] 82%|########2 | 119/145 [01:04<00:19,  1.34it/s] 83%|########2 | 120/145 [01:05<00:19,  1.25it/s] 84%|########4 | 122/145 [01:06<00:15,  1.46it/s] 85%|########4 | 123/145 [01:08<00:17,  1.29it/s] 86%|########5 | 124/145 [01:09<00:17,  1.17it/s] 88%|########7 | 127/145 [01:09<00:07,  2.26it/s] 88%|########8 | 128/145 [01:10<00:09,  1.81it/s] 89%|########8 | 129/145 [01:11<00:10,  1.55it/s] 90%|######### | 131/145 [01:12<00:08,  1.63it/s] 91%|#########1| 132/145 [01:13<00:09,  1.42it/s] 93%|#########3| 135/145 [01:13<00:03,  2.61it/s] 95%|#########5| 138/145 [01:13<00:01,  3.94it/s] 97%|#########6| 140/145 [01:14<00:01,  2.92it/s] 98%|#########7| 142/145 [01:15<00:01,  2.56it/s] 99%|#########9| 144/145 [01:17<00:00,  2.23it/s]100%|##########| 145/145 [01:17<00:00,  2.02it/s]100%|##########| 145/145 [01:17<00:00,  1.86it/s]
+
+C-CHVAE (TF2 port) on synthetic data (known true equations): baseline, filter, rank, action, topk, diverse
+============================================================
+command options: {'data_dir': None, 'epochs': 5, 'test_size': 0.1, 'batch_size': 100, 'z_dim': 2, 's_dim': 3, 'y_dim': 5, 'learning_rate': 0.001, 'k': 1, 'degree_active': 1, 'search_samples': 1000, 'step_size': 0.5, 'max_step': 100, 'normalization': 0, 'seed': 2, 'out_dir': 'results_seeds\\seed2\\synthetic', 'sparsity_tol': 0.05, 'methods': 'baseline,filter,rank,action,topk,diverse', 'k_div': 3, 'div_weight': 1.0, 'clf': 'lr', 'n_boot': 5, 'save_models': 1, 'dep_quantile': 0.95, 'dep_weight': 1.0, 'val_share': 0.1, 'data': 'synthetic', 'syn_csv': '../data/synthetic_data/synthetic_credit_realistic.csv', 'dep_model': 'gat_full', 'daggnn_threshold': 0.2, 'gat_agg': 'max'}
+
+DATA AND CLASSIFIER
+  train rows 18000, test rows 2000 (test_size 0.1)
+  logistic regression: C = 37.28, test accuracy 0.8985
+  test points predicted 1 (need a counterfactual): 145
+
+DEPENDENCY MODEL: gat_full (GAT on the fully connected graph, 72 arrows)
+  score of a person = max over features of |x - GAT guess| / sigma
+  features never scored (no parents): none
+  learned on 16200 training rows; pass line set on 1800 held-out training rows (95% of them pass): 2.758
+  time to build the dependency model and pass line: 27.20 s
+  for reference, the ORIGINAL rejected people: mean dependency score 1.729, 95.2% pass the line
+  NOTE: the dependency score uses the same model that filter/rank use, so it favours them by construction
+
+TRUE-EQUATION JUDGE (synthetic only; uses the real equations, independent of every method)
+  pass line 3.333 = 99th percentile of real training rows
+  ORIGINAL rejected people: mean true score 1.965, 100.0% respect the true rules
+
+COMPARISON (valid first counterfactuals)
+  metric                                          baseline      filter        rank      action        topk     diverse
+  validity (all points)                             1.0000      1.0000      1.0000      0.5103      0.4966      0.4966
+  coverage                                          1.0000      1.0000      1.0000      0.5103      0.4966      0.4966
+  search gave up (points)                                0           0           0          71          73          73
+  L1 distance, standardized (lower better)          5.6492      7.0129      6.2662      4.7765      4.2710      4.2710
+  L1 distance, raw units                             206.6       187.5       187.2       612.8       571.8       571.8
+  L2 distance, raw units                             203.2       183.4       183.5       610.4       569.8       569.8
+  features changed of 8 (lower = sparser)             4.60        5.31        4.86        3.86        3.56        3.56
+  plausibility (all in training range)              0.9862      0.9931      1.0000      1.0000      1.0000      1.0000
+  dependency score (lower better)                    3.941       2.378       2.633       2.081       1.980       1.980
+  share passing dependency line                     0.1172      1.0000      0.5517      1.0000      1.0000      1.0000
+  CROSS-JUDGE: share passing the linear line        0.3517      0.6828      0.5586      0.9730      0.9861      0.9861
+  TRUE score, real equations (lower better)          4.203       2.995       3.126       2.526       2.477       2.477
+  share respecting the TRUE rules                   0.3034      0.8759      0.7034      0.9595      0.9722      0.9722
+  ACTIONABILITY: lowers a past-history feature      0.9793      0.9793      0.9793      0.0000      0.0000      0.0000
+  effort (weighted standardized L1)                 6.8998      8.2900      7.3778      9.5815      8.2072      8.2072
+  DIVERSITY (k>1): all k valid                           -           -           -           -      0.4966      0.4966
+  mean pairwise distance of the k                        -           -           -           -      2.2329      3.0336
+  different sets of changed features (of k)              -           -           -           -        2.15        2.31
+  share of all k passing dependency line                 -           -           -           -      1.0000      1.0000
+  share of all k respecting TRUE rules                   -           -           -           -      0.9167      0.9028
+  search steps per point                               2.0         2.0         2.0        51.4        52.4        52.4
+  search time per point (s)                          0.015       0.045       0.044       0.538       0.542       0.536
+  approved candidates kept                          100.0%        7.8%      100.0%        1.7%        0.8%        0.8%
+
+COUNTERFACTUAL RESULTS: baseline
+  validity (all 145 points, missing = invalid): 1.0000
+  validity (only the 145 points that got a counterfactual): 1.0000
+  coverage (>= 1 valid counterfactual): 1.0000
+  search gave up (max_step reached): 0 points
+  average search steps per point: 2.0
+  search time per point: mean 0.015 s, median 0.016 s, max 0.031 s
+  approved candidates kept after filtering: 234069 of 234069 (100.0%)
+  average L1 distance (raw units): 206.6089   (median 159.8785)
+  average L2 distance (raw units): 203.1520   (median 154.8547)
+  average L1 distance (standardized free features): 5.6492
+  sparsity: average features changed 4.60 of 8 (strict: 5.32; tolerance 0.05 x training std)
+  share of counterfactuals changing each feature:
+    revolving_utilization                     75.9%
+    times_late_30_59                          55.2%
+    debt_ratio                                91.0%
+    monthly_income                            60.7%
+    open_credit_lines                         59.3%
+    times_late_90                             87.6%
+    real_estate_loans                          2.8%
+    times_late_60_89                          27.6%
+  plausibility (all features inside training range): 0.9862
+    monthly_income                           2 implausible values (training range 1226.35 .. 8864.19)
+  dependency score (the chosen dependency model, lower = fits better): mean 3.941, median 3.860
+  share passing the pass line 2.758: 0.1172
+  TRUE dependency score (real equations): mean 4.203, median 3.936; share respecting the true rules: 0.3034
+
+COUNTERFACTUAL RESULTS: filter
+  validity (all 145 points, missing = invalid): 1.0000
+  validity (only the 145 points that got a counterfactual): 1.0000
+  coverage (>= 1 valid counterfactual): 1.0000
+  search gave up (max_step reached): 0 points
+  average search steps per point: 2.0
+  search time per point: mean 0.045 s, median 0.046 s, max 0.065 s
+  approved candidates kept after filtering: 18179 of 234069 (7.8%)
+  average L1 distance (raw units): 187.4829   (median 145.7582)
+  average L2 distance (raw units): 183.3782   (median 143.7016)
+  average L1 distance (standardized free features): 7.0129
+  sparsity: average features changed 5.31 of 8 (strict: 5.97; tolerance 0.05 x training std)
+  share of counterfactuals changing each feature:
+    revolving_utilization                     81.4%
+    times_late_30_59                          64.8%
+    debt_ratio                                91.7%
+    monthly_income                            60.7%
+    open_credit_lines                         63.4%
+    times_late_90                             84.8%
+    real_estate_loans                          6.9%
+    times_late_60_89                          77.2%
+  plausibility (all features inside training range): 0.9931
+    monthly_income                           1 implausible values (training range 1226.35 .. 8864.19)
+  dependency score (the chosen dependency model, lower = fits better): mean 2.378, median 2.508
+  share passing the pass line 2.758: 1.0000
+  TRUE dependency score (real equations): mean 2.995, median 3.333; share respecting the true rules: 0.8759
+
+COUNTERFACTUAL RESULTS: rank
+  validity (all 145 points, missing = invalid): 1.0000
+  validity (only the 145 points that got a counterfactual): 1.0000
+  coverage (>= 1 valid counterfactual): 1.0000
+  search gave up (max_step reached): 0 points
+  average search steps per point: 2.0
+  search time per point: mean 0.044 s, median 0.044 s, max 0.064 s
+  approved candidates kept after filtering: 234069 of 234069 (100.0%)
+  average L1 distance (raw units): 187.2264   (median 129.4725)
+  average L2 distance (raw units): 183.5192   (median 123.4430)
+  average L1 distance (standardized free features): 6.2662
+  sparsity: average features changed 4.86 of 8 (strict: 5.64; tolerance 0.05 x training std)
+  share of counterfactuals changing each feature:
+    revolving_utilization                     80.7%
+    times_late_30_59                          59.3%
+    debt_ratio                                86.9%
+    monthly_income                            53.8%
+    open_credit_lines                         56.6%
+    times_late_90                             85.5%
+    real_estate_loans                          2.8%
+    times_late_60_89                          60.0%
+  plausibility (all features inside training range): 1.0000
+  dependency score (the chosen dependency model, lower = fits better): mean 2.633, median 2.619
+  share passing the pass line 2.758: 0.5517
+  TRUE dependency score (real equations): mean 3.126, median 3.333; share respecting the true rules: 0.7034
+
+COUNTERFACTUAL RESULTS: action
+  validity (all 145 points, missing = invalid): 0.5103
+  validity (only the 74 points that got a counterfactual): 1.0000
+  coverage (>= 1 valid counterfactual): 0.5103
+  search gave up (max_step reached): 71 points
+  average search steps per point: 51.4
+  search time per point: mean 0.538 s, median 0.114 s, max 1.318 s
+  approved candidates kept after filtering: 5524 of 329238 (1.7%)
+  average L1 distance (raw units): 612.8134   (median 429.3364)
+  average L2 distance (raw units): 610.4137   (median 427.5696)
+  average L1 distance (standardized free features): 4.7765
+  sparsity: average features changed 3.86 of 8 (strict: 4.19; tolerance 0.05 x training std)
+  share of counterfactuals changing each feature:
+    revolving_utilization                     94.6%
+    times_late_30_59                           0.0%
+    debt_ratio                                95.9%
+    monthly_income                            77.0%
+    open_credit_lines                         75.7%
+    times_late_90                              0.0%
+    real_estate_loans                         43.2%
+    times_late_60_89                           0.0%
+  plausibility (all features inside training range): 1.0000
+  dependency score (the chosen dependency model, lower = fits better): mean 2.081, median 2.070
+  share passing the pass line 2.758: 1.0000
+  TRUE dependency score (real equations): mean 2.526, median 2.684; share respecting the true rules: 0.9595
+
+COUNTERFACTUAL RESULTS: topk
+  validity (all 145 points, missing = invalid): 0.4966
+  validity (only the 72 points that got a counterfactual): 1.0000
+  coverage (>= 1 valid counterfactual): 0.4966
+  search gave up (max_step reached): 73 points
+  average search steps per point: 52.4
+  search time per point: mean 0.542 s, median 0.714 s, max 1.212 s
+  approved candidates kept after filtering: 2680 of 332541 (0.8%)
+  average L1 distance (raw units): 571.8489   (median 341.5145)
+  average L2 distance (raw units): 569.7793   (median 340.2898)
+  average L1 distance (standardized free features): 4.2710
+  sparsity: average features changed 3.56 of 8 (strict: 3.93; tolerance 0.05 x training std)
+  share of counterfactuals changing each feature:
+    revolving_utilization                     95.8%
+    times_late_30_59                           0.0%
+    debt_ratio                                88.9%
+    monthly_income                            77.8%
+    open_credit_lines                         68.1%
+    times_late_90                              0.0%
+    real_estate_loans                         25.0%
+    times_late_60_89                           0.0%
+  plausibility (all features inside training range): 1.0000
+  dependency score (the chosen dependency model, lower = fits better): mean 1.980, median 2.019
+  share passing the pass line 2.758: 1.0000
+  TRUE dependency score (real equations): mean 2.477, median 2.689; share respecting the true rules: 0.9722
+
+COUNTERFACTUAL RESULTS: diverse
+  validity (all 145 points, missing = invalid): 0.4966
+  validity (only the 72 points that got a counterfactual): 1.0000
+  coverage (>= 1 valid counterfactual): 0.4966
+  search gave up (max_step reached): 73 points
+  average search steps per point: 52.4
+  search time per point: mean 0.536 s, median 0.695 s, max 1.221 s
+  approved candidates kept after filtering: 2680 of 332541 (0.8%)
+  average L1 distance (raw units): 571.8489   (median 341.5145)
+  average L2 distance (raw units): 569.7793   (median 340.2898)
+  average L1 distance (standardized free features): 4.2710
+  sparsity: average features changed 3.56 of 8 (strict: 3.93; tolerance 0.05 x training std)
+  share of counterfactuals changing each feature:
+    revolving_utilization                     95.8%
+    times_late_30_59                           0.0%
+    debt_ratio                                88.9%
+    monthly_income                            77.8%
+    open_credit_lines                         68.1%
+    times_late_90                              0.0%
+    real_estate_loans                         25.0%
+    times_late_60_89                           0.0%
+  plausibility (all features inside training range): 1.0000
+  dependency score (the chosen dependency model, lower = fits better): mean 1.980, median 2.019
+  share passing the pass line 2.758: 1.0000
+  TRUE dependency score (real equations): mean 2.477, median 2.689; share respecting the true rules: 0.9722
+
+TRAINING LOSS PER EPOCH (loss = -ELBO with reconstruction weight 1.2)
+  epoch   0  tau 1.000  loss 36.8851  loglik -29.7164  KL_z 1.2239  KL_s 0.0015
+  epoch   1  tau 0.999  loss 24.0677  loglik -18.8644  KL_z 1.4291  KL_s 0.0014
+  epoch   2  tau 0.998  loss 18.0420  loglik -13.6940  KL_z 1.6085  KL_s 0.0007
+  epoch   3  tau 0.997  loss 16.5449  loglik -12.4187  KL_z 1.6421  KL_s 0.0004
+  epoch   4  tau 0.996  loss 15.8549  loglik -11.7749  KL_z 1.7244  KL_s 0.0005
+  loss went down: True
+
+TIME
+  classifier (split + 2 grid searches): 35.1 s
+  C-CHVAE training: 6.6 s
+  dependency model (gat_full) + pass line: 27.2 s
+  counterfactual search, baseline: 2.5 s (per point: mean 0.015 s, median 0.016 s, max 0.031 s)
+  counterfactual search, filter: 6.6 s (per point: mean 0.045 s, median 0.046 s, max 0.065 s)
+  counterfactual search, rank: 6.5 s (per point: mean 0.044 s, median 0.044 s, max 0.064 s)
+  counterfactual search, action: 78.0 s (per point: mean 0.538 s, median 0.114 s, max 1.318 s)
+  counterfactual search, topk: 79.4 s (per point: mean 0.542 s, median 0.714 s, max 1.212 s)
+  counterfactual search, diverse: 78.6 s (per point: mean 0.536 s, median 0.695 s, max 1.221 s)
+
+MODEL AND TRAINING SETTINGS
+  z_dim 2, s_dim 3, y_dim 5 per feature (y total 40)
+  batch size 100, epochs 5, Adam learning rate 0.001
+  Gumbel-softmax temperature: tau = max(1 - 0.001 * epoch, 0.001); test time uses argmax
+  number of dense (linear) layers: 30 (encoder 18, decoder 12); all linear, no activation
+  each layer: name, input size -> units, parameters
+    enc_s                   10 ->   3     33
+    mean_enc_z0              6 ->   2     14
+    mean_enc_z1              6 ->   2     14
+    mean_enc_z2              6 ->   2     14
+    mean_enc_z3              6 ->   2     14
+    mean_enc_z4              6 ->   2     14
+    mean_enc_z5              6 ->   2     14
+    mean_enc_z6              6 ->   2     14
+    mean_enc_z7              6 ->   2     14
+    logvar_enc_z0            6 ->   2     14
+    logvar_enc_z1            6 ->   2     14
+    logvar_enc_z2            6 ->   2     14
+    logvar_enc_z3            6 ->   2     14
+    logvar_enc_z4            6 ->   2     14
+    logvar_enc_z5            6 ->   2     14
+    logvar_enc_z6            6 ->   2     14
+    logvar_enc_z7            6 ->   2     14
+    mean_dec_z               3 ->   2      8
+    layer_h1_                2 ->  40    120
+    layer_h20                5 ->   1      6
+    layer_h2_sigma0          5 ->   1      6
+    layer_h21                5 ->   1      6
+    layer_h22                5 ->   1      6
+    layer_h2_sigma2          5 ->   1      6
+    layer_h23                5 ->   1      6
+    layer_h2_sigma3          5 ->   1      6
+    layer_h24                5 ->   1      6
+    layer_h25                5 ->   1      6
+    layer_h26                5 ->   1      6
+    layer_h27                5 ->   1      6
+  total trainable parameters: 451
+
+PROJECT SIZE
+  .py files in code_tf2: 23 (14 code + 9 tests)
+    code : CCHVAE.py, DagGnn.py, Decoder.py, Dependency.py, Encoder.py, Evaluation.py, Helpers.py, LaugelEtAl.py, Loglik.py, Sampling.py, llm_explain.py, make_figures.py, patch_remove_dagma.py, run_baseline.py
+    tests: test_cchvae.py, test_data.py, test_dependency.py, test_evaluation.py, test_helpers.py, test_loglik.py, test_metrics.py, test_model.py, test_sampling.py
+  .py files in the whole project (code + code_tf2, no .venv): 45
+  limit to compare with: 20
+
+counterfactuals saved to: results_seeds\seed2\synthetic\counterfactuals_synthetic_gat_full_baseline.csv, results_seeds\seed2\synthetic\counterfactuals_synthetic_gat_full_filter.csv, results_seeds\seed2\synthetic\counterfactuals_synthetic_gat_full_rank.csv, results_seeds\seed2\synthetic\counterfactuals_synthetic_gat_full_action.csv, results_seeds\seed2\synthetic\counterfactuals_synthetic_gat_full_topk.csv, results_seeds\seed2\synthetic\counterfactuals_synthetic_gat_full_diverse.csv
+[*] models saved to results_seeds\seed2\synthetic\models

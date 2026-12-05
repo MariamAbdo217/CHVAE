@@ -1,0 +1,360 @@
+WARNING:tensorflow:From I:\New Volume\Fall 2026\Advanced ML\Project\CHVAE-main\.venv\Lib\site-packages\keras\src\losses.py:2976: The name tf.losses.sparse_softmax_cross_entropy is deprecated. Please use tf.compat.v1.losses.sparse_softmax_cross_entropy instead.
+
+WARNING:tensorflow:From I:\New Volume\Fall 2026\Advanced ML\Project\CHVAE-main\.venv\Lib\site-packages\tensorflow_probability\python\internal\backend\numpy\_utils.py:48: The name tf.logging.TaskLevelStatusMessage is deprecated. Please use tf.compat.v1.logging.TaskLevelStatusMessage instead.
+
+WARNING:tensorflow:From I:\New Volume\Fall 2026\Advanced ML\Project\CHVAE-main\.venv\Lib\site-packages\tensorflow_probability\python\internal\backend\numpy\_utils.py:48: The name tf.control_flow_v2_enabled is deprecated. Please use tf.compat.v1.control_flow_v2_enabled instead.
+
+WARNING:tensorflow:From I:\New Volume\Fall 2026\Advanced ML\Project\CHVAE-main\.venv\Lib\site-packages\keras\src\backend.py:873: The name tf.get_default_graph is deprecated. Please use tf.compat.v1.get_default_graph instead.
+
+[*] data: 8291 rows, 17 free + 3 conditioning features
+[*] classifier: logistic regression: C = 0.01, test accuracy 0.7096, 428 test points need a counterfactual
+  0%|          | 0/50 [00:00<?, ?it/s]  2%|2         | 1/50 [00:07<05:47,  7.08s/it]  4%|4         | 2/50 [00:07<02:26,  3.06s/it]  6%|6         | 3/50 [00:07<01:23,  1.77s/it]  8%|8         | 4/50 [00:07<00:53,  1.17s/it] 10%|#         | 5/50 [00:08<00:37,  1.20it/s] 12%|#2        | 6/50 [00:08<00:27,  1.57it/s] 14%|#4        | 7/50 [00:08<00:22,  1.93it/s] 16%|#6        | 8/50 [00:08<00:18,  2.24it/s] 18%|#8        | 9/50 [00:09<00:16,  2.53it/s] 20%|##        | 10/50 [00:09<00:14,  2.73it/s] 22%|##2       | 11/50 [00:09<00:13,  2.92it/s] 24%|##4       | 12/50 [00:10<00:12,  3.08it/s] 26%|##6       | 13/50 [00:10<00:11,  3.19it/s] 28%|##8       | 14/50 [00:10<00:11,  3.24it/s] 30%|###       | 15/50 [00:10<00:10,  3.36it/s] 32%|###2      | 16/50 [00:11<00:10,  3.37it/s] 34%|###4      | 17/50 [00:11<00:09,  3.44it/s] 36%|###6      | 18/50 [00:11<00:09,  3.46it/s] 38%|###8      | 19/50 [00:12<00:08,  3.47it/s] 40%|####      | 20/50 [00:12<00:08,  3.47it/s] 42%|####2     | 21/50 [00:12<00:08,  3.47it/s] 44%|####4     | 22/50 [00:12<00:07,  3.50it/s] 46%|####6     | 23/50 [00:13<00:07,  3.50it/s] 48%|####8     | 24/50 [00:13<00:07,  3.45it/s] 50%|#####     | 25/50 [00:13<00:07,  3.46it/s] 52%|#####2    | 26/50 [00:14<00:06,  3.48it/s] 54%|#####4    | 27/50 [00:14<00:06,  3.48it/s] 56%|#####6    | 28/50 [00:14<00:06,  3.49it/s] 58%|#####8    | 29/50 [00:14<00:06,  3.47it/s] 60%|######    | 30/50 [00:15<00:05,  3.44it/s] 62%|######2   | 31/50 [00:15<00:05,  3.46it/s] 64%|######4   | 32/50 [00:15<00:05,  3.41it/s] 66%|######6   | 33/50 [00:16<00:04,  3.43it/s] 68%|######8   | 34/50 [00:16<00:04,  3.45it/s] 70%|#######   | 35/50 [00:16<00:04,  3.46it/s] 72%|#######2  | 36/50 [00:16<00:04,  3.47it/s] 74%|#######4  | 37/50 [00:17<00:03,  3.48it/s] 76%|#######6  | 38/50 [00:17<00:03,  3.49it/s] 78%|#######8  | 39/50 [00:17<00:03,  3.49it/s] 80%|########  | 40/50 [00:18<00:02,  3.49it/s] 82%|########2 | 41/50 [00:18<00:02,  3.49it/s] 84%|########4 | 42/50 [00:18<00:02,  3.55it/s] 86%|########6 | 43/50 [00:18<00:01,  3.53it/s] 88%|########8 | 44/50 [00:19<00:01,  3.46it/s] 90%|######### | 45/50 [00:19<00:01,  3.53it/s] 92%|#########2| 46/50 [00:19<00:01,  3.53it/s] 94%|#########3| 47/50 [00:20<00:00,  3.52it/s] 96%|#########6| 48/50 [00:20<00:00,  3.51it/s] 98%|#########8| 49/50 [00:20<00:00,  3.61it/s]100%|##########| 50/50 [00:20<00:00,  3.62it/s]100%|##########| 50/50 [00:20<00:00,  2.39it/s]
+I:\New Volume\Fall 2026\Advanced ML\Project\CHVAE-main\.venv\Lib\site-packages\keras\src\initializers\initializers.py:120: UserWarning: The initializer RandomNormal is unseeded and being called multiple times, which will return identical values each time (even if the initializer is unseeded). Please update your code to provide a seed to the initializer, or avoid using the same initializer instance more than once.
+  warnings.warn(
+Epoch: [ 0]  time: 7.0819, train_loglik: -1056.73921080, KL_z: 1.91224754, KL_s: 0.00299587, ELBO: -1058.65445421
+Epoch: [ 1]  time: 7.3212, train_loglik: -977.75631961, KL_z: 2.02681215, KL_s: 0.03225409, ELBO: -979.81538585
+Epoch: [ 2]  time: 7.5684, train_loglik: -772.28363862, KL_z: 2.70310617, KL_s: 0.29023092, ELBO: -775.27697571
+Epoch: [ 3]  time: 7.8056, train_loglik: -548.01400427, KL_z: 3.78598577, KL_s: 0.53459289, ELBO: -552.33458293
+Epoch: [ 4]  time: 8.0429, train_loglik: -402.81787810, KL_z: 4.90589990, KL_s: 0.65153608, ELBO: -408.37531409
+Epoch: [ 5]  time: 8.2966, train_loglik: -309.90539303, KL_z: 5.92202609, KL_s: 0.72552479, ELBO: -316.55294391
+Epoch: [ 6]  time: 8.5716, train_loglik: -246.64880289, KL_z: 6.83942627, KL_s: 0.78092316, ELBO: -254.26915232
+Epoch: [ 7]  time: 8.8672, train_loglik: -201.49515430, KL_z: 7.58149856, KL_s: 0.81969943, ELBO: -209.89635229
+Epoch: [ 8]  time: 9.1507, train_loglik: -169.62463977, KL_z: 8.21537520, KL_s: 0.84993497, ELBO: -178.68994994
+Epoch: [ 9]  time: 9.4527, train_loglik: -146.15941352, KL_z: 8.64422914, KL_s: 0.87146386, ELBO: -155.67510652
+Epoch: [10]  time: 9.7385, train_loglik: -128.91707054, KL_z: 8.95869193, KL_s: 0.88624675, ELBO: -138.76200922
+Epoch: [11]  time: 10.0236, train_loglik: -115.77462418, KL_z: 9.10370577, KL_s: 0.89903082, ELBO: -125.77736077
+Epoch: [12]  time: 10.3096, train_loglik: -105.99839381, KL_z: 9.13677530, KL_s: 0.91100236, ELBO: -116.04617146
+Epoch: [13]  time: 10.6093, train_loglik: -98.44721191, KL_z: 9.06169460, KL_s: 0.91798131, ELBO: -108.42688782
+Epoch: [14]  time: 10.8797, train_loglik: -92.53661903, KL_z: 8.90691485, KL_s: 0.92435280, ELBO: -102.36788668
+Epoch: [15]  time: 11.1755, train_loglik: -87.93411935, KL_z: 8.67004948, KL_s: 0.92942479, ELBO: -97.53359363
+Epoch: [16]  time: 11.4523, train_loglik: -84.21256607, KL_z: 8.41944285, KL_s: 0.93341858, ELBO: -93.56542749
+Epoch: [17]  time: 11.7384, train_loglik: -81.28059666, KL_z: 8.12136048, KL_s: 0.93920886, ELBO: -90.34116600
+Epoch: [18]  time: 12.0250, train_loglik: -78.86527077, KL_z: 7.84756615, KL_s: 0.94064047, ELBO: -87.65347739
+Epoch: [19]  time: 12.3112, train_loglik: -76.63677411, KL_z: 7.56495568, KL_s: 0.94371454, ELBO: -85.14544434
+Epoch: [20]  time: 12.6004, train_loglik: -74.97718873, KL_z: 7.27012851, KL_s: 0.94698243, ELBO: -83.19429967
+Epoch: [21]  time: 12.8796, train_loglik: -73.31726652, KL_z: 7.02571430, KL_s: 0.94356851, ELBO: -81.28654933
+Epoch: [22]  time: 13.1656, train_loglik: -72.02924790, KL_z: 6.79546439, KL_s: 0.94792793, ELBO: -79.77264022
+Epoch: [23]  time: 13.4665, train_loglik: -70.84538465, KL_z: 6.63006668, KL_s: 0.94746874, ELBO: -78.42292007
+Epoch: [24]  time: 13.7521, train_loglik: -69.83904967, KL_z: 6.44426055, KL_s: 0.94692850, ELBO: -77.23023872
+Epoch: [25]  time: 14.0368, train_loglik: -69.02379340, KL_z: 6.30484258, KL_s: 0.94852760, ELBO: -76.27716357
+Epoch: [26]  time: 14.3230, train_loglik: -68.14805309, KL_z: 6.16732109, KL_s: 0.94907828, ELBO: -75.26445246
+Epoch: [27]  time: 14.6090, train_loglik: -67.45400784, KL_z: 6.06165021, KL_s: 0.94625541, ELBO: -74.46191346
+Epoch: [28]  time: 14.8997, train_loglik: -66.74979514, KL_z: 5.95820828, KL_s: 0.94798129, ELBO: -73.65598471
+Epoch: [29]  time: 15.1957, train_loglik: -66.12708020, KL_z: 5.86935721, KL_s: 0.94470558, ELBO: -72.94114299
+Epoch: [30]  time: 15.4825, train_loglik: -65.63446612, KL_z: 5.79593238, KL_s: 0.94530194, ELBO: -72.37570044
+Epoch: [31]  time: 15.7850, train_loglik: -65.20041543, KL_z: 5.71422757, KL_s: 0.94213353, ELBO: -71.85677653
+Epoch: [32]  time: 16.0734, train_loglik: -64.72489708, KL_z: 5.62896319, KL_s: 0.94109947, ELBO: -71.29495974
+Epoch: [33]  time: 16.3586, train_loglik: -64.29322124, KL_z: 5.56246926, KL_s: 0.94016663, ELBO: -70.79585714
+Epoch: [34]  time: 16.6446, train_loglik: -63.86692619, KL_z: 5.49053719, KL_s: 0.93784459, ELBO: -70.29530797
+Epoch: [35]  time: 16.9306, train_loglik: -63.54393681, KL_z: 5.42644204, KL_s: 0.93517604, ELBO: -69.90555488
+Epoch: [36]  time: 17.2155, train_loglik: -63.17987133, KL_z: 5.35865327, KL_s: 0.93166269, ELBO: -69.47018728
+Epoch: [37]  time: 17.5020, train_loglik: -62.90822230, KL_z: 5.28564132, KL_s: 0.92828469, ELBO: -69.12214831
+Epoch: [38]  time: 17.7880, train_loglik: -62.61726457, KL_z: 5.21517210, KL_s: 0.92499320, ELBO: -68.75742986
+Epoch: [39]  time: 18.0739, train_loglik: -62.36274565, KL_z: 5.13508143, KL_s: 0.92321124, ELBO: -68.42103832
+Epoch: [40]  time: 18.3608, train_loglik: -62.09738365, KL_z: 5.06146711, KL_s: 0.91709898, ELBO: -68.07594974
+Epoch: [41]  time: 18.6314, train_loglik: -61.89682430, KL_z: 4.99350888, KL_s: 0.91366999, ELBO: -67.80400316
+Epoch: [42]  time: 18.9191, train_loglik: -61.75020161, KL_z: 4.90954908, KL_s: 0.90973314, ELBO: -67.56948383
+Epoch: [43]  time: 19.2204, train_loglik: -61.55593455, KL_z: 4.83014905, KL_s: 0.90600784, ELBO: -67.29209144
+Epoch: [44]  time: 19.4895, train_loglik: -61.36626316, KL_z: 4.74741582, KL_s: 0.89954872, ELBO: -67.01322769
+Epoch: [45]  time: 19.7742, train_loglik: -61.20231732, KL_z: 4.67013642, KL_s: 0.89597198, ELBO: -66.76842572
+Epoch: [46]  time: 20.0605, train_loglik: -61.05089487, KL_z: 4.58419063, KL_s: 0.89428798, ELBO: -66.52937348
+Epoch: [47]  time: 20.3464, train_loglik: -60.91615239, KL_z: 4.49432343, KL_s: 0.88796244, ELBO: -66.29843826
+Epoch: [48]  time: 20.6061, train_loglik: -60.79871368, KL_z: 4.40585901, KL_s: 0.88250241, ELBO: -66.08707510
+Epoch: [49]  time: 20.8794, train_loglik: -60.69125181, KL_z: 4.32117498, KL_s: 0.87509181, ELBO: -65.88751859
+[*] learning 5 bootstrap DAG-GNN graphs ...
+  bootstrap graph 1/5
+  bootstrap graph 2/5
+  bootstrap graph 3/5
+  bootstrap graph 4/5
+  bootstrap graph 5/5
+[*] training the GAT ...
+[*] dependency model stable_gat built in 290.1 s, pass line 4.625
+[*] counterfactual search: filter
+  0%|          | 0/428 [00:00<?, ?it/s]  0%|          | 2/428 [00:00<00:27, 15.64it/s]  1%|          | 4/428 [00:02<05:28,  1.29it/s]  1%|1         | 6/428 [00:02<03:08,  2.23it/s]  2%|2         | 9/428 [00:02<01:44,  4.02it/s]  3%|2         | 11/428 [00:03<01:20,  5.19it/s]  3%|3         | 14/428 [00:03<00:55,  7.48it/s]  4%|3         | 17/428 [00:03<00:41,  9.81it/s]  4%|4         | 19/428 [00:03<00:37, 10.86it/s]  5%|4         | 21/428 [00:03<00:42,  9.63it/s]  6%|5         | 24/428 [00:03<00:35, 11.42it/s]  6%|6         | 26/428 [00:04<00:33, 11.87it/s]  7%|6         | 28/428 [00:04<00:33, 12.10it/s]  7%|7         | 30/428 [00:04<00:32, 12.41it/s]  7%|7         | 32/428 [00:04<00:32, 12.24it/s]  8%|7         | 34/428 [00:04<00:29, 13.50it/s]  8%|8         | 36/428 [00:04<00:28, 13.69it/s]  9%|8         | 38/428 [00:04<00:26, 14.73it/s] 10%|9         | 41/428 [00:05<00:27, 14.28it/s] 10%|#         | 44/428 [00:05<00:27, 13.98it/s] 11%|#         | 47/428 [00:05<00:25, 14.89it/s] 11%|#1        | 49/428 [00:05<00:25, 14.73it/s] 12%|#2        | 52/428 [00:05<00:25, 14.93it/s] 13%|#2        | 54/428 [00:08<02:15,  2.76it/s] 13%|#3        | 57/428 [00:08<01:34,  3.91it/s] 14%|#3        | 59/428 [00:08<01:16,  4.85it/s] 14%|#4        | 61/428 [00:08<01:02,  5.92it/s] 15%|#4        | 63/428 [00:08<00:52,  6.90it/s] 15%|#5        | 66/428 [00:09<00:39,  9.17it/s] 16%|#5        | 68/428 [00:09<00:35, 10.28it/s] 16%|#6        | 70/428 [00:09<00:31, 11.48it/s] 17%|#6        | 72/428 [00:09<00:28, 12.57it/s] 17%|#7        | 74/428 [00:09<00:25, 13.65it/s] 18%|#7        | 77/428 [00:09<00:22, 15.94it/s] 19%|#8        | 80/428 [00:09<00:19, 17.66it/s] 19%|#9        | 82/428 [00:10<00:23, 14.87it/s] 20%|#9        | 85/428 [00:10<00:20, 16.36it/s] 20%|##        | 87/428 [00:10<00:20, 16.97it/s] 21%|##1       | 90/428 [00:10<00:20, 16.11it/s] 21%|##1       | 92/428 [00:10<00:20, 16.30it/s] 22%|##2       | 95/428 [00:10<00:18, 17.77it/s] 23%|##2       | 97/428 [00:10<00:19, 16.88it/s] 23%|##3       | 100/428 [00:11<00:20, 16.24it/s] 24%|##3       | 102/428 [00:11<00:19, 16.93it/s] 25%|##4       | 105/428 [00:11<00:17, 18.23it/s] 25%|##5       | 107/428 [00:11<00:17, 18.06it/s] 26%|##5       | 110/428 [00:11<00:16, 19.11it/s] 26%|##6       | 112/428 [00:11<00:16, 18.81it/s] 27%|##6       | 114/428 [00:11<00:16, 18.49it/s] 27%|##7       | 116/428 [00:12<00:21, 14.85it/s] 28%|##7       | 118/428 [00:12<00:19, 15.61it/s] 28%|##8       | 120/428 [00:14<02:13,  2.31it/s] 29%|##8       | 122/428 [00:15<01:40,  3.03it/s] 29%|##9       | 125/428 [00:15<01:07,  4.50it/s] 30%|##9       | 127/428 [00:15<00:53,  5.61it/s] 30%|###       | 130/428 [00:15<00:38,  7.72it/s] 31%|###1      | 133/428 [00:15<00:29,  9.94it/s] 32%|###1      | 136/428 [00:15<00:24, 12.03it/s] 32%|###2      | 138/428 [00:15<00:23, 12.16it/s] 33%|###2      | 140/428 [00:15<00:22, 12.90it/s] 33%|###3      | 142/428 [00:16<00:20, 13.97it/s] 34%|###3      | 144/428 [00:16<00:19, 14.89it/s] 34%|###4      | 146/428 [00:16<00:17, 15.86it/s] 35%|###4      | 148/428 [00:16<00:16, 16.82it/s] 35%|###5      | 151/428 [00:16<00:15, 18.24it/s] 36%|###5      | 153/428 [00:16<00:16, 16.21it/s] 36%|###6      | 155/428 [00:16<00:16, 16.67it/s] 37%|###6      | 157/428 [00:17<00:23, 11.69it/s] 37%|###7      | 160/428 [00:17<00:18, 14.15it/s] 38%|###8      | 163/428 [00:17<00:16, 16.34it/s] 39%|###8      | 165/428 [00:17<00:18, 14.50it/s] 39%|###9      | 167/428 [00:17<00:17, 14.70it/s] 39%|###9      | 169/428 [00:17<00:18, 13.64it/s] 40%|###9      | 171/428 [00:17<00:17, 14.71it/s] 41%|####      | 174/428 [00:18<00:15, 16.57it/s] 41%|####1     | 177/428 [00:18<00:14, 17.90it/s] 42%|####2     | 180/428 [00:18<00:13, 17.93it/s] 43%|####2     | 182/428 [00:18<00:16, 14.79it/s] 43%|####2     | 184/428 [00:18<00:15, 15.77it/s] 43%|####3     | 186/428 [00:18<00:15, 16.02it/s] 44%|####3     | 188/428 [00:19<00:15, 15.43it/s] 45%|####4     | 191/428 [00:19<00:14, 16.72it/s] 45%|####5     | 194/428 [00:19<00:12, 18.14it/s] 46%|####6     | 197/428 [00:19<00:12, 19.08it/s] 46%|####6     | 199/428 [00:19<00:12, 18.72it/s] 47%|####6     | 201/428 [00:19<00:13, 16.34it/s] 47%|####7     | 203/428 [00:19<00:14, 15.12it/s] 48%|####8     | 206/428 [00:20<00:13, 16.80it/s] 49%|####8     | 209/428 [00:20<00:12, 17.88it/s] 49%|####9     | 211/428 [00:20<00:12, 17.78it/s] 50%|####9     | 213/428 [00:20<00:12, 17.13it/s] 50%|#####     | 216/428 [00:20<00:11, 18.77it/s] 51%|#####1    | 219/428 [00:20<00:10, 20.17it/s] 52%|#####1    | 222/428 [00:20<00:10, 20.44it/s] 53%|#####2    | 225/428 [00:20<00:10, 19.92it/s] 53%|#####3    | 228/428 [00:21<00:09, 20.95it/s] 54%|#####3    | 231/428 [00:21<00:09, 20.19it/s] 55%|#####4    | 234/428 [00:21<00:09, 20.42it/s] 55%|#####5    | 237/428 [00:21<00:10, 18.82it/s] 56%|#####6    | 240/428 [00:21<00:09, 19.11it/s] 57%|#####6    | 243/428 [00:21<00:10, 17.71it/s] 57%|#####7    | 245/428 [00:22<00:11, 15.37it/s] 58%|#####7    | 248/428 [00:22<00:10, 16.90it/s] 59%|#####8    | 251/428 [00:22<00:09, 17.97it/s] 59%|#####9    | 253/428 [00:25<01:02,  2.80it/s] 60%|#####9    | 255/428 [00:25<00:48,  3.54it/s] 60%|######    | 258/428 [00:25<00:33,  5.03it/s] 61%|######    | 261/428 [00:25<00:25,  6.65it/s] 62%|######1   | 264/428 [00:25<00:18,  8.64it/s] 62%|######2   | 266/428 [00:25<00:17,  9.32it/s] 63%|######2   | 268/428 [00:25<00:16,  9.96it/s] 63%|######3   | 270/428 [00:26<00:13, 11.29it/s] 64%|######3   | 272/428 [00:26<00:12, 12.56it/s] 64%|######4   | 274/428 [00:26<00:11, 12.93it/s] 64%|######4   | 276/428 [00:26<00:11, 13.51it/s] 65%|######4   | 278/428 [00:26<00:10, 14.70it/s] 65%|######5   | 280/428 [00:26<00:11, 12.75it/s] 66%|######6   | 283/428 [00:26<00:09, 15.02it/s] 67%|######6   | 286/428 [00:27<00:08, 16.69it/s] 68%|######7   | 289/428 [00:27<00:08, 16.32it/s] 68%|######8   | 292/428 [00:27<00:07, 17.59it/s] 69%|######8   | 294/428 [00:27<00:07, 17.12it/s] 69%|######9   | 296/428 [00:27<00:08, 15.70it/s] 70%|######9   | 298/428 [00:27<00:08, 16.24it/s] 70%|#######   | 301/428 [00:27<00:07, 17.66it/s] 71%|#######1  | 304/428 [00:28<00:06, 19.30it/s] 71%|#######1  | 306/428 [00:28<00:06, 18.88it/s] 72%|#######2  | 309/428 [00:28<00:06, 19.54it/s] 73%|#######2  | 312/428 [00:28<00:06, 19.30it/s] 74%|#######3  | 315/428 [00:28<00:05, 19.15it/s] 74%|#######4  | 318/428 [00:28<00:05, 19.81it/s] 75%|#######4  | 320/428 [00:28<00:05, 18.07it/s] 75%|#######5  | 322/428 [00:29<00:06, 16.33it/s] 76%|#######5  | 325/428 [00:29<00:05, 17.67it/s] 76%|#######6  | 327/428 [00:29<00:06, 16.04it/s] 77%|#######7  | 330/428 [00:29<00:05, 17.46it/s] 78%|#######7  | 332/428 [00:29<00:05, 17.61it/s] 78%|#######8  | 335/428 [00:29<00:04, 18.65it/s] 79%|#######8  | 337/428 [00:29<00:05, 17.79it/s] 79%|#######9  | 340/428 [00:30<00:04, 18.79it/s] 80%|#######9  | 342/428 [00:30<00:04, 17.30it/s] 81%|########  | 345/428 [00:30<00:04, 19.04it/s] 81%|########1 | 348/428 [00:30<00:04, 19.62it/s] 82%|########2 | 351/428 [00:30<00:04, 18.01it/s] 82%|########2 | 353/428 [00:30<00:04, 17.98it/s] 83%|########2 | 355/428 [00:30<00:04, 17.43it/s] 84%|########3 | 358/428 [00:31<00:03, 19.34it/s] 84%|########4 | 361/428 [00:31<00:03, 19.22it/s] 85%|########5 | 364/428 [00:31<00:03, 19.74it/s] 86%|########5 | 366/428 [00:31<00:03, 17.99it/s] 86%|########6 | 369/428 [00:31<00:03, 18.84it/s] 87%|########6 | 372/428 [00:31<00:02, 20.16it/s] 88%|########7 | 375/428 [00:31<00:02, 20.41it/s] 88%|########8 | 378/428 [00:32<00:02, 18.69it/s] 89%|########9 | 381/428 [00:32<00:02, 17.18it/s] 90%|########9 | 384/428 [00:32<00:02, 18.75it/s] 90%|######### | 386/428 [00:32<00:02, 18.54it/s] 91%|######### | 388/428 [00:32<00:02, 18.43it/s] 91%|#########1| 391/428 [00:32<00:01, 19.20it/s] 92%|#########1| 393/428 [00:32<00:01, 18.97it/s] 93%|#########2| 396/428 [00:33<00:01, 19.57it/s] 93%|#########3| 399/428 [00:33<00:01, 20.39it/s] 94%|#########3| 402/428 [00:33<00:01, 15.45it/s] 94%|#########4| 404/428 [00:33<00:01, 14.67it/s] 95%|#########4| 406/428 [00:33<00:01, 15.37it/s] 95%|#########5| 408/428 [00:33<00:01, 15.47it/s] 96%|#########5| 410/428 [00:33<00:01, 16.10it/s] 96%|#########6| 413/428 [00:34<00:00, 16.52it/s] 97%|#########6| 415/428 [00:34<00:00, 16.78it/s] 97%|#########7| 417/428 [00:34<00:00, 16.41it/s] 98%|#########7| 419/428 [00:34<00:00, 14.48it/s] 99%|#########8| 422/428 [00:34<00:00, 16.97it/s] 99%|#########9| 425/428 [00:34<00:00, 18.35it/s]100%|##########| 428/428 [00:34<00:00, 20.12it/s]100%|##########| 428/428 [00:34<00:00, 12.24it/s]
+[*] counterfactual search: rank
+  0%|          | 0/428 [00:00<?, ?it/s]  1%|          | 3/428 [00:00<00:17, 23.75it/s]  1%|1         | 6/428 [00:00<00:19, 21.28it/s]  2%|2         | 9/428 [00:00<00:20, 20.67it/s]  3%|2         | 12/428 [00:00<00:19, 21.18it/s]  4%|3         | 15/428 [00:00<00:19, 21.60it/s]  4%|4         | 18/428 [00:00<00:18, 22.13it/s]  5%|4         | 21/428 [00:00<00:18, 22.21it/s]  6%|5         | 24/428 [00:01<00:18, 22.32it/s]  6%|6         | 27/428 [00:01<00:17, 22.89it/s]  7%|7         | 30/428 [00:01<00:17, 22.74it/s]  8%|7         | 33/428 [00:01<00:17, 22.90it/s]  8%|8         | 36/428 [00:01<00:16, 23.17it/s]  9%|9         | 39/428 [00:01<00:16, 23.29it/s] 10%|9         | 42/428 [00:01<00:17, 22.56it/s] 11%|#         | 45/428 [00:02<00:17, 22.11it/s] 11%|#1        | 48/428 [00:02<00:16, 22.59it/s] 12%|#1        | 51/428 [00:02<00:17, 22.01it/s] 13%|#2        | 54/428 [00:02<00:16, 22.21it/s] 13%|#3        | 57/428 [00:02<00:16, 22.50it/s] 14%|#4        | 60/428 [00:02<00:18, 20.24it/s] 15%|#4        | 63/428 [00:02<00:17, 20.46it/s] 15%|#5        | 66/428 [00:03<00:17, 20.64it/s] 16%|#6        | 69/428 [00:03<00:17, 20.76it/s] 17%|#6        | 72/428 [00:03<00:16, 21.54it/s] 18%|#7        | 75/428 [00:03<00:16, 21.39it/s] 18%|#8        | 78/428 [00:03<00:15, 22.00it/s] 19%|#8        | 81/428 [00:03<00:16, 21.62it/s] 20%|#9        | 84/428 [00:03<00:16, 21.45it/s] 20%|##        | 87/428 [00:03<00:16, 21.18it/s] 21%|##1       | 90/428 [00:04<00:16, 20.71it/s] 22%|##1       | 93/428 [00:04<00:15, 21.71it/s] 22%|##2       | 96/428 [00:04<00:15, 21.94it/s] 23%|##3       | 99/428 [00:04<00:15, 21.59it/s] 24%|##3       | 102/428 [00:04<00:14, 22.30it/s] 25%|##4       | 105/428 [00:04<00:14, 21.71it/s] 25%|##5       | 108/428 [00:04<00:15, 21.04it/s] 26%|##5       | 111/428 [00:05<00:15, 20.27it/s] 27%|##6       | 114/428 [00:05<00:15, 19.87it/s] 27%|##7       | 117/428 [00:05<00:14, 21.24it/s] 28%|##8       | 120/428 [00:05<00:14, 21.81it/s] 29%|##8       | 123/428 [00:05<00:13, 22.06it/s] 29%|##9       | 126/428 [00:05<00:13, 22.55it/s] 30%|###       | 129/428 [00:05<00:13, 21.86it/s] 31%|###       | 132/428 [00:06<00:13, 21.78it/s] 32%|###1      | 135/428 [00:06<00:13, 22.32it/s] 32%|###2      | 138/428 [00:06<00:13, 21.88it/s] 33%|###2      | 141/428 [00:06<00:13, 21.33it/s] 34%|###3      | 144/428 [00:06<00:14, 20.17it/s] 34%|###4      | 147/428 [00:06<00:13, 20.42it/s] 35%|###5      | 150/428 [00:06<00:13, 20.66it/s] 36%|###5      | 153/428 [00:07<00:12, 21.43it/s] 36%|###6      | 156/428 [00:07<00:12, 21.31it/s] 37%|###7      | 159/428 [00:07<00:12, 21.79it/s] 38%|###7      | 162/428 [00:07<00:11, 22.41it/s] 39%|###8      | 165/428 [00:07<00:11, 23.40it/s] 39%|###9      | 168/428 [00:07<00:11, 22.19it/s] 40%|###9      | 171/428 [00:07<00:11, 22.01it/s] 41%|####      | 174/428 [00:08<00:11, 22.20it/s] 41%|####1     | 177/428 [00:08<00:11, 21.41it/s] 42%|####2     | 180/428 [00:08<00:11, 21.22it/s] 43%|####2     | 183/428 [00:08<00:11, 21.35it/s] 43%|####3     | 186/428 [00:08<00:11, 21.26it/s] 44%|####4     | 189/428 [00:08<00:11, 21.26it/s] 45%|####4     | 192/428 [00:08<00:11, 20.83it/s] 46%|####5     | 195/428 [00:09<00:10, 21.48it/s] 46%|####6     | 198/428 [00:09<00:10, 22.41it/s] 47%|####6     | 201/428 [00:09<00:10, 21.97it/s] 48%|####7     | 204/428 [00:09<00:10, 21.97it/s] 48%|####8     | 207/428 [00:09<00:09, 22.12it/s] 49%|####9     | 210/428 [00:09<00:09, 22.37it/s] 50%|####9     | 213/428 [00:09<00:09, 22.32it/s] 50%|#####     | 216/428 [00:09<00:09, 21.62it/s] 51%|#####1    | 219/428 [00:10<00:09, 22.21it/s] 52%|#####1    | 222/428 [00:10<00:09, 22.44it/s] 53%|#####2    | 225/428 [00:10<00:09, 22.39it/s] 53%|#####3    | 228/428 [00:10<00:08, 22.58it/s] 54%|#####3    | 231/428 [00:10<00:08, 23.18it/s] 55%|#####4    | 234/428 [00:10<00:08, 23.48it/s] 55%|#####5    | 237/428 [00:10<00:08, 22.00it/s] 56%|#####6    | 240/428 [00:11<00:08, 22.20it/s] 57%|#####6    | 243/428 [00:11<00:08, 21.68it/s] 57%|#####7    | 246/428 [00:11<00:08, 22.07it/s] 58%|#####8    | 249/428 [00:11<00:08, 21.96it/s] 59%|#####8    | 252/428 [00:11<00:08, 20.73it/s] 60%|#####9    | 255/428 [00:11<00:07, 21.74it/s] 60%|######    | 258/428 [00:11<00:07, 21.54it/s] 61%|######    | 261/428 [00:12<00:07, 20.99it/s] 62%|######1   | 264/428 [00:12<00:07, 21.22it/s] 62%|######2   | 267/428 [00:12<00:07, 21.74it/s] 63%|######3   | 270/428 [00:12<00:07, 22.22it/s] 64%|######3   | 273/428 [00:12<00:06, 22.96it/s] 64%|######4   | 276/428 [00:12<00:06, 23.26it/s] 65%|######5   | 279/428 [00:12<00:06, 21.79it/s] 66%|######5   | 282/428 [00:12<00:06, 21.56it/s] 67%|######6   | 285/428 [00:13<00:06, 20.70it/s] 67%|######7   | 288/428 [00:13<00:06, 21.46it/s] 68%|######7   | 291/428 [00:13<00:06, 21.34it/s] 69%|######8   | 294/428 [00:13<00:06, 21.30it/s] 69%|######9   | 297/428 [00:13<00:06, 21.18it/s] 70%|#######   | 300/428 [00:13<00:06, 21.09it/s] 71%|#######   | 303/428 [00:13<00:05, 21.05it/s] 71%|#######1  | 306/428 [00:14<00:05, 21.07it/s] 72%|#######2  | 309/428 [00:14<00:05, 20.74it/s] 73%|#######2  | 312/428 [00:14<00:05, 20.47it/s] 74%|#######3  | 315/428 [00:14<00:05, 19.99it/s] 74%|#######4  | 318/428 [00:14<00:05, 20.80it/s] 75%|#######5  | 321/428 [00:14<00:05, 21.06it/s] 76%|#######5  | 324/428 [00:14<00:04, 21.65it/s] 76%|#######6  | 327/428 [00:15<00:04, 22.00it/s] 77%|#######7  | 330/428 [00:15<00:04, 21.69it/s] 78%|#######7  | 333/428 [00:15<00:04, 20.86it/s] 79%|#######8  | 336/428 [00:15<00:04, 21.04it/s] 79%|#######9  | 339/428 [00:15<00:04, 20.44it/s] 80%|#######9  | 342/428 [00:15<00:04, 21.19it/s] 81%|########  | 345/428 [00:15<00:03, 21.85it/s] 81%|########1 | 348/428 [00:16<00:03, 21.07it/s] 82%|########2 | 351/428 [00:16<00:03, 21.12it/s] 83%|########2 | 354/428 [00:16<00:03, 21.79it/s] 83%|########3 | 357/428 [00:16<00:03, 21.93it/s] 84%|########4 | 360/428 [00:16<00:03, 22.19it/s] 85%|########4 | 363/428 [00:16<00:02, 22.33it/s] 86%|########5 | 366/428 [00:16<00:02, 22.40it/s] 86%|########6 | 369/428 [00:17<00:02, 22.37it/s] 87%|########6 | 372/428 [00:17<00:02, 22.48it/s] 88%|########7 | 375/428 [00:17<00:02, 21.42it/s] 88%|########8 | 378/428 [00:17<00:02, 21.29it/s] 89%|########9 | 381/428 [00:17<00:02, 21.50it/s] 90%|########9 | 384/428 [00:17<00:02, 21.70it/s] 90%|######### | 387/428 [00:17<00:01, 21.74it/s] 91%|#########1| 390/428 [00:17<00:01, 22.13it/s] 92%|#########1| 393/428 [00:18<00:01, 22.02it/s] 93%|#########2| 396/428 [00:18<00:01, 21.69it/s] 93%|#########3| 399/428 [00:18<00:01, 21.41it/s] 94%|#########3| 402/428 [00:18<00:01, 21.39it/s] 95%|#########4| 405/428 [00:18<00:01, 21.27it/s] 95%|#########5| 408/428 [00:18<00:00, 21.75it/s] 96%|#########6| 411/428 [00:18<00:00, 22.48it/s] 97%|#########6| 414/428 [00:19<00:00, 21.94it/s] 97%|#########7| 417/428 [00:19<00:00, 21.93it/s] 98%|#########8| 420/428 [00:19<00:00, 22.83it/s] 99%|#########8| 423/428 [00:19<00:00, 22.84it/s]100%|#########9| 426/428 [00:19<00:00, 23.47it/s]100%|##########| 428/428 [00:19<00:00, 21.73it/s]
+
+C-CHVAE (TF2 port) on FICO HELOC: filter, rank
+============================================================
+command options: {'data_dir': None, 'epochs': 50, 'test_size': 0.1, 'batch_size': 100, 'z_dim': 2, 's_dim': 3, 'y_dim': 5, 'learning_rate': 0.001, 'k': 1, 'degree_active': 1, 'search_samples': 1000, 'step_size': 0.5, 'max_step': 100, 'normalization': 0, 'seed': 619, 'out_dir': 'results_final\\heloc', 'sparsity_tol': 0.05, 'methods': 'filter,rank', 'k_div': 3, 'div_weight': 1.0, 'clf': 'lr', 'n_boot': 5, 'save_models': 1, 'dep_quantile': 0.95, 'dep_weight': 1.0, 'val_share': 0.1, 'data': 'heloc', 'syn_csv': '../data/synthetic_data/synthetic_credit_realistic.csv', 'dep_model': 'stable_gat', 'daggnn_threshold': 0.2, 'gat_agg': 'max'}
+
+DATA AND CLASSIFIER
+  train rows 7461, test rows 830 (test_size 0.1)
+  logistic regression: C = 0.01, test accuracy 0.7096
+  test points predicted 1 (need a counterfactual): 428
+
+DEPENDENCY MODEL: stable_gat (GAT on 5 bootstrap DAG-GNN graphs, threshold 0.2; 25 arrows seen at least once, 16 in every graph)
+    ExternalRiskEstimate -> PercentTradesNeverDelq  (in 100% of the graphs)
+    ExternalRiskEstimate -> MaxDelq2PublicRecLast12M  (in 40% of the graphs)
+    ExternalRiskEstimate -> NetFractionRevolvingBurden  (in 100% of the graphs)
+    ExternalRiskEstimate -> NumBank2NatlTradesWHighUtilization  (in 60% of the graphs)
+    AverageMInFile -> NumSatisfactoryTrades  (in 80% of the graphs)
+    AverageMInFile -> NumTradesOpeninLast12M  (in 100% of the graphs)
+    NumSatisfactoryTrades -> NumTotalTrades  (in 100% of the graphs)
+    NumSatisfactoryTrades -> NumRevolvingTradesWBalance  (in 100% of the graphs)
+    NumSatisfactoryTrades -> NumInstallTradesWBalance  (in 100% of the graphs)
+    NumTrades60Ever2DerogPubRec -> NumTrades90Ever2DerogPubRec  (in 100% of the graphs)
+    PercentTradesNeverDelq -> NumSatisfactoryTrades  (in 100% of the graphs)
+    PercentTradesNeverDelq -> NumTrades60Ever2DerogPubRec  (in 80% of the graphs)
+    PercentTradesNeverDelq -> MaxDelqEver  (in 60% of the graphs)
+    MaxDelq2PublicRecLast12M -> MaxDelqEver  (in 100% of the graphs)
+    MaxDelqEver -> NumTrades60Ever2DerogPubRec  (in 100% of the graphs)
+    NumTradesOpeninLast12M -> MSinceMostRecentTradeOpen  (in 100% of the graphs)
+    PercentInstallTrades -> NumRevolvingTradesWBalance  (in 80% of the graphs)
+    PercentInstallTrades -> NumInstallTradesWBalance  (in 100% of the graphs)
+    NumInqLast6M -> NumInqLast6Mexcl7days  (in 20% of the graphs)
+    NumInqLast6Mexcl7days -> NumInqLast6M  (in 80% of the graphs)
+    NetFractionRevolvingBurden -> NumBank2NatlTradesWHighUtilization  (in 100% of the graphs)
+    NumRevolvingTradesWBalance -> PercentInstallTrades  (in 20% of the graphs)
+    PercentTradesWBalance -> PercentInstallTrades  (in 100% of the graphs)
+    PercentTradesWBalance -> NetFractionRevolvingBurden  (in 100% of the graphs)
+    PercentTradesWBalance -> NumRevolvingTradesWBalance  (in 100% of the graphs)
+  score of a person = max over features of |x - GAT guess| / sigma
+  features never scored (no parents): PercentTradesWBalance
+  learned on 6715 training rows; pass line set on 746 held-out training rows (95% of them pass): 4.625
+  time to build the dependency model and pass line: 290.12 s
+  for reference, the ORIGINAL rejected people: mean dependency score 2.619, 91.8% pass the line
+  NOTE: the dependency score uses the same model that filter/rank use, so it favours them by construction
+
+COMPARISON (valid first counterfactuals)
+  metric                                            filter        rank
+  validity (all points)                             0.9907      1.0000
+  coverage                                          0.9907      1.0000
+  search gave up (points)                                4           0
+  L1 distance, standardized (lower better)         14.0023     13.3102
+  L1 distance, raw units                             106.2       101.0
+  L2 distance, raw units                              44.6        42.5
+  features changed of 17 (lower = sparser)           13.54       13.49
+  plausibility (all in training range)              0.1863      0.2360
+  dependency score (lower better)                    3.729       5.142
+  share passing dependency line                     1.0000      0.6752
+  CROSS-JUDGE: share passing the linear line        0.4151      0.4486
+  ACTIONABILITY: lowers a past-history feature      0.6392      0.6822
+  effort (weighted standardized L1)                20.2071     18.9679
+  DIVERSITY (k>1): all k valid                           -           -
+  mean pairwise distance of the k                        -           -
+  different sets of changed features (of k)              -           -
+  share of all k passing dependency line                 -           -
+  search steps per point                               3.5         2.0
+  search time per point (s)                          0.082       0.046
+  approved candidates kept                            7.2%      100.0%
+
+COUNTERFACTUAL RESULTS: filter
+  validity (all 428 points, missing = invalid): 0.9907
+  validity (only the 424 points that got a counterfactual): 1.0000
+  coverage (>= 1 valid counterfactual): 0.9907
+  search gave up (max_step reached): 4 points
+  average search steps per point: 3.5
+  search time per point: mean 0.082 s, median 0.048 s, max 2.672 s
+  approved candidates kept after filtering: 24972 of 346972 (7.2%)
+  average L1 distance (raw units): 106.1934   (median 100.0000)
+  average L2 distance (raw units): 44.5573   (median 41.8091)
+  average L1 distance (standardized free features): 14.0023
+  sparsity: average features changed 13.54 of 17 (strict: 13.54; tolerance 0.05 x training std)
+  share of counterfactuals changing each feature:
+    MSinceMostRecentTradeOpen                 93.2%
+    NumSatisfactoryTrades                     96.0%
+    NumTrades60Ever2DerogPubRec               53.5%
+    NumTrades90Ever2DerogPubRec               37.7%
+    PercentTradesNeverDelq                    97.9%
+    MaxDelq2PublicRecLast12M                  83.3%
+    MaxDelqEver                               69.8%
+    NumTotalTrades                            96.7%
+    NumTradesOpeninLast12M                    75.9%
+    PercentInstallTrades                      97.4%
+    NumInqLast6M                              65.3%
+    NumInqLast6Mexcl7days                     66.7%
+    NetFractionRevolvingBurden                97.4%
+    NumRevolvingTradesWBalance                84.2%
+    NumInstallTradesWBalance                  70.0%
+    NumBank2NatlTradesWHighUtilization        70.8%
+    PercentTradesWBalance                     97.9%
+  plausibility (all features inside training range): 0.1863
+    NumTrades60Ever2DerogPubRec              35 implausible values (training range 1 .. 20)
+    PercentTradesNeverDelq                   262 implausible values (training range 21 .. 101)
+    MaxDelq2PublicRecLast12M                 69 implausible values (training range 1 .. 10)
+    MaxDelqEver                              61 implausible values (training range 3 .. 9)
+    NumTradesOpeninLast12M                   12 implausible values (training range 1 .. 20)
+    NumInstallTradesWBalance                 28 implausible values (training range 2 .. 24)
+    NumBank2NatlTradesWHighUtilization       77 implausible values (training range 1 .. 19)
+    PercentTradesWBalance                    5 implausible values (training range 9 .. 101)
+  dependency score (the chosen dependency model, lower = fits better): mean 3.729, median 3.934
+  share passing the pass line 4.625: 1.0000
+
+COUNTERFACTUAL RESULTS: rank
+  validity (all 428 points, missing = invalid): 1.0000
+  validity (only the 428 points that got a counterfactual): 1.0000
+  coverage (>= 1 valid counterfactual): 1.0000
+  search gave up (max_step reached): 0 points
+  average search steps per point: 2.0
+  search time per point: mean 0.046 s, median 0.046 s, max 0.087 s
+  approved candidates kept after filtering: 183983 of 183983 (100.0%)
+  average L1 distance (raw units): 101.0280   (median 95.0000)
+  average L2 distance (raw units): 42.5274   (median 39.7618)
+  average L1 distance (standardized free features): 13.3102
+  sparsity: average features changed 13.49 of 17 (strict: 13.49; tolerance 0.05 x training std)
+  share of counterfactuals changing each feature:
+    MSinceMostRecentTradeOpen                 91.6%
+    NumSatisfactoryTrades                     96.7%
+    NumTrades60Ever2DerogPubRec               53.5%
+    NumTrades90Ever2DerogPubRec               36.4%
+    PercentTradesNeverDelq                    97.4%
+    MaxDelq2PublicRecLast12M                  78.3%
+    MaxDelqEver                               72.2%
+    NumTotalTrades                            94.4%
+    NumTradesOpeninLast12M                    74.8%
+    PercentInstallTrades                      97.9%
+    NumInqLast6M                              65.7%
+    NumInqLast6Mexcl7days                     70.6%
+    NetFractionRevolvingBurden                98.8%
+    NumRevolvingTradesWBalance                83.9%
+    NumInstallTradesWBalance                  70.6%
+    NumBank2NatlTradesWHighUtilization        68.5%
+    PercentTradesWBalance                     97.7%
+  plausibility (all features inside training range): 0.2360
+    NumTrades60Ever2DerogPubRec              21 implausible values (training range 1 .. 20)
+    NumTrades90Ever2DerogPubRec              34 implausible values (training range 1 .. 20)
+    PercentTradesNeverDelq                   236 implausible values (training range 21 .. 101)
+    MaxDelq2PublicRecLast12M                 57 implausible values (training range 1 .. 10)
+    MaxDelqEver                              52 implausible values (training range 3 .. 9)
+    NumTradesOpeninLast12M                   8 implausible values (training range 1 .. 20)
+    NumInqLast6M                             14 implausible values (training range 1 .. 67)
+    NumInqLast6Mexcl7days                    5 implausible values (training range 1 .. 67)
+    NumRevolvingTradesWBalance               4 implausible values (training range 1 .. 33)
+    NumInstallTradesWBalance                 19 implausible values (training range 2 .. 24)
+    NumBank2NatlTradesWHighUtilization       56 implausible values (training range 1 .. 19)
+    PercentTradesWBalance                    4 implausible values (training range 9 .. 101)
+  dependency score (the chosen dependency model, lower = fits better): mean 5.142, median 3.645
+  share passing the pass line 4.625: 0.6752
+
+TRAINING LOSS PER EPOCH (loss = -ELBO with reconstruction weight 1.2)
+  epoch   0  tau 1.000  loss 1270.0023  loglik -1056.7392  KL_z 1.9122  KL_s 0.0030
+  epoch   1  tau 0.999  loss 1175.3667  loglik -977.7563  KL_z 2.0268  KL_s 0.0323
+  epoch   2  tau 0.998  loss 929.7337  loglik -772.2836  KL_z 2.7031  KL_s 0.2902
+  epoch   3  tau 0.997  loss 661.9374  loglik -548.0140  KL_z 3.7860  KL_s 0.5346
+  epoch   4  tau 0.996  loss 488.9389  loglik -402.8179  KL_z 4.9059  KL_s 0.6515
+  epoch   5  tau 0.995  loss 378.5340  loglik -309.9054  KL_z 5.9220  KL_s 0.7255
+  epoch   6  tau 0.994  loss 303.5989  loglik -246.6488  KL_z 6.8394  KL_s 0.7809
+  epoch   7  tau 0.993  loss 250.1954  loglik -201.4952  KL_z 7.5815  KL_s 0.8197
+  epoch   8  tau 0.992  loss 212.6149  loglik -169.6246  KL_z 8.2154  KL_s 0.8499
+  epoch   9  tau 0.991  loss 184.9070  loglik -146.1594  KL_z 8.6442  KL_s 0.8715
+  epoch  10  tau 0.990  loss 164.5454  loglik -128.9171  KL_z 8.9587  KL_s 0.8862
+  epoch  11  tau 0.989  loss 148.9323  loglik -115.7746  KL_z 9.1037  KL_s 0.8990
+  epoch  12  tau 0.988  loss 137.2459  loglik -105.9984  KL_z 9.1368  KL_s 0.9110
+  epoch  13  tau 0.987  loss 128.1163  loglik -98.4472  KL_z 9.0617  KL_s 0.9180
+  epoch  14  tau 0.986  loss 120.8752  loglik -92.5366  KL_z 8.9069  KL_s 0.9244
+  epoch  15  tau 0.985  loss 115.1204  loglik -87.9341  KL_z 8.6700  KL_s 0.9294
+  epoch  16  tau 0.984  loss 110.4079  loglik -84.2126  KL_z 8.4194  KL_s 0.9334
+  epoch  17  tau 0.983  loss 106.5973  loglik -81.2806  KL_z 8.1214  KL_s 0.9392
+  epoch  18  tau 0.982  loss 103.4265  loglik -78.8653  KL_z 7.8476  KL_s 0.9406
+  epoch  19  tau 0.981  loss 100.4728  loglik -76.6368  KL_z 7.5650  KL_s 0.9437
+  epoch  20  tau 0.980  loss 98.1897  loglik -74.9772  KL_z 7.2701  KL_s 0.9470
+  epoch  21  tau 0.979  loss 95.9500  loglik -73.3173  KL_z 7.0257  KL_s 0.9436
+  epoch  22  tau 0.978  loss 94.1785  loglik -72.0292  KL_z 6.7955  KL_s 0.9479
+  epoch  23  tau 0.977  loss 92.5920  loglik -70.8454  KL_z 6.6301  KL_s 0.9475
+  epoch  24  tau 0.976  loss 91.1981  loglik -69.8390  KL_z 6.4443  KL_s 0.9469
+  epoch  25  tau 0.975  loss 90.0819  loglik -69.0238  KL_z 6.3048  KL_s 0.9485
+  epoch  26  tau 0.974  loss 88.8941  loglik -68.1481  KL_z 6.1673  KL_s 0.9491
+  epoch  27  tau 0.973  loss 87.9527  loglik -67.4540  KL_z 6.0617  KL_s 0.9463
+  epoch  28  tau 0.972  loss 87.0059  loglik -66.7498  KL_z 5.9582  KL_s 0.9480
+  epoch  29  tau 0.971  loss 86.1666  loglik -66.1271  KL_z 5.8694  KL_s 0.9447
+  epoch  30  tau 0.970  loss 85.5026  loglik -65.6345  KL_z 5.7959  KL_s 0.9453
+  epoch  31  tau 0.969  loss 84.8969  loglik -65.2004  KL_z 5.7142  KL_s 0.9421
+  epoch  32  tau 0.968  loss 84.2399  loglik -64.7249  KL_z 5.6290  KL_s 0.9411
+  epoch  33  tau 0.967  loss 83.6545  loglik -64.2932  KL_z 5.5625  KL_s 0.9402
+  epoch  34  tau 0.966  loss 83.0687  loglik -63.8669  KL_z 5.4905  KL_s 0.9378
+  epoch  35  tau 0.965  loss 82.6143  loglik -63.5439  KL_z 5.4264  KL_s 0.9352
+  epoch  36  tau 0.964  loss 82.1062  loglik -63.1799  KL_z 5.3587  KL_s 0.9317
+  epoch  37  tau 0.963  loss 81.7038  loglik -62.9082  KL_z 5.2856  KL_s 0.9283
+  epoch  38  tau 0.962  loss 81.2809  loglik -62.6173  KL_z 5.2152  KL_s 0.9250
+  epoch  39  tau 0.961  loss 80.8936  loglik -62.3627  KL_z 5.1351  KL_s 0.9232
+  epoch  40  tau 0.960  loss 80.4954  loglik -62.0974  KL_z 5.0615  KL_s 0.9171
+  epoch  41  tau 0.959  loss 80.1834  loglik -61.8968  KL_z 4.9935  KL_s 0.9137
+  epoch  42  tau 0.958  loss 79.9195  loglik -61.7502  KL_z 4.9095  KL_s 0.9097
+  epoch  43  tau 0.957  loss 79.6033  loglik -61.5559  KL_z 4.8301  KL_s 0.9060
+  epoch  44  tau 0.956  loss 79.2865  loglik -61.3663  KL_z 4.7474  KL_s 0.8995
+  epoch  45  tau 0.955  loss 79.0089  loglik -61.2023  KL_z 4.6701  KL_s 0.8960
+  epoch  46  tau 0.954  loss 78.7396  loglik -61.0509  KL_z 4.5842  KL_s 0.8943
+  epoch  47  tau 0.953  loss 78.4817  loglik -60.9162  KL_z 4.4943  KL_s 0.8880
+  epoch  48  tau 0.952  loss 78.2468  loglik -60.7987  KL_z 4.4059  KL_s 0.8825
+  epoch  49  tau 0.951  loss 78.0258  loglik -60.6913  KL_z 4.3212  KL_s 0.8751
+  loss went down: True
+
+TIME
+  classifier (split + 2 grid searches): 20.2 s
+  C-CHVAE training: 20.9 s
+  dependency model (stable_gat) + pass line: 290.1 s
+  counterfactual search, filter: 35.3 s (per point: mean 0.082 s, median 0.048 s, max 2.672 s)
+  counterfactual search, rank: 19.8 s (per point: mean 0.046 s, median 0.046 s, max 0.087 s)
+
+MODEL AND TRAINING SETTINGS
+  z_dim 2, s_dim 3, y_dim 5 per feature (y total 85)
+  batch size 100, epochs 50, Adam learning rate 0.001
+  Gumbel-softmax temperature: tau = max(1 - 0.001 * epoch, 0.001); test time uses argmax
+  number of dense (linear) layers: 54 (encoder 36, decoder 18); all linear, no activation
+  each layer: name, input size -> units, parameters
+    enc_s                   20 ->   3     63
+    mean_enc_z0              7 ->   2     16
+    mean_enc_z1              7 ->   2     16
+    mean_enc_z2              7 ->   2     16
+    mean_enc_z3              7 ->   2     16
+    mean_enc_z4              7 ->   2     16
+    mean_enc_z5              7 ->   2     16
+    mean_enc_z6              7 ->   2     16
+    mean_enc_z7              7 ->   2     16
+    mean_enc_z8              7 ->   2     16
+    mean_enc_z9              7 ->   2     16
+    mean_enc_z10             7 ->   2     16
+    mean_enc_z11             7 ->   2     16
+    mean_enc_z12             7 ->   2     16
+    mean_enc_z13             7 ->   2     16
+    mean_enc_z14             7 ->   2     16
+    mean_enc_z15             7 ->   2     16
+    mean_enc_z16             7 ->   2     16
+    logvar_enc_z0            7 ->   2     16
+    logvar_enc_z1            7 ->   2     16
+    logvar_enc_z2            7 ->   2     16
+    logvar_enc_z3            7 ->   2     16
+    logvar_enc_z4            7 ->   2     16
+    logvar_enc_z5            7 ->   2     16
+    logvar_enc_z6            7 ->   2     16
+    logvar_enc_z7            7 ->   2     16
+    logvar_enc_z8            7 ->   2     16
+    logvar_enc_z9            7 ->   2     16
+    logvar_enc_z10           7 ->   2     16
+    logvar_enc_z11           7 ->   2     16
+    logvar_enc_z12           7 ->   2     16
+    logvar_enc_z13           7 ->   2     16
+    logvar_enc_z14           7 ->   2     16
+    logvar_enc_z15           7 ->   2     16
+    logvar_enc_z16           7 ->   2     16
+    mean_dec_z               3 ->   2      8
+    layer_h1_                2 ->  85    255
+    layer_h20                5 ->   1      6
+    layer_h21                5 ->   1      6
+    layer_h22                5 ->   1      6
+    layer_h23                5 ->   1      6
+    layer_h24                5 ->   1      6
+    layer_h25                5 ->   1      6
+    layer_h26                5 ->   1      6
+    layer_h27                5 ->   1      6
+    layer_h28                5 ->   1      6
+    layer_h29                5 ->   1      6
+    layer_h210               5 ->   1      6
+    layer_h211               5 ->   1      6
+    layer_h212               5 ->   1      6
+    layer_h213               5 ->   1      6
+    layer_h214               5 ->   1      6
+    layer_h215               5 ->   1      6
+    layer_h216               5 ->   1      6
+  total trainable parameters: 972
+
+PROJECT SIZE
+  .py files in code_tf2: 23 (14 code + 9 tests)
+    code : CCHVAE.py, DagGnn.py, Decoder.py, Dependency.py, Encoder.py, Evaluation.py, Helpers.py, LaugelEtAl.py, Loglik.py, Sampling.py, llm_explain.py, make_figures.py, patch_remove_dagma.py, run_baseline.py
+    tests: test_cchvae.py, test_data.py, test_dependency.py, test_evaluation.py, test_helpers.py, test_loglik.py, test_metrics.py, test_model.py, test_sampling.py
+  .py files in the whole project (code + code_tf2, no .venv): 45
+  limit to compare with: 20
+
+counterfactuals saved to: results_final\heloc\counterfactuals_heloc_stable_gat_filter.csv, results_final\heloc\counterfactuals_heloc_stable_gat_rank.csv
+[*] models saved to results_final\heloc\models

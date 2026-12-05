@@ -83,12 +83,15 @@ ROWS = [('Validity', 'validity', 100, '{:.1f}%'), ('Coverage', 'coverage', 100, 
         ('Violations, linear judge', 'cross_violation', 100, '{:.1f}%'),
         ('Erases past history', 'infeasible', 100, '{:.1f}%'), ('Effort (weighted distance)', 'effort', 1, '{:.2f}'),
         ('Search time (s/person)', 'time', 1, '{:.3f}')]
+JUDGE_KEYS = ('true_violation', 'dep_violation', 'cross_violation')
 COLS = ['baseline', 'lin_filter', 'lin_rank', 'filter', 'rank', 'action', 'diverse', 'stab_filter', 'stab_rank',
         'dag_filter', 'dag_rank']
 for data in list(R):
     cols = [c for c in COLS if c in R[data] and R[data][c] is not None]
     out = ['| Metric | ' + ' | '.join(LABEL[c] for c in cols) + ' |', '|---' * (len(cols) + 1) + '|']
     for name, key, sc, fmt in ROWS:
+        if key in JUDGE_KEYS and not data.startswith('synthetic'):
+            continue          # real data has no true rules: no rule-violation rows
         vals = [get(data, c, key, sc) for c in cols]
         if all(np.isnan(v) for v in vals):
             continue
@@ -112,27 +115,17 @@ if 'synthetic' in R:
     ax.legend(fontsize=8.5, loc='center left', bbox_to_anchor=(1.02, 0.5))
     save(fig, 'fig1_synthetic_tradeoff')
 
-# ---------- 2. baseline vs filter vs rank on every dataset ----------
-fig, axes = plt.subplots(1, 3, figsize=(12, 3.8))
-ms = ['baseline', 'lin_filter', 'lin_rank', 'filter', 'rank']
-for ax, (data, title) in zip(axes, DATA):
-    if data not in R:
-        ax.set_visible(False)
-        continue
-    if data == 'synthetic':
-        vals = [get(data, m, 'true_violation', 100) for m in ms]
-        ax.set_ylabel('Breaks the TRUE rules (%)')
-    else:
-        # one judge for everybody: the linear score (own score for linear methods, cross-judge for GAT methods)
-        vals = [get(data, m, 'dep_violation' if m.startswith('lin_') else 'cross_violation', 100) for m in ms]
-        if np.isnan(vals[0]):
-            vals[0] = get(data, 'baseline', 'dep_violation', 100)
-        ax.set_ylabel('Violations, linear judge (%)')
+# ---------- 2. baseline vs filter vs rank (synthetic data: the only place where the true rules are known) ----------
+if 'synthetic' in R:
+    fig, ax = plt.subplots(figsize=(7.2, 3.8))
+    ms = ['baseline', 'lin_filter', 'lin_rank', 'filter', 'rank']
+    vals = [get('synthetic', m, 'true_violation', 100) for m in ms]
     b = ax.bar(range(len(ms)), vals, color=[COLOR[m] for m in ms], edgecolor='none')
-    ax.bar_label(b, fmt='%.0f', fontsize=8)
-    ax.set_xticks(range(len(ms)), [LABEL[m].replace(' (', '\n(') for m in ms], fontsize=7, rotation=0)
-    ax.set_title(title)
-save(fig, 'fig2_baseline_filter_rank')
+    ax.bar_label(b, fmt='%.0f%%', fontsize=9)
+    ax.set_xticks(range(len(ms)), [LABEL[m].replace(' (', '\n(') for m in ms], fontsize=8)
+    ax.set_ylabel('Breaks the TRUE rules (%)')
+    ax.set_title('Synthetic data: baseline vs filter vs rank (lower is better)')
+    save(fig, 'fig2_baseline_filter_rank')
 
 # ---------- 3. actionability ----------
 fig, axes = plt.subplots(1, 2, figsize=(12, 4.2))
@@ -224,26 +217,24 @@ SUM_METHODS = ['baseline', 'lin_filter', 'lin_rank', 'filter', 'rank', 'stab_fil
 
 def violation(data, m):
     # One judge per dataset, the same for every method:
-    #   synthetic -> the TRUE equations;  GMSC / HELOC -> the linear (Milestone 1) score
-    #   (own score for the linear methods, cross-judge for the GAT methods)
+    #   synthetic -> the TRUE equations;  GMSC / HELOC -> nothing (we do not know their true rules)
     if data == 'synthetic':
         return get(data, m, 'true_violation', 100)
-    v = get(data, m, 'dep_violation' if m.startswith('lin_') else 'cross_violation', 100)
-    if np.isnan(v) and m == 'baseline':
-        v = get(data, 'baseline', 'dep_violation', 100)
-    return v
+    return np.nan          # real data: no true rules, so no violation number
 
 
 METRICS = [('Violations %', lambda d, m: violation(d, m), 'low'),
            ('Distance', lambda d, m: get(d, m, 'proximity'), 'low'),
            ('Changes', lambda d, m: get(d, m, 'sparsity'), 'low'),
            ('Erases history %', lambda d, m: get(d, m, 'infeasible', 100), 'low'),
-           ('Coverage %', lambda d, m: get(d, m, 'coverage', 100), 'high')]
+           ('Coverage %', lambda d, m: get(d, m, 'coverage', 100), 'high'),
+           ('Inside range %', lambda d, m: get(d, m, 'plausibility', 100), 'high')]
 
 datasets = [(d, t) for d, t in DATA if d in R]
 if datasets:
     rows = [m for m in SUM_METHODS if any(m in R[d] for d, _ in datasets)]
-    cols = [(d, t, name, fn, better) for d, t in datasets for name, fn, better in METRICS]
+    cols = [(d, t, name, fn, better) for d, t in datasets for name, fn, better in METRICS
+            if not (name.startswith('Violations') and d != 'synthetic')]
     val = np.array([[fn(d, m) for d, _, _, fn, _ in cols] for m in rows])
     # colour per column: 0 = worst (red), 1 = best (green), grey = not measured
     col = np.full(val.shape, np.nan)
@@ -269,44 +260,44 @@ if datasets:
     ax.set_yticks(range(len(rows)), [LABEL[m] for m in rows], fontsize=9)
     ax.set_xticks(range(len(cols)), [c[2] for c in cols], rotation=45, ha='right', fontsize=8)
     for k, (d, t) in enumerate(datasets):            # dataset names above each block of columns
-        mid = k * len(METRICS) + (len(METRICS) - 1) / 2
-        ax.text(mid, -0.9, t, ha='center', va='bottom', fontsize=11, fontweight='bold')
+        idx = [j for j, c in enumerate(cols) if c[0] == d]
+        ax.text(np.mean(idx), -0.9, t, ha='center', va='bottom', fontsize=11, fontweight='bold')
         if k:
-            ax.axvline(k * len(METRICS) - 0.5, color='white', lw=4)
+            ax.axvline(idx[0] - 0.5, color='white', lw=4)
     ax.set_ylim(len(rows) - 0.5, -1.4)
     ax.tick_params(length=0)
     for s in ax.spines.values():
         s.set_visible(False)
     ax.set_title('Summary: every method on every dataset (purple = best in its column, peach = worst)', pad=22)
-    fig.text(0.01, 0.005, 'Violations: synthetic = true equations; GMSC/HELOC = Milestone 1 linear score '
-             '(the same judge for every method). Distance = standardized L1. Changes = features changed.',
-             fontsize=7)
+    fig.text(0.01, 0.005, 'Violations are shown for the synthetic data only (true equations). GMSC and HELOC have no '
+             'known true rules. Distance = standardized L1. Changes = features changed. Inside range = all features '
+             'inside the training range.', fontsize=7)
     save(fig, 'fig0_summary_heatmap')
 
-    # ---- summary bars: violations of every method, grouped by dataset ----
-    fig, ax = plt.subplots(figsize=(11, 4.2))
-    w = 0.8 / len(rows)
-    for j, m in enumerate(rows):
-        x = np.arange(len(datasets)) + (j - (len(rows) - 1) / 2) * w
-        b = ax.bar(x, [violation(d, m) for d, _ in datasets], w, color=COLOR[m], edgecolor='none',
-                   label=LABEL[m])
-        ax.bar_label(b, fmt='%.0f', fontsize=6.5)
-    ax.set_xticks(range(len(datasets)), [f'{t}\n({"true equations" if d == "synthetic" else "linear judge"})'
-                                         for d, t in datasets])
-    ax.set_ylabel('Dependency violations (%)')
-    ax.set_title('Dependency violations of every method on every dataset (lower = more realistic)')
-    ax.legend(fontsize=7.5, frameon=False, ncol=3, loc='upper right')
-    save(fig, 'fig0_summary_violations')
+    # ---- summary bars: rule violations of every method (synthetic data, true equations) ----
+    if 'synthetic' in R:
+        ms_s = [m for m in rows if m in R['synthetic']]
+        fig, ax = plt.subplots(figsize=(9, 3.9))
+        b = ax.bar(range(len(ms_s)), [violation('synthetic', m) for m in ms_s], 0.7,
+                   color=[COLOR[m] for m in ms_s], edgecolor='none')
+        ax.bar_label(b, fmt='%.0f%%', fontsize=8)
+        ax.set_xticks(range(len(ms_s)), [LABEL[m].replace(' + ', ' +\n').replace(', ', ',\n') for m in ms_s],
+                      fontsize=7)
+        ax.set_ylabel('Breaks the TRUE rules (%)')
+        ax.set_title('Synthetic data: how often each method breaks the true rules (lower is better)')
+        save(fig, 'fig0_summary_violations')
 
     # ---- one summary picture per dataset: all methods, 4 key metrics ----
-    PANELS = [('Dependency violations (%)', lambda d, m: violation(d, m)),
+    PANELS = [('Breaks the true rules (%)', lambda d, m: violation(d, m)),
               ('Distance to the person', lambda d, m: get(d, m, 'proximity')),
               ('Features changed', lambda d, m: get(d, m, 'sparsity')),
-              ('Erases past history (%)', lambda d, m: get(d, m, 'infeasible', 100))]
+              ('Erases past history (%)', lambda d, m: get(d, m, 'infeasible', 100)),
+              ('Inside training range (%)', lambda d, m: get(d, m, 'plausibility', 100))]
     for d, t in datasets:
         ms = [m for m in rows if m in R[d]]
-        fig, axes = plt.subplots(1, 4, figsize=(15, 3.9), sharey=False)
-        for ax, (title, fn) in zip(axes, PANELS):
+        panels = [p for p in PANELS if d == 'synthetic' or not p[0].startswith('Breaks')]
+        fig, axes = plt.subplots(1, len(panels), figsize=(3.75 * len(panels), 3.9), sharey=False)
+        for ax, (title, fn) in zip(axes, panels):
             v = [fn(d, m) for m in ms]
             b = ax.barh(range(len(ms)), v, color=[COLOR[m] for m in ms], edgecolor='none')
             ax.bar_label(b, fmt='%.1f' if 'Distance' in title or 'changed' in title else '%.0f', fontsize=7.5,
@@ -317,16 +308,17 @@ if datasets:
             ax.grid(axis='x')
             ax.set_yticks(range(len(ms)), [LABEL[m] for m in ms] if ax is axes[0] else [''] * len(ms), fontsize=8.5)
             ax.margins(x=0.18)
-        judge = 'true equations' if d == 'synthetic' else 'Milestone 1 linear score, same judge for all'
-        fig.suptitle(f'{t}: all methods side by side (lower is better in every panel; violations judged by the '
-                     f'{judge})', fontsize=11)
+        note = ('lower is better, except inside-range where higher is better' if d == 'synthetic' else
+                'no true rules are known for this dataset, so no rule-violation result is shown')
+        fig.suptitle(f'{t}: all methods side by side ({note})', fontsize=11)
         save(fig, f'fig0_summary_{d}')
 
 # =====================================================================================
 # MAIN RESULT: mean of 3 seeds (619 in results_final, 1 and 2 in results_seeds) with every seed as a dot
 # =====================================================================================
 SEED_DIRS = [RES, os.path.join('results_seeds', 'seed1'), os.path.join('results_seeds', 'seed2')]
-S3 = {}                                     # data -> method -> list of values, one per seed
+S3 = {}                                     # data -> method -> key -> list of values, one per seed
+KEYS3 = ('true_violation', 'coverage', 'proximity', 'sparsity', 'plausibility')
 for root in SEED_DIRS:
     for d, _ in DATA:
         f = os.path.join(root, d, f'{d}_gat_full_summary.json')
@@ -337,26 +329,52 @@ for root in SEED_DIRS:
             v = meth.get(m)
             if v is None:
                 continue
-            key = 'true_violation' if d == 'synthetic' else 'cross_violation'
-            if v.get(key) is not None:
-                S3.setdefault(d, {}).setdefault(m, []).append(v[key] * 100)
-if S3:
-    ms = ['baseline', 'filter', 'rank', 'action']
-    names = ['Baseline', 'GAT filter', 'GAT rank', 'Filter +\nactionability']
-    fig, axes = plt.subplots(1, 3, figsize=(12.5, 4.0), sharey=True)
-    for ax, (d, title) in zip(axes, DATA):
-        if d not in S3:
-            ax.set_visible(False)
-            continue
-        for i, m in enumerate(ms):
-            v = np.array(S3[d].get(m, [np.nan]))
-            ax.bar(i, np.nanmean(v), 0.62, color=COLOR[m])
-            ax.scatter(np.full(len(v), i), v, s=22, color='white', edgecolor=INK, lw=0.9, zorder=4)
-            ax.text(i, max(np.nanmax(v), np.nanmean(v)) + 3.5, f'{np.nanmean(v):.0f}%', ha='center', fontsize=10, fontweight='bold')
-        ax.set_xticks(range(len(ms)), names, fontsize=9)
-        judge = 'true equations' if d == 'synthetic' else 'linear judge'
-        ax.set_title(f'{title}  ({judge})')
-        ax.set_ylim(0, 105)
-    axes[0].set_ylabel('Suggestions that break dependencies (%)')
-    fig.text(0.01, 0.005, 'Bars = mean of 3 seeds (619, 1, 2), dots = single seeds. Lower is better.', fontsize=8, color=MUTED)
-    save(fig, 'fig8_three_seeds')
+            for k in KEYS3:
+                if v.get(k) is not None:
+                    S3.setdefault(d, {}).setdefault(m, {}).setdefault(k, []).append(v[k])
+
+M3 = ['baseline', 'filter', 'rank', 'action']
+N3 = ['Baseline', 'GAT filter', 'GAT rank', 'Filter +\nactionability']
+
+
+def bars_with_dots(ax, d, key, scale=1.0, fmt='{:.0f}%'):
+    top = 0
+    for i, m in enumerate(M3):
+        v = np.array(S3.get(d, {}).get(m, {}).get(key, [np.nan])) * scale
+        ax.bar(i, np.nanmean(v), 0.62, color=COLOR[m])
+        ax.scatter(np.full(len(v), i), v, s=22, color='white', edgecolor=INK, lw=0.9, zorder=4)
+        top = max(top, np.nanmax(v))
+    for i, m in enumerate(M3):
+        v = np.array(S3.get(d, {}).get(m, {}).get(key, [np.nan])) * scale
+        ax.text(i, max(np.nanmax(v), np.nanmean(v)) + top * 0.04, fmt.format(np.nanmean(v)), ha='center',
+                fontsize=9.5, fontweight='bold')
+    ax.set_xticks(range(len(M3)), N3, fontsize=8.5)
+    ax.set_ylim(0, top * 1.18)
+
+
+# ---- synthetic: the only dataset with known true rules ----
+if 'synthetic' in S3:
+    fig, ax = plt.subplots(figsize=(6.4, 4.2))
+    bars_with_dots(ax, 'synthetic', 'true_violation', 100)
+    ax.set_ylabel('Suggestions that break the true rules (%)')
+    ax.set_title('Synthetic data (true equations)')
+    fig.text(0.01, 0.005, 'Bars = mean of 3 seeds (619, 1, 2), dots = single seeds. Lower is better.', fontsize=8,
+             color=MUTED)
+    save(fig, 'fig8_three_seeds', rect=(0, 0.03, 1, 1))
+
+# ---- GMSC and HELOC: numbers that need no judge (no true rules are known for these data) ----
+real = [(d, t) for d, t in DATA if d != 'synthetic' and d in S3]
+if real:
+    PAN = [('People who get a suggestion (%)', 'coverage', 100, '{:.0f}%'),
+           ('Distance to the person (lower = closer)', 'proximity', 1, '{:.1f}'),
+           ('Features changed', 'sparsity', 1, '{:.1f}'),
+           ('Suggestions inside the training range (%)', 'plausibility', 100, '{:.0f}%')]
+    fig, axes = plt.subplots(len(real), 4, figsize=(15, 3.6 * len(real)), squeeze=False)
+    for r, (d, t) in enumerate(real):
+        for c, (title, key, sc, fm) in enumerate(PAN):
+            ax = axes[r][c]
+            bars_with_dots(ax, d, key, sc, fm)
+            ax.set_title(f'{t}: {title}', fontsize=10)
+    fig.text(0.01, 0.005, 'Bars = mean of 3 seeds (619, 1, 2), dots = single seeds. No true rules are known for GMSC '
+             'and HELOC, so we report no rule-violation result for them.', fontsize=8, color=MUTED)
+    save(fig, 'fig9_real_data_no_judge', rect=(0, 0.03, 1, 1))

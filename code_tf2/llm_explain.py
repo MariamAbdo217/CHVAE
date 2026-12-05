@@ -16,6 +16,7 @@ change a number or a direction.
 Usage (from code_tf2):
   python llm_explain.py --in results_final/synthetic/explanations_synthetic_gat_full_action.txt --max_people 5
   python llm_explain.py --in ... --backend mock      # no model, only tests the checks
+  python llm_explain.py --in ... --backend gemini    # Google Gemini API, needs GEMINI_API_KEY
 """
 import argparse
 import re
@@ -117,6 +118,33 @@ def make_backend(kind, model):
             return 'To get approved, ' + '; '.join(
                 x.lower().replace('increase', 'increase your').replace('decrease', 'decrease your') for x in lines) + '.'
         return gen
+    if kind == 'gemini':
+        # Google Gemini API. Needs a free key from https://aistudio.google.com/apikey in the variable GEMINI_API_KEY
+        import json, os, urllib.error, urllib.request
+        key = os.environ.get('GEMINI_API_KEY')
+        kf = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'gemini_key.txt')   # local file, never pushed
+        if not key and os.path.exists(kf):
+            key = open(kf).read().strip()
+        if not key:
+            raise SystemExit('Put your key in code_tf2\\gemini_key.txt (one line), or set $env:GEMINI_API_KEY')
+        url = f'https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent'
+
+        def gen(system, facts):
+            body = {'systemInstruction': {'parts': [{'text': system}]},
+                    'contents': [{'role': 'user', 'parts': [{'text': 'Facts:\n' + facts}]}],
+                    'generationConfig': {'temperature': 0, 'maxOutputTokens': 400}}
+            req = urllib.request.Request(url, json.dumps(body).encode(),
+                                         {'Content-Type': 'application/json', 'x-goog-api-key': key})
+            try:
+                res = json.load(urllib.request.urlopen(req, timeout=180))
+            except urllib.error.HTTPError as e:      # show Google's own message (wrong model name, bad key, quota)
+                raise SystemExit(f'Gemini error {e.code}: {e.read().decode()[:400]}\nTry another model with --model '
+                                 '(for example gemini-3.5-flash-lite), or list the ones your key can use: see README')
+            except OSError as e:                     # slow or lost connection: count as a failed try
+                print('  (Gemini did not answer in time)', type(e).__name__)
+                return ''
+            return res['candidates'][0]['content']['parts'][0]['text'].strip()
+        return gen
     from transformers import pipeline          # pip install transformers torch
     pipe = pipeline('text-generation', model=model, device_map='auto')
 
@@ -131,11 +159,13 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--in', dest='inp', required=True)
     ap.add_argument('--out', default=None)
-    ap.add_argument('--backend', default='hf', choices=['hf', 'mock'])
-    ap.add_argument('--model', default='Qwen/Qwen2.5-1.5B-Instruct')
+    ap.add_argument('--backend', default='hf', choices=['hf', 'mock', 'gemini'])
+    ap.add_argument('--model', default=None,
+                    help='default: Qwen/Qwen2.5-1.5B-Instruct for hf, gemini-3.8-flash for gemini')
     ap.add_argument('--max_people', type=int, default=10)
     ap.add_argument('--tries', type=int, default=3)
     a = ap.parse_args()
+    a.model = a.model or ('gemini-3.8-flash' if a.backend == 'gemini' else 'Qwen/Qwen2.5-1.5B-Instruct')
     gen = make_backend(a.backend, a.model)
     people = parse(a.inp)[:a.max_people]
     out, n_ok, n_all = [], 0, 0

@@ -1,0 +1,11 @@
+Person 0: the model rejects this application.
+Decrease your revolving utilization from 0.87 to 0.59. Decrease your debt ratio from 0.65 to 0.40. Increase your monthly income from 2018 to 3520. Your fit score is 2.14 with a limit of 2.73.   [llm]
+Fixed features (age, num_dependents) are never changed.
+
+Person 1: the model rejects this application.
+Decrease revolving utilization from 0.75 to 0.60. Decrease debt ratio from 0.75 to 0.40. Increase monthly income from 1636 to 3089. Increase real estate loans from 1 to 2.   [llm]
+Fixed features (age, num_dependents) are never changed.
+
+Person 2: the model rejects this application.
+Decrease your revolving utilization from 0.88 to 0.83. Decrease your debt ratio from 0.68 to 0.66. Increase your monthly income from 2031 to 2062. Your fit score is 0.79 with a limit of 2.73, and lower is better.   [llm]
+Fixed features (age, num_dependents) are never changed.

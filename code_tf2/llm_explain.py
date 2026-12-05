@@ -161,11 +161,11 @@ def main():
     ap.add_argument('--out', default=None)
     ap.add_argument('--backend', default='hf', choices=['hf', 'mock', 'gemini'])
     ap.add_argument('--model', default=None,
-                    help='default: Qwen/Qwen2.5-1.5B-Instruct for hf, gemini-3.8-flash for gemini')
+                    help='default: Qwen/Qwen2.5-1.5B-Instruct for hf, gemini-3.5-flash-lite for gemini')
     ap.add_argument('--max_people', type=int, default=10)
     ap.add_argument('--tries', type=int, default=3)
     a = ap.parse_args()
-    a.model = a.model or ('gemini-3.8-flash' if a.backend == 'gemini' else 'Qwen/Qwen2.5-1.5B-Instruct')
+    a.model = a.model or ('gemini-3.5-flash-lite' if a.backend == 'gemini' else 'Qwen/Qwen2.5-1.5B-Instruct')
     gen = make_backend(a.backend, a.model)
     people = parse(a.inp)[:a.max_people]
     out, n_ok, n_all = [], 0, 0

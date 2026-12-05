@@ -66,8 +66,8 @@ def get(data, m, key, scale=1.0):
     return np.nan if v is None or v.get(key) is None else v[key] * scale
 
 
-def save(fig, name):
-    fig.tight_layout()
+def save(fig, name, rect=(0, 0, 1, 1)):
+    fig.tight_layout(rect=rect)
     fig.savefig(os.path.join(FIG, name + '.png'), dpi=200, transparent=TRANSPARENT)
     fig.savefig(os.path.join(FIG, name + '.pdf'))
     plt.close(fig)
@@ -135,19 +135,23 @@ for ax, (data, title) in zip(axes, DATA):
 save(fig, 'fig2_baseline_filter_rank')
 
 # ---------- 3. actionability ----------
-fig, axes = plt.subplots(1, 2, figsize=(10, 3.6))
+fig, axes = plt.subplots(1, 2, figsize=(12, 4.2))
 ms = ['baseline', 'filter', 'action', 'diverse']
 w = 0.2
 for j, m in enumerate(ms):
     x = np.arange(len(DATA)) + (j - 1.5) * w
-    axes[0].bar(x, [get(d, m, 'infeasible', 100) for d, _ in DATA], w, color=COLOR[m], edgecolor='none',
-                label=LABEL[m])
-    axes[1].bar(x, [get(d, m, 'coverage', 100) for d, _ in DATA], w, color=COLOR[m], edgecolor='none')
+    b0 = axes[0].bar(x, [get(d, m, 'infeasible', 100) for d, _ in DATA], w, color=COLOR[m], edgecolor='none',
+                     label=LABEL[m])
+    b1 = axes[1].bar(x, [get(d, m, 'coverage', 100) for d, _ in DATA], w, color=COLOR[m], edgecolor='none')
+    axes[0].bar_label(b0, fmt='%.0f%%', fontsize=7, padding=2, color=INK)     # shows the 0% bars too
+    axes[1].bar_label(b1, fmt='%.0f%%', fontsize=7, padding=2, color=INK)
 for ax, t in zip(axes, ('Suggestions that erase past history (%)', 'People who get a suggestion (%)')):
     ax.set_xticks(range(len(DATA)), [t2 for _, t2 in DATA])
     ax.set_title(t)
-axes[0].legend(fontsize=7.5, frameon=False)
-save(fig, 'fig3_actionability')
+for ax in axes:
+    ax.set_ylim(0, 112)
+fig.legend(*axes[0].get_legend_handles_labels(), loc='lower center', ncol=4, fontsize=9, bbox_to_anchor=(0.5, 0.0))
+save(fig, 'fig3_actionability', rect=(0, 0.07, 1, 1))
 
 # ---------- 4. diversity ----------
 fig, axes = plt.subplots(1, 2, figsize=(10, 3.6))
